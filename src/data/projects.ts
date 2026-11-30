@@ -76,6 +76,26 @@ export const projects: Project[] = [
     githubUrl: [],
   },
   {
+    slug: "waddleworks",
+    title: "WaddleWorks - Graph Algorithms",
+    category: "Algorithms",
+    date: "November 2026",
+    status: "Done",
+    summary:
+      "A Java city planning simulation for road networks and electrical grids.",
+    description:
+      "Implemented graph algorithms for a city planning simulation. The road network supports neighborhood tracking and route finding, while the electrical grid supports power site selection and minimum-length wiring.",
+    highlights: [
+      "Tracked connected neighborhoods with a disjoint-set structure.",
+      "Calculated routes that minimize avoided intersection types before travel time.",
+      "Selected central power sites with shortest paths and consolidated wiring with a minimum spanning tree.",
+    ],
+    stack: ["Java", "Graphs", "Dijkstra's algorithm", "Disjoint Set", "Minimum Spanning Tree"],
+    screenshots: [],
+    websiteUrl: null,
+    githubUrl: [],
+  },
+  {
     slug: "folio",
     title: "Folio - RAG Study Assistant",
     category: "AI / Team project",
