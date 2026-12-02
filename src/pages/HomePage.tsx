@@ -17,7 +17,7 @@ const HomePage = () => {
             <h2>Latest projects</h2>
           </div>
           <Link className="text-link" to="/projects">
-            All projects ↗
+            All projects
           </Link>
         </div>
         <ProjectGrid projects={projects.slice(0, 2)} headingLevel="h3" />

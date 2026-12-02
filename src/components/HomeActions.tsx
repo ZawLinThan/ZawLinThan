@@ -8,14 +8,10 @@ const HomeActions = () => {
       <div className="home-actions-primary">
         <Link className="home-action home-action-projects" to="/projects">
           <span>View projects</span>
-          <ActionIcon name="arrow" />
         </Link>
         <ResumeViewer className="home-action home-action-resume">
           <span>View résumé</span>
-          <ActionIcon name="arrow" />
         </ResumeViewer>
-      </div>
-      <div className="home-actions-social" aria-label="Social profiles">
         <a
           className="social-action"
           href="https://www.linkedin.com/in/zaw-lin-than-88541b192"

@@ -1,4 +1,4 @@
-import Arrow from "./Arrow";
+import ActionIcon from "./ActionIcon";
 import ResumeViewer from "./ResumeViewer";
 
 const ContactSection = () => {
@@ -23,23 +23,29 @@ const ContactSection = () => {
       </div>
       <div className="contact-links">
         <a className="button" href="mailto:zthan3@gatech.edu">
-          zthan3@gatech.edu <Arrow />
+          zthan3@gatech.edu <ActionIcon name="arrow" />
         </a>
         <a
+          className="social-action"
           href="https://github.com/ZawLinThan"
           target="_blank"
           rel="noreferrer"
         >
-          GitHub <Arrow />
+          <ActionIcon name="github" />
+          <span>GitHub</span>
+          <ActionIcon name="arrow" />
         </a>
         <a
+          className="social-action"
           href="https://www.linkedin.com/in/zaw-lin-than-88541b192"
           target="_blank"
           rel="noopener noreferrer"
         >
-          LinkedIn <Arrow />
+          <ActionIcon name="linkedin" />
+          <span>LinkedIn</span>
+          <ActionIcon name="arrow" />
         </a>
-        <ResumeViewer>View résumé ↗</ResumeViewer>
+        <ResumeViewer>View résumé </ResumeViewer>
       </div>
     </section>
   );

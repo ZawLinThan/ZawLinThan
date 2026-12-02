@@ -183,7 +183,6 @@ main:focus {
   margin-top: 24px;
 }
 .home-actions-primary,
-.home-actions-social,
 .actions,
 .contact-links {
   display: flex;
@@ -220,10 +219,6 @@ main:focus {
 .home-action-resume:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-.home-actions-social {
-  margin-top: 12px;
-  gap: 8px 20px;
 }
 .social-action,
 .text-link,

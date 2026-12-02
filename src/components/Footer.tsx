@@ -7,9 +7,9 @@ const Footer = () => {
       </Link>
       <span>© {new Date().getFullYear()} Zaw Lin Than</span>
       <a href="https://github.com/ZawLinThan" target="_blank" rel="noreferrer">
-        GitHub ↗
+        GitHub
       </a>
-      <a href="mailto:zthan3@gatech.edu">Email ↗</a>
+      <a href="mailto:zthan3@gatech.edu">Email</a>
     </footer>
   );
 };
