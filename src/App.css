@@ -408,9 +408,12 @@ main:focus {
 }
 .skills-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
+}
+.skills-heading .marquee-control {
+  margin-bottom: 24px;
 }
 .section-label > span {
   display: block;
@@ -1362,6 +1365,10 @@ h1.section-label {
   border: 0;
   background: none;
   color: var(--ink);
+  transition: color 0.18s;
+}
+.resume-trigger:not(.home-action):hover {
+  color: var(--accent);
 }
 .resume-dialog {
   width: min(1000px, 94vw);
