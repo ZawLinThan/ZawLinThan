@@ -5,34 +5,44 @@ const ResumeDownload = ({
   className,
   children,
   iconOnly = false,
+  url = resumePdfUrl,
+  filename = resumeFilename,
+  documentLabel = "résumé",
 }: {
   className?: string;
   children: ReactNode;
   iconOnly?: boolean;
+  url?: string;
+  filename?: string;
+  documentLabel?: string;
 }) => {
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState(false);
 
   const download = async (event: MouseEvent<HTMLAnchorElement>) => {
     // Preserve the usual browser behavior for opening a link with modifier keys.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
     event.preventDefault();
     if (downloading) return;
     setDownloading(true);
     setError(false);
     try {
-      const response = await fetch(resumePdfUrl, { credentials: "omit" });
-      if (!response.ok || !response.headers.get("content-type")?.includes("application/pdf")) {
+      const response = await fetch(url, { credentials: "omit" });
+      if (
+        !response.ok ||
+        !response.headers.get("content-type")?.includes("application/pdf")
+      ) {
         throw new Error("PDF export unavailable");
       }
-      const url = URL.createObjectURL(await response.blob());
+      const objectUrl = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
-      link.href = url;
-      link.download = resumeFilename;
+      link.href = objectUrl;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
     } catch {
       setError(true);
     } finally {
@@ -44,23 +54,30 @@ const ResumeDownload = ({
     <>
       <a
         className={className}
-        href={resumePdfUrl}
+        href={url}
         target="_blank"
         rel="noopener noreferrer"
         onClick={download}
         aria-disabled={downloading}
         aria-busy={downloading}
-        aria-label={iconOnly ? (downloading ? "Downloading résumé" : "Download résumé") : undefined}
-        title={iconOnly ? "Download résumé" : undefined}
+        aria-label={
+          iconOnly
+            ? downloading
+              ? `Downloading ${documentLabel}`
+              : `Download ${documentLabel}`
+            : undefined
+        }
+        title={iconOnly ? `Download ${documentLabel}` : undefined}
       >
-        {downloading && !iconOnly ? "Downloading résumé…" : children}
+        {downloading && !iconOnly ? `Downloading ${documentLabel}…` : children}
       </a>
       {error && (
         <span role="alert">
           Download failed. Try again or{" "}
-          <a href={resumePdfUrl} target="_blank" rel="noopener noreferrer">
+          <a href={url} target="_blank" rel="noopener noreferrer">
             open the PDF directly
-          </a>.
+          </a>
+          .
         </span>
       )}
     </>
