@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
+import VersionNotice from "./VersionNotice";
 const SiteLayout = () => {
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
@@ -19,6 +20,7 @@ const SiteLayout = () => {
         <Outlet />
       </main>
       <Footer />
+      <VersionNotice />
     </>
   );
 };
