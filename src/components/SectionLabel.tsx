@@ -1,16 +1,16 @@
 interface SectionLabelProps {
-  number: string;
   as?: "h1" | "h2";
+  id?: string;
   children: string;
 }
 
 const SectionLabel = ({
-  number,
   children,
   as: Heading = "h2",
+  id,
 }: SectionLabelProps) => (
-  <Heading className="section-label">
-    <span aria-hidden="true">{number} /</span> {children}
+  <Heading className="section-label" id={id}>
+    {children}
   </Heading>
 );
 

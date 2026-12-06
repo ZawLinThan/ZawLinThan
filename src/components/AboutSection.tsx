@@ -7,7 +7,7 @@ const AboutSection = () => {
       <div className="about-introduction">
         <ProfilePhoto />
         <div className="about-details">
-          <SectionLabel as="h1" number="01">
+          <SectionLabel as="h1">
             About Me
           </SectionLabel>
           <div className="about-body">

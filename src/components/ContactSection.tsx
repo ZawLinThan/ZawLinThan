@@ -4,7 +4,6 @@ import ResumeViewer from "./ResumeViewer";
 const ContactSection = () => {
   return (
     <section id="opportunities" className="opportunities wrap">
-      <p className="eyebrow contact-kicker">CONTACT</p>
       <div className="opportunities-content">
         <div>
           <div className="availability">Open to internships &amp; co-ops</div>
@@ -22,9 +21,15 @@ const ContactSection = () => {
         </p>
       </div>
       <div className="contact-links">
-        <a className="button" href="mailto:zthan3@gatech.edu">
+        <a
+          className="button"
+          href="mailto:zthan3@gatech.edu?cc=zawlinthan2005@gmail.com"
+        >
           zthan3@gatech.edu <ActionIcon name="arrow" />
         </a>
+        <ResumeViewer className="home-action home-action-resume">
+          <span>View résumé</span>
+        </ResumeViewer>
         <a
           className="social-action"
           href="https://github.com/ZawLinThan"
@@ -45,7 +50,6 @@ const ContactSection = () => {
           <span>LinkedIn</span>
           <ActionIcon name="arrow" />
         </a>
-        <ResumeViewer>View résumé </ResumeViewer>
       </div>
     </section>
   );

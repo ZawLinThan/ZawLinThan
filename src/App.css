@@ -22,9 +22,42 @@ main:focus {
   text-underline-offset: 4px;
 }
 
+html {
+  scroll-padding-top: 88px;
+}
+
 .site-header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 4;
   background: var(--background);
   border-bottom: 1px solid var(--border);
+}
+
+@supports (animation-timeline: scroll()) and (animation-range: 0px 64px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header-shell::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 12px;
+      pointer-events: none;
+      background: linear-gradient(var(--shadow), transparent);
+      opacity: 0;
+      animation: header-scroll-fade linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 64px;
+    }
+  }
+}
+
+@keyframes header-scroll-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.55;
+  }
 }
 
 .site-header,
@@ -409,12 +442,6 @@ main:focus {
 }
 .skills-heading .marquee-control {
   margin-bottom: 24px;
-}
-.section-label > span {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--accent);
-  font: 600 0.875rem/1.5 var(--mono);
 }
 .page-heading h1,
 h1.section-label {
@@ -902,6 +929,9 @@ h1.section-label {
   }
 }
 @media (max-width: 780px) {
+  html {
+    scroll-padding-top: 132px;
+  }
   .wrap {
     width: calc(100% - 40px);
   }
@@ -929,6 +959,9 @@ h1.section-label {
   }
 }
 @media (max-width: 620px) {
+  html {
+    scroll-padding-top: 188px;
+  }
   .home-actions-primary {
     gap: 8px;
   }
@@ -1192,10 +1225,6 @@ h1.section-label {
   margin-top: clamp(20px, 3vw, 32px);
   padding-top: 20px;
   border-top: 1px solid var(--border);
-}
-.about-education h2 {
-  margin: 0 0 16px;
-  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
 }
 .education-list {
   display: grid;

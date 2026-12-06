@@ -1,5 +1,6 @@
 import ActionIcon from "./ActionIcon";
 import ResumeViewer from "./ResumeViewer";
+import SectionLabel from "./SectionLabel";
 
 const georgiaTechTranscriptFilename = "Zaw_Lin_Than_GT_Transcript.pdf";
 const santaMonicaTranscriptFilename = "Zaw_Lin_Than_SMC_Transcript.pdf";
@@ -14,7 +15,11 @@ const EducationSection = () => (
     id="education"
     aria-labelledby="education-title"
   >
-    <h2 id="education-title">Education</h2>
+    <div className="section-heading">
+      <div>
+        <SectionLabel id="education-title">Education</SectionLabel>
+      </div>
+    </div>
     <ul className="education-list">
       <li>
         <div className="education-heading">

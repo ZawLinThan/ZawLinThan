@@ -9,7 +9,7 @@ const Footer = () => {
       <a href="https://github.com/ZawLinThan" target="_blank" rel="noreferrer">
         GitHub
       </a>
-      <a href="mailto:zthan3@gatech.edu">Email</a>
+      <a href="mailto:zthan3@gatech.edu?cc=zawlinthan2005@gmail.com">Email</a>
     </footer>
   );
 };

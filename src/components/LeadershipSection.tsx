@@ -4,7 +4,7 @@ import SectionLabel from "./SectionLabel";
 
 const LeadershipSection = () => (
   <section id="leadership" className="experience wrap section">
-    <SectionLabel as="h1" number="04">
+    <SectionLabel as="h1">
       Leadership & Community Involvements
     </SectionLabel>
     <div className="timeline">

@@ -10,7 +10,7 @@ const SkillsSection = () => {
   return (
     <section id="skills" className="skills wrap section">
       <div className="skills-heading">
-        <SectionLabel as="h1" number="03">
+        <SectionLabel as="h1">
           Toolkit
         </SectionLabel>
         <button

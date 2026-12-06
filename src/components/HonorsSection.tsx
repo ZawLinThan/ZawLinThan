@@ -2,7 +2,7 @@ import SectionLabel from "./SectionLabel";
 
 const HonorsSection = () => (
   <section id="honors" className="experience wrap section">
-    <SectionLabel number="06"> Honors & Awards </SectionLabel>
+    <SectionLabel> Honors & Awards </SectionLabel>
     <div className="honors">
       <ul>
         <li>

@@ -4,8 +4,7 @@ const FocusSection = () => {
     <section id="focus" className="focus wrap section">
       <div className="section-heading">
         <div>
-          <SectionLabel number="02">Areas of Focus</SectionLabel>
-          <h3>Two Threads as a Connected Concentration.</h3>
+          <SectionLabel>Areas of Focus</SectionLabel>
         </div>
       </div>
       <div className="focus-grid">
