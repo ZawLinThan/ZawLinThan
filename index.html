@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-cream>
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#131219" />
+    <meta name="theme-color" content="#f6eee1" />
     <script>
       try {
-        if (localStorage.getItem("portfolio-theme") === "cream") {
-          document.documentElement.setAttribute("data-cream", "");
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.removeAttribute("data-cream");
           document.querySelector('meta[name="theme-color"]').content =
-            "#f6eee1";
+            "#131219";
         }
       } catch {
         // Keep the default theme when storage is unavailable.

@@ -1137,57 +1137,156 @@ h1.section-label {
 
 .about-introduction {
   display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  grid-template-columns: clamp(200px, 26vw, 300px) minmax(0, 1fr);
   align-items: center;
-  gap: 48px;
-  margin-top: 32px;
+  gap: clamp(24px, 5vw, 64px);
+}
+.about.section {
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+.about-details {
+  min-width: 0;
+}
+.about-details h1 {
+  margin-bottom: clamp(18px, 3vw, 30px);
 }
 .about-introduction .about-body {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin-top: 0;
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+}
+.about-introduction .about-lead {
+  color: var(--ink);
+  font-size: clamp(1.125rem, 1.65vw, 1.375rem);
+  line-height: 1.5;
 }
 .profile-photo {
   margin: 0;
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--accent);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: 0 16px 40px var(--shadow);
+  padding: clamp(10px, 1.5vw, 20px);
+  background: var(--violet-surface);
+  border-radius: 8px;
 }
 .profile-photo img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 4px;
 }
 .profile-photo figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px;
+  display: grid;
+  gap: 4px;
+  padding: 14px 4px 2px;
 }
 .profile-photo figcaption > span:first-child {
-  color: var(--ink);
-  font-weight: 600;
+  font-family: var(--display);
   font-size: 1.125rem;
+  font-weight: 600;
 }
 .profile-photo figcaption > span:last-child {
-  color: var(--cyan);
-  font-family: var(--mono);
+  color: var(--muted);
   font-size: 0.875rem;
-  line-height: 1.6;
+}
+.about-education {
+  margin-top: clamp(20px, 3vw, 32px);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.about-education h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+}
+.education-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.education-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.education-heading,
+.education-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  width: 100%;
+}
+.education-details {
+  margin-block: 8px 4px;
+}
+.education-heading h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+.education-list p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.education-list .education-dates {
+  font-variant-numeric: tabular-nums;
+}
+.education-list .education-gpa {
+  white-space: nowrap;
+}
+.education-gpa strong {
+  margin-left: 4px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.education-list .resume-trigger:not(.home-action) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.education-list .resume-trigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.education-list .resume-trigger .action-icon {
+  width: 15px;
+  height: 15px;
 }
 @media (max-width: 720px) {
   .about-introduction {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
   }
   .profile-photo {
-    width: min(100%, 320px);
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  .profile-photo figcaption {
+    padding: 0;
+  }
+}
+@media (max-width: 480px) {
+  .education-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .education-list .resume-trigger {
+    transition: none;
   }
 }
 
