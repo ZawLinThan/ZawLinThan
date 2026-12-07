@@ -14,9 +14,8 @@ const Hero = () => (
           I build AI tools and full-stack applications.
         </p>
         <p className="hero-description">
-          CS @ <Link to="/about">Georgia Tech</Link>.
-          I’m interested in how intelligent
-        systems learn and how connected software works in practice.
+        CS @ Georgia Tech. I build intelligent software systems 
+        and currently lead a six-person development team at GT WebDev.
         </p>
         <HomeActions />
       </div>

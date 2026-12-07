@@ -143,7 +143,8 @@ export const projects: Project[] = [
     date: "October 2026",
     status: "Done",
     summary:
-      "An AI-powered oral assessment platform that helps students demonstrate their understanding of submitted code.",
+      "An AI-powered oral assessment platform that helps students demonstrate their understanding of submitted code.\
+      \nPlaced 4th out of ~60 teams and received Honorable Mention.",
     description:
       "Built a full-stack platform that generates oral questions from submitted assignments, transcribes spoken answers, and provides rubric-based grading. Instructors review feedback, gaze-tracking events, and speaker consistency signals through a dedicated dashboard.",
     highlights: [
