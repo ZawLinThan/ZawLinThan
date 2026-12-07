@@ -9,8 +9,9 @@ import { projects } from "../data/projects";
 
 const featuredProjectSlug = "folio"; 
 const featuredProject = projects.find(({ slug }) => slug === featuredProjectSlug);
+const selectedProjectsArr = new Set(["fieldwork", "xplain-it"]);  
 const selectedProjects = projects
-  .filter(({ slug }) => slug === "fieldwork" || slug === "xplain-it");
+  .filter(({ slug }) => selectedProjectsArr.has(slug));
 
 const HomePage = () => {
   return (

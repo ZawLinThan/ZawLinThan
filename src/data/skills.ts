@@ -45,6 +45,8 @@ export const skillGroups: {
       { name: "Firebase", icon: "firebase" },
       { name: "Supabase", icon: "supabase" },
       { name: "Drizzle ORM", icon: "drizzle" },
+      { name: "Cloudflare R2", icon: "cloudflare-r2" },
+      { name: "BullMQ", icon: "bullmq" },
     ],
   },
   {
