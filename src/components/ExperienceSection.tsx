@@ -1,16 +1,22 @@
-import { experience } from "../data/experience";
-import TimelineItem from "./TimelineItem";
-import SectionLabel from "./SectionLabel";
-
-const ExperienceSection = () => (
-  <section id="experience" className="experience wrap section">
-    <SectionLabel>Experience</SectionLabel>
-    <div className="timeline">
-      {experience.map((item) => (
-        <TimelineItem key={item.title} {...item} />
-      ))}
-    </div>
-  </section>
-);
-
-export default ExperienceSection;
+import { timeline } from "../data/experience";
+export default function ExperienceSection() {
+  return (
+    <section
+      tabIndex={-1}
+      id="experience"
+      className="wrap block-section divided"
+    >
+      <h2>Experience &amp; leadership</h2>
+      <div>
+        {timeline.map((item) => (
+          <article key={item.title}>
+            <small>{item.date}</small>
+            <h3>{item.title}</h3>
+            <strong>{item.organization}</strong>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

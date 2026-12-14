@@ -1,4 +1,5 @@
-export const leadership = [
+// Most recent end date first, with ongoing roles at the top.
+export const timeline = [
   {
     date: "SEP 2026 \u2014 PRESENT",
     title: "Project Manager",
@@ -21,20 +22,17 @@ export const leadership = [
       "Directed a multidisciplinary team of 4 through the research project cycle, achieving 3rd place in the Nevada/California region.",
   },
   {
-    date: "MAR 2025 \u2014 JUN 2025",
-    title: "Website Committee",
-    organization: "Alpha Gamma Sigma \u00b7 Santa Monica College",
-    description:
-      "Maintained, updated, and edited the honor society\u2019s website.",
-  },
-];
-
-export const experience = [
-  {
     date: "FEB 2025 \u2014 NOV 2025",
     title: "Shift Lead",
     organization: "Melo Melo Coconut Dessert \u00b7 Los Angeles",
     description:
       "Developed an Excel inventory system deployed across 11 stores to improve stock tracking and reduce food waste. Oversaw daily operations and trained staff.",
+  },
+  {
+    date: "MAR 2025 \u2014 JUN 2025",
+    title: "Website Committee",
+    organization: "Alpha Gamma Sigma \u00b7 Santa Monica College",
+    description:
+      "Maintained, updated, and edited the honor society\u2019s website.",
   },
 ];

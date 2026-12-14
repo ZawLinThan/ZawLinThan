@@ -1,6 +1,12 @@
 import ActionIcon from "./ActionIcon";
 import ResumeViewer from "./ResumeViewer";
-import SectionLabel from "./SectionLabel";
+const courses = [
+  "Data Structures & Algorithms",
+  "Linear Algebra",
+  "Discrete Math",
+  "Multivariable Calculus",
+  "Digital System Design",
+];
 
 const georgiaTechTranscriptFilename = "Zaw_Lin_Than_GT_Transcript.pdf";
 const santaMonicaTranscriptFilename = "Zaw_Lin_Than_SMC_Transcript.pdf";
@@ -11,19 +17,15 @@ const santaMonicaTranscript =
 
 const EducationSection = () => (
   <section
-    className="about-education"
+    className="wrap block-section"
     id="education"
     aria-labelledby="education-title"
   >
-    <div className="section-heading">
-      <div>
-        <SectionLabel id="education-title">Education</SectionLabel>
-      </div>
-    </div>
+    <h2 id="education-title">Education</h2>
     <ul className="education-list">
       <li>
         <div className="education-heading">
-          <h3>Georgia Tech</h3>
+          <h3>Georgia Institute of Technology</h3>
           <p className="education-dates">
             <time dateTime="2026-08">Aug 2026</time> –{" "}
             <time dateTime="2028-05">May 2028</time> (Expected)
@@ -35,6 +37,7 @@ const EducationSection = () => (
             GPA <strong>4.00</strong>
           </p>
         </div>
+        <p>Threads in Artificial Intelligence and Information Internetworks</p>
         <ResumeViewer
           documentTitle="Georgia Tech transcript"
           previewUrl={georgiaTechTranscript}
@@ -72,6 +75,14 @@ const EducationSection = () => (
         </ResumeViewer>
       </li>
     </ul>
+    <div className="coursework">
+      <h3>Completed coursework</h3>
+      <ul>
+        {courses.map((course) => (
+          <li key={course}>{course}</li>
+        ))}
+      </ul>
+    </div>
   </section>
 );
 

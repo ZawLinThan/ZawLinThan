@@ -1,3 +1,4 @@
+import { skillGroups, spokenLanguages } from "../data/skills";
 import bee from "../assets/terminal-bee.svg";
 import { useRef, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -6,8 +7,13 @@ import { resumePdfUrl } from "../data/resume";
 const responses: Record<string, string> = {
   help: "Try whoami, projects, open folio, skills, experience, education, contact, resume or clear. ↑ and ↓ recall commands.",
   whoami: "Zaw Lin Than · CS at Georgia Tech · Project manager at GT WebDev",
-  skills:
-    "Python, Java, C/C++, JavaScript, TypeScript, SQL, React, Redis, PostgreSQL",
+  skills: [
+    ...skillGroups.map(
+      ({ title, skills }) =>
+        title + " — " + skills.map((skill) => skill.name).join(", "),
+    ),
+    "Spoken languages — " + spokenLanguages.map((l) => l.name).join(", "),
+  ].join("\n"),
   experience:
     "GT WebDev · Project manager\nPhi Theta Kappa · VP of Scholarship and research lead\nMelo Melo · Shift lead",
   education:

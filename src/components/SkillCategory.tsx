@@ -13,7 +13,7 @@ const SkillCategory = ({
   <section
     className={`skill-category${fullWidth ? " skill-category-wide" : ""}`}
   >
-    <h2>{title}</h2>
+    <h3>{title}</h3>
     <ul className="skill-tiles">
       {skills.map((skill) => (
         <SkillTile key={skill.name} skill={skill} />

@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
-import Terminal from "../components/Terminal";
+import ExperienceSection from "../components/ExperienceSection";
+import SkillsSection from "../components/SkillsSection";
+import AboutSection from "../components/AboutSection";
+import EducationSection from "../components/EducationSection";
+import ContactSection from "../components/ContactSection";
 import HonorsSection from "../components/HonorsSection";
 import PageMeta from "../components/PageMeta";
 import TechStack from "../components/TechStack";
 import { projects } from "../data/projects";
-import { experience, leadership } from "../data/experience";
 import chat from "../assets/folio/chatPage.png";
 
 const featured = [
@@ -116,67 +119,12 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      <section
-        tabIndex={-1}
-        id="experience"
-        className="wrap block-section divided"
-      >
-        <div>
-          <h2>Experience &amp; leadership</h2>
-          <Link to="/experience">Full experience ↗</Link>
-        </div>
-        <div>
-          {[...leadership, ...experience].map((item) => (
-            <article key={item.title}>
-              <small>{item.date}</small>
-              <h3>{item.title}</h3>
-              <strong>{item.organization}</strong>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section tabIndex={-1} id="about" className="wrap block-section bio-grid">
-        <div>
-          <h2>About me</h2>
-          <p>
-            I’m based in Atlanta. I like working on questions like how to find
-            the right passage in a stack of lecture notes, or which friends two
-            people have in common. I explored both in Folio and Bond.
-          </p>
-          <h3>Georgia Institute of Technology</h3>
-          <p>
-            B.S. in Computer Science, expected May 2028
-            <br />
-            AI &amp; Information Internetworks
-          </p>
-          <h3>Santa Monica College</h3>
-          <p>A.S. in Computer Science, June 2026 · 4.0 GPA</p>
-          <Link to="/about">My background ↗</Link>
-        </div>
-        <Terminal />
-        <details>
-          <summary>Skills &amp; languages</summary>
-          <p>Python, C++, C, Java, JavaScript, TypeScript, SQL</p>
-          <p>
-            React, Next.js, Node.js, PostgreSQL, Redis, BullMQ, Firebase, Git
-          </p>
-          <p>Burmese, English and Mandarin</p>
-          <Link to="/skills">Full toolkit ↗</Link>
-        </details>
-      </section>
+      <ExperienceSection />
+      <SkillsSection />
+      <AboutSection />
+      <EducationSection />
       <HonorsSection />
-      <section tabIndex={-1} className="block-section" id="contact">
-        <div className="wrap">
-          <h2>Let’s talk.</h2>
-          <p>I’m open to software engineering internships and co-ops.</p>
-          <a href="mailto:zthan3@gatech.edu">zthan3@gatech.edu</a>
-          <a href="https://www.linkedin.com/in/zaw-lin-than-88541b192">
-            LinkedIn ↗
-          </a>
-          <Link to="/contact">Contact details ↗</Link>
-        </div>
-      </section>
+      <ContactSection />
     </div>
   );
 }

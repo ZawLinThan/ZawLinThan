@@ -160,11 +160,7 @@
 .work-title {
   margin-bottom: 28px;
 }
-.work-title a,
-.bio-grid > div:first-child a,
-.bio-grid details a,
-.divided a,
-#contact.block-section a {
+.work-title a {
   font-weight: 700;
   color: var(--accent);
 }
@@ -298,32 +294,6 @@
 }
 .bio-grid h2 {
   margin-bottom: 14px;
-}
-.bio-grid details {
-  grid-column: 1/-1;
-  border-top: 1px solid var(--border);
-  padding-top: 24px;
-}
-.bio-grid summary {
-  font-weight: 700;
-  font-size: 1.15rem;
-  margin-bottom: 10px;
-}
-.bio-grid a,
-.divided a,
-#contact.block-section a {
-  margin: 18px 20px 0 0;
-  display: inline-block;
-}
-.portfolio #honors {
-  border-top: 1px solid var(--border);
-  padding-block: 50px;
-}
-.portfolio #honors h2 {
-  font: 700 clamp(1.8rem, 3vw, 2.5rem)/1.2 var(--display);
-  text-transform: none;
-  letter-spacing: -0.045em;
-  color: var(--ink);
 }
 #contact.block-section {
   background: var(--accent-surface);
@@ -489,8 +459,7 @@
 @media (max-width: 640px) {
   .portfolio-nav,
   .portfolio > .wrap,
-  #contact .wrap,
-  .portfolio #honors {
+  #contact .wrap {
     width: 90%;
   }
   .portfolio-nav .wordmark {
@@ -585,5 +554,288 @@
   }
   .portfolio-nav .wordmark {
     font-size: 0.92rem;
+  }
+}
+
+.portfolio-nav nav a {
+  position: relative;
+  padding-block: 6px;
+}
+.portfolio-nav nav a[aria-current] {
+  color: var(--accent);
+}
+.portfolio-nav nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  background: currentColor;
+  height: 2px;
+  border-radius: 2px;
+}
+.portfolio > section:focus {
+  outline: none;
+}
+.portfolio > section:focus-visible h2 {
+  color: var(--accent);
+}
+.bio-grid p + p {
+  margin-top: 14px;
+}
+#skills h2,
+#education h2 {
+  margin-bottom: 30px;
+}
+.skill-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 44px;
+}
+.skill-category-wide {
+  grid-column: 1/-1;
+}
+.skill-category h3,
+.spoken h3,
+.coursework h3 {
+  font-size: 1.13rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 15px;
+}
+.skill-category:not(.skill-category-wide),
+.spoken,
+.coursework {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+.skill-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+}
+.skill-category-wide .skill-tiles {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.skill-tile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface-soft);
+  padding: 10px;
+  border-radius: 10px;
+  line-height: 1.25;
+  font-size: 0.91rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.skill-symbol {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: white;
+  border-radius: 8px;
+  color: #214bfa;
+  font: 600 12px var(--mono);
+}
+.skill-symbol img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.skill-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-tile:hover {
+    background: var(--accent-surface);
+    transform: translateY(-2px);
+  }
+}
+.spoken,
+.coursework {
+  margin-top: 28px;
+}
+.spoken dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.spoken dt {
+  font-weight: 600;
+}
+.spoken dd {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+#education .education-list li {
+  border-radius: 16px;
+  padding: 22px;
+}
+#education .education-list p {
+  font-size: 0.96rem;
+}
+#education .education-details {
+  margin: 12px 0;
+}
+.coursework ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+.coursework li {
+  font-size: 0.95rem;
+  padding: 5px 12px;
+  background: var(--surface-soft);
+  border-radius: 8px;
+}
+#honors ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#honors li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+#honors li + li {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+}
+#honors small {
+  white-space: nowrap;
+}
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+  margin-top: 17px;
+}
+.contact-actions > a,
+.contact-actions .resume-trigger:not(.home-action) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-weight: 700;
+  min-height: 42px;
+}
+.contact-actions .action-icon {
+  width: 16px;
+  height: 16px;
+}
+.project-card,
+.project-facts {
+  border-radius: 16px;
+}
+.project-filebar {
+  background: var(--surface-soft);
+}
+.page-heading h1 {
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+.project-card .tags li,
+.project-facts .tags li {
+  border: none;
+  background: var(--surface-soft);
+  border-radius: 6px;
+}
+.project-links .button {
+  border-radius: 32px;
+}
+@media (max-width: 1190px) {
+  .skill-category-wide .skill-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .skill-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  .portfolio-nav nav {
+    padding: 2px 0 4px;
+  }
+  .skill-categories {
+    gap: 22px;
+  }
+  .skill-tile {
+    font-size: 0.85rem;
+    gap: 7px;
+    padding: 8px;
+  }
+  .skill-symbol {
+    width: 29px;
+    height: 29px;
+  }
+  .skill-symbol img {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 790px) {
+  .skill-categories {
+    grid-template-columns: 1fr;
+  }
+  .skill-category-wide .skill-tiles,
+  .skill-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .education-list {
+    grid-template-columns: 1fr;
+  }
+  #honors li {
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+}
+@media (max-width: 560px) {
+  .skill-category-wide .skill-tiles,
+  .skill-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spoken dl {
+    font-size: 0.89rem;
+    gap: 6px;
+  }
+  .spoken dd {
+    font-size: 0.83rem;
+  }
+  .skill-tiles {
+    gap: 8px;
+  }
+  .portfolio-nav nav {
+    font-size: clamp(11px, 3.5vw, 14px);
+  }
+  #education .education-list li {
+    padding: 16px;
+  }
+}
+@media (max-width: 365px) {
+  .skill-tile {
+    font-size: 0.76rem;
+    padding: 6px;
+    gap: 5px;
+  }
+  .skill-symbol {
+    width: 25px;
+    height: 25px;
+    font-size: 10px;
   }
 }
