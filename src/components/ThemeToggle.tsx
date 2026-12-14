@@ -31,7 +31,7 @@ const ThemeToggle = () => {
     <button
       type="button"
       className="theme-toggle"
-      aria-label="Cream theme"
+      aria-label="Light theme"
       aria-pressed={cream}
       onClick={toggle}
     >

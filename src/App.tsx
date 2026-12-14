@@ -10,6 +10,7 @@ import ContactPage from "./pages/ContactPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import SkillsPage from "./pages/SkillsPage";
 import "./App.css";
+import "./Portfolio.css";
 
 const App = () => {
   return (

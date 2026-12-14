@@ -4,12 +4,20 @@ import Header from "./Header";
 import Footer from "./Footer";
 import VersionNotice from "./VersionNotice";
 const SiteLayout = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView({
+        block: hash === "#terminal" ? "center" : "start",
+      });
+      target.focus({ preventScroll: true });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
     main.current?.focus({ preventScroll: true });
-  }, [pathname]);
+  }, [pathname, hash, key]);
   return (
     <>
       <a className="skip-link" href="#main">

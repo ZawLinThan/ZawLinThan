@@ -77,18 +77,19 @@ export const projects: Project[] = [
   },
   {
     slug: "waddleworks",
-    title: "WaddleWorks - Graph Algorithms",
+    title: "WaddleWorks",
     category: "Algorithms",
     date: "November 2026",
     status: "Done",
     summary:
       "A Java city planning simulation for road networks and electrical grids.",
     description:
-      "Implemented graph algorithms for a city planning simulation. The road network supports neighborhood tracking and route finding, while the electrical grid supports power site selection and minimum-length wiring.",
+      "For my CS 1332 project at Georgia Tech, I modeled a city with two weighted graphs. Roads connect intersections and carry travel times. Wires connect buildings and carry lengths. Each building links to its closest road intersection, so the planner can route between buildings without treating wires as roads.",
     highlights: [
-      "Tracked connected neighborhoods with a disjoint-set structure.",
-      "Calculated routes that minimize avoided intersection types before travel time.",
-      "Selected central power sites with shortest paths and consolidated wiring with a minimum spanning tree.",
+      "I used Union-Find to update the neighborhood count as new roads joined previously separate components.",
+      "I used breadth-first search for the fewest road segments and a modified Dijkstra search for travel time. The priority queue ranks routes by how many intersections of the selected types they cross, then by total time.",
+      "I ran Dijkstra’s algorithm from each candidate power site and chose the one with the smallest sum of wire distances to all buildings.",
+      "I used Kruskal’s algorithm to retain a minimum spanning tree and calculated the fraction of wiring removed.",
     ],
     stack: ["Java", "Graphs", "Dijkstra's algorithm", "Disjoint Set", "Minimum Spanning Tree"],
     screenshots: [],

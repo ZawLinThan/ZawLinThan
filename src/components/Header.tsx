@@ -1,36 +1,30 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
-
-const destinations = [
-  ["/", "Home"],
-  ["/about", "About"],
-  ["/projects", "Projects"],
-  ["/skills", "Skills"],
-  ["/experience", "Experience"],
-  ["/contact", "Contact"],
-];
+import ResumeViewer from "./ResumeViewer";
+import ActionIcon from "./ActionIcon";
+import portrait from "../assets/zaw-lin-than-thumbnail.jpg";
 
 const Header = () => (
   <div className="site-header-shell">
-    <header className="site-header wrap">
-      <div className="header-identity">
-        <Link className="wordmark" to="/" aria-label="Zaw Lin Than home">
-          <span className="brand-mark" aria-hidden="true">
-            &gt;_
-          </span>
-          <span>Zaw Lin Than</span>
-        </Link>
-        <ThemeToggle />
-      </div>
+    <header className="portfolio-nav wrap">
+      <Link to="/" className="wordmark">
+        <img src={portrait} width="38" height="38" alt="" />
+        Zaw Lin Than
+      </Link>
       <nav aria-label="Main navigation">
-        {destinations.map(([to, label]) => (
-          <NavLink key={to} to={to} end={to === "/"}>
+        {["Projects", "Experience", "About", "Contact"].map((label) => (
+          <Link key={label} to={"/#" + label.toLowerCase()}>
             {label}
-          </NavLink>
+          </Link>
         ))}
       </nav>
+      <div>
+        <ThemeToggle />
+        <ResumeViewer className="nav-resume">
+          Résumé <ActionIcon name="download" />
+        </ResumeViewer>
+      </div>
     </header>
   </div>
 );
-
 export default Header;
