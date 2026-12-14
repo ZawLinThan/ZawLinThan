@@ -1,3 +1,4 @@
+import CampusDemo from "../components/CampusDemo";
 import { Link, useParams } from "react-router-dom";
 import { projects } from "../data/projects";
 import StatusBadge from "../components/StatusBadge";
@@ -24,6 +25,7 @@ const ProjectDetailPage = () => {
         <p>{project.summary}</p>
       </SectionHeading>
 
+      {slug === "waddleworks" && <CampusDemo detail />}
       <div className="detail-grid">
         <div>
           <section className="detail-section">

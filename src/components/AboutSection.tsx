@@ -1,34 +1,25 @@
-import EducationSection from "./EducationSection";
-import ProfilePhoto from "./ProfilePhoto";
-import SectionLabel from "./SectionLabel";
-const AboutSection = () => {
+import Terminal from "./Terminal";
+export default function AboutSection() {
   return (
-    <section id="about" className="about wrap section">
-      <div className="about-introduction">
-        <ProfilePhoto />
-        <div className="about-details">
-          <SectionLabel as="h1">
-            About Me
-          </SectionLabel>
-          <div className="about-body">
-            <p className="about-lead">
-              I’m pursuing a B.S. in Computer Science at Georgia Tech,
-              concentrating in Artificial Intelligence and Information
-              Internetworks.
-            </p>
-            <p>
-              From AI research pipelines to real-time messaging, I enjoy turning
-              ideas into working software. As a project manager at GT WebDev,
-              I’m also leading a team building an AI study assistant. I’m
-              seeking <span className="underline">an internship or co-op</span>{" "}
-              where I can contribute and keep growing.
-            </p>
-          </div>
-        </div>
+    <section tabIndex={-1} id="about" className="wrap block-section bio-grid">
+      <div>
+        <h2>About me</h2>
+        <p>
+          I’m a computer science student at Georgia Tech in Atlanta. I’m
+          particularly interested in how software finds useful connections in
+          large amounts of data.
+        </p>
+        <p>
+          For Folio, that means finding the right passage in a stack of lecture
+          notes. For Bond, it means tracing mutual friendships to suggest people
+          you might know.
+        </p>
+        <p>
+          At GT WebDev, I lead the six-person team building Folio and work on
+          the document processing and search pipeline.
+        </p>
       </div>
-      <EducationSection />
+      <Terminal />
     </section>
   );
-};
-
-export default AboutSection;
+}

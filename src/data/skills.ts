@@ -1,7 +1,6 @@
 export interface Skill {
   name: string;
-  icon?: string;
-  symbol?: string;
+  icon: string;
 }
 
 export const skillGroups: {
@@ -17,7 +16,7 @@ export const skillGroups: {
       { name: "C", icon: "c" },
       { name: "TypeScript", icon: "typescript" },
       { name: "JavaScript", icon: "javascript" },
-      { name: "SQL", symbol: "SQL" },
+      { name: "SQL", icon: "sql" },
     ],
   },
   {
@@ -25,7 +24,7 @@ export const skillGroups: {
     skills: [
       { name: "React", icon: "react" },
       { name: "Next.js", icon: "nextjs" },
-      { name: "TanStack Query", symbol: "↻" },
+      { name: "TanStack Query", icon: "query" },
       { name: "Zustand", icon: "zustand" },
       { name: "HTML5", icon: "html5" },
       { name: "CSS Modules", icon: "css3" },
@@ -38,8 +37,9 @@ export const skillGroups: {
     skills: [
       { name: "Node.js", icon: "nodejs" },
       { name: "Express", icon: "express" },
-      { name: "REST API", symbol: "⇄" },
+      { name: "REST API", icon: "rest" },
       { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Redis", icon: "redis" },
       { name: "MySQL", icon: "mysql" },
       { name: "MongoDB", icon: "mongodb" },
       { name: "Firebase", icon: "firebase" },
@@ -69,4 +69,10 @@ export const skillGroups: {
       { name: "Sentry", icon: "sentry" },
     ],
   },
+];
+
+export const spokenLanguages = [
+  { name: "English", level: "Proficient" },
+  { name: "Mandarin", level: "Proficient" },
+  { name: "Burmese", level: "Native" },
 ];

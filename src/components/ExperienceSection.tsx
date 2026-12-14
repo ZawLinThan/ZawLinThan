@@ -1,16 +1,188 @@
-import { experience } from "../data/experience";
-import TimelineItem from "./TimelineItem";
-import SectionLabel from "./SectionLabel";
+import { useState } from "react";
+import { timeline } from "../data/experience";
+import "./ExperienceSection.css";
 
-const ExperienceSection = () => (
-  <section id="experience" className="experience wrap section">
-    <SectionLabel>Experience</SectionLabel>
-    <div className="timeline">
-      {experience.map((item) => (
-        <TimelineItem key={item.title} {...item} />
-      ))}
-    </div>
-  </section>
-);
+function month(value: string) {
+  const [year, number] = value.split("-").map(Number);
+  return year * 12 + number - 1;
+}
+const format = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+});
+function label(value: string) {
+  const index = month(value);
+  return format.format(new Date(Math.floor(index / 12), index % 12));
+}
 
-export default ExperienceSection;
+const icons: Record<string, string> = {
+  "Project Manager":
+    "M3 5h18v14H3z M3 9h18 M7 7h.1 M10 12l-2 2 2 2 M14 12l2 2-2 2",
+  "Vice President of Scholarship":
+    "M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7",
+  "Research Project Lead":
+    "M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M15 15l6 6 M8 12v-2 M12 12V8",
+  "Shift Lead":
+    "M4 11v9h16v-9 M3 9l2-5h14l2 5q-1 5-6 2-3 3-6 0-5 3-6-2z M10 20v-5h4v5",
+  "Website Committee": "M8 7l-6 5 6 5 M16 7l6 5-6 5 M14 4l-4 16",
+};
+export default function ExperienceSection() {
+  const [calendar, setCalendar] = useState(false);
+  const now = new Date();
+  const current = now.getFullYear() * 12 + now.getMonth();
+  const first = Math.floor(
+    Math.min(...timeline.map((role) => month(role.start))) / 12,
+  );
+  const last = Math.floor(
+    Math.max(
+      current,
+      ...timeline.map((role) => month(role.end ?? role.start)),
+    ) / 12,
+  );
+  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const months = years.length * 12;
+  return (
+    <section
+      tabIndex={-1}
+      id="experience"
+      className="wrap block-section career"
+      style={
+        { "--quarter": 100 / (years.length * 4) + "%" } as React.CSSProperties
+      }
+    >
+      <div className="career-heading">
+        <h2>Experience &amp; leadership</h2>
+        <div
+          className="career-switch"
+          role="group"
+          aria-label="Experience view"
+        >
+          {["Timeline", "Calendar"].map((view, index) => (
+            <button
+              key={view}
+              aria-pressed={calendar === Boolean(index)}
+              onClick={() => setCalendar(Boolean(index))}
+            >
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path
+                  d={
+                    index
+                      ? "M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M8 14h2 M14 14h2 M8 17h2"
+                      : "M5 4v16 M10 5h11 M10 12h8 M10 19h11 M3 5h4 M3 12h4 M3 19h4"
+                  }
+                />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
+      {!calendar ? (
+        <ol className="career-list">
+          {timeline.map((role) => (
+            <li key={role.title}>
+              <div className="career-date">
+                <time dateTime={role.start}>{label(role.start)}</time> –{" "}
+                {role.end ? (
+                  <time dateTime={role.end}>{label(role.end)}</time>
+                ) : (
+                  <strong>Present</strong>
+                )}
+              </div>
+              <span className="career-icon" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d={icons[role.title]} />
+                </svg>
+              </span>
+              <div className="career-role">
+                <h3>{role.title}</h3>
+                <div>{role.organization}</div>
+              </div>
+              <p>{role.description}</p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <>
+          <div className="calendar-head" aria-hidden="true">
+            <span>Role &amp; organization</span>
+            <div className="calendar-years">
+              {years.map((year) => (
+                <div key={year}>
+                  <strong>{year}</strong>
+                  <div>
+                    {["Jan", "Apr", "Jul", "Oct"].map((m) => (
+                      <span key={m}>{m}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          {timeline.map((role) => {
+            const start = month(role.start);
+            const end = role.end ? month(role.end) : Math.max(start, current);
+            return (
+              <details key={role.title} open={!role.end}>
+                <summary>
+                  <span className="role-name">
+                    <strong>{role.title}</strong>
+                    <span>{role.organization}</span>
+                  </span>
+                  <span className="calendar-track">
+                    <span className="event-date">
+                      <time dateTime={role.start}>{label(role.start)}</time> –{" "}
+                      {role.end ? (
+                        <time dateTime={role.end}>{label(role.end)}</time>
+                      ) : (
+                        "Present"
+                      )}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="event-bar"
+                      style={{
+                        marginLeft: ((start - first * 12) * 100) / months + "%",
+                        width: ((end - start + 1) * 100) / months + "%",
+                      }}
+                    />
+                  </span>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 8 5 5 5-5" />
+                  </svg>
+                </summary>
+                <p>{role.description}</p>
+              </details>
+            );
+          })}
+        </>
+      )}{" "}
+    </section>
+  );
+}
