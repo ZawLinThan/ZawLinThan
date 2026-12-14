@@ -1,45 +1,189 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import campus from "../assets/campus.webp";
-import { buildings, wires, consolidate } from "../data/campus";
-import "./CampusDemo.css";
-
-const tree = consolidate(wires);
-const total = (edges: typeof wires) =>
-  edges.reduce((sum, edge) => sum + edge.meters, 0);
-const center = (i: number) => [
-  240 + 355 * (i % 4),
-  195 + 310 * Math.floor(i / 4),
-];
-function Grid({ reduced }: { reduced: boolean }) {
-  const edges = reduced ? tree : wires;
-  return (
-    <g>
-      {edges.map(({ a, b }) => (
-        <path
-          key={a + "-" + b}
-          d={`M${center(a)} L${center(b)}`}
-          stroke={reduced ? "#15bc83" : "#2855ff"}
-          strokeWidth={20}
-        />
-      ))}
-      {buildings.map((name, i) => (
-        <circle
-          key={name}
-          cx={center(i)[0]}
-          cy={center(i)[1]}
-          r={23}
-          stroke="var(--gt-paths)"
-          strokeWidth={9}
-          fill="#112143"
-        />
-      ))}
-    </g>
-  );
-}
 import map from "../data/georgiaTech.json";
 import { walk, paths, points, stops, kinds, type Kind } from "../data/walking";
 
+import { consolidate, type Wire } from "../data/campus";
+import "./CampusDemo.css";
+
+const sites = stops.map((stop) => points[stop.doors[0]]);
+// Simulate straight cable spans between mapped entrances. Include each
+// site's three nearest neighbours plus any links needed for connectivity.
+const spans = sites
+  .flatMap(([x, y], a) =>
+    sites
+      .slice(a + 1)
+      .map(([u, v], j) => ({
+        a,
+        b: a + j + 1,
+        meters: Math.round(Math.hypot(x - u, y - v)),
+      })),
+  )
+  .sort((a, b) => a.meters - b.meters);
+const network = new Set(consolidate(spans, sites.length));
+sites.forEach((_, i) =>
+  spans
+    .filter((e) => e.a === i || e.b === i)
+    .slice(0, 3)
+    .forEach((e) => network.add(e)),
+);
+const tree = consolidate([...network], sites.length);
+const total = (edges: Wire[]) => edges.reduce((sum, e) => sum + e.meters, 0);
+const original = total([...network]);
+const line = (edge: Wire) => "M" + sites[edge.a] + "L" + sites[edge.b];
+
+function PowerGrid() {
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const finished = step === tree.length;
+  const chosen = tree.slice(0, step);
+  const current = chosen.at(-1);
+  const length = total(chosen);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => {
+      setStep(step + 1);
+      if (step + 1 === tree.length) setPlaying(false);
+    }, 520);
+    return () => clearInterval(timer);
+  }, [playing, step]);
+  function seek(value: number) {
+    setPlaying(false);
+    setStep(value);
+  }
+  function play() {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (
+      !finished &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      seek(tree.length);
+      return;
+    }
+    if (finished) setStep(0);
+    setPlaying(true);
+  }
+  return (
+    <div className="gt-walk power">
+      <div className="power-caption">
+        <strong>Georgia Tech</strong>
+        <span>Simulated power grid</span>
+      </div>
+      <svg
+        className="power-map"
+        viewBox="520 310 965 820"
+        role="img"
+        aria-label={`${sites.length} campus buildings, ${step} of ${tree.length} connections selected`}
+      >
+        <CampusPaths />
+        {[...network].map((e) => (
+          <path
+            key={line(e)}
+            d={line(e)}
+            className="power-wire"
+            opacity={step || playing ? 0.24 : 1}
+          />
+        ))}
+        {chosen.map((e) => (
+          <path
+            key={line(e)}
+            d={line(e)}
+            className="power-kept"
+            pathLength={1}
+          />
+        ))}
+        {stops.map(({ name }, i) => {
+          const active = current && (current.a === i || current.b === i);
+          return (
+            <circle
+              key={name}
+              cx={sites[i][0]}
+              cy={sites[i][1]}
+              r={active ? 13 : 9}
+              fill={active ? "var(--accent)" : "var(--gt-dot)"}
+              stroke="var(--gt-ring)"
+              strokeWidth="4"
+            >
+              <title>{name}</title>
+            </circle>
+          );
+        })}
+      </svg>
+      <div className="power-caption">
+        <strong>
+          {step || playing
+            ? `${step} / ${tree.length} kept`
+            : `${network.size} wires`}
+        </strong>
+        <span>
+          {step || playing ? length : original} m{" "}
+          {finished && ` · ${original - length} m saved`}
+        </span>
+      </div>
+      <input
+        type="range"
+        aria-label="Kruskal connections selected"
+        min={0}
+        max={tree.length}
+        value={step}
+        onChange={(e) => seek(Number(e.target.value))}
+      />
+      <p aria-live={playing ? "off" : "polite"}>
+        {current
+          ? `${stops[current.a].name} → ${stops[current.b].name} · ${current.meters} m`
+          : "Drag the slider to inspect each connection."}
+      </p>
+      <div className="power-actions">
+        <button className="mode-btn" onClick={play}>
+          {playing
+            ? "Pause"
+            : finished
+              ? "Replay"
+              : step
+                ? "Resume"
+                : "Reduce wiring"}
+        </button>
+        {!finished && (
+          <button className="mode-btn" onClick={() => seek(tree.length)}>
+            Finish
+          </button>
+        )}
+        <button
+          className="mode-btn"
+          disabled={!step && !playing}
+          onClick={() => seek(0)}
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+}
+function CampusPaths() {
+  return (
+    <g>
+      {" "}
+      <path d={map.grass} fill="var(--gt-grass)" />
+      <path d={map.water} fill="var(--gt-water)" />
+      <path
+        d={map.roads}
+        fill="none"
+        stroke="var(--gt-roads)"
+        strokeWidth="8"
+      />
+      <path
+        d={map.blocks}
+        fill="var(--gt-blocks)"
+        stroke="var(--gt-outline)"
+        strokeWidth="1.1"
+      />
+      <path d={paths} fill="none" stroke="var(--gt-paths)" strokeWidth="4" />
+    </g>
+  );
+}
 type View = { cx: number; cy: number; width: number };
 type Pixel = { x: number; y: number };
 const clamp = (v: number, min: number, max: number) =>
@@ -344,26 +488,7 @@ function WalkingMap() {
             strokeLinejoin="round"
             strokeLinecap="round"
           >
-            <path d={map.grass} fill="var(--gt-grass)" />
-            <path d={map.water} fill="var(--gt-water)" />
-            <path
-              d={map.roads}
-              fill="none"
-              stroke="var(--gt-roads)"
-              strokeWidth="8"
-            />
-            <path
-              d={map.blocks}
-              fill="var(--gt-blocks)"
-              stroke="var(--gt-outline)"
-              strokeWidth="1.1"
-            />
-            <path
-              d={paths}
-              fill="none"
-              stroke="var(--gt-paths)"
-              strokeWidth="4"
-            />
+            <CampusPaths />
             {saved > 0 && (
               <polyline
                 points={fastest.route.join(" ")}
@@ -626,8 +751,6 @@ function WalkingMap() {
 }
 export default function CampusDemo({ detail = false }: { detail?: boolean }) {
   const [grid, setGrid] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const edges = reduced ? tree : wires;
   return (
     <section
       className={"campus-demo" + (detail ? " expanded-demo" : "")}
@@ -635,30 +758,7 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
     >
       <div>
         {grid ? (
-          <>
-            <div className="campus-map">
-              <img
-                src={campus}
-                width="1536"
-                height="1024"
-                alt="Illustrated campus with twelve blocks on a street grid"
-              />
-              <svg viewBox="0 0 1536 1024" aria-hidden="true">
-                <Grid reduced={reduced} />
-              </svg>
-            </div>
-            <div className="route-info">
-              <div role="status">
-                <strong>
-                  {edges.length} wires · {total(edges)} m
-                </strong>
-                <span>{total(wires) - total(edges)} m saved</span>
-              </div>
-              <button className="mode-btn" onClick={() => setReduced(!reduced)}>
-                {reduced ? "Restore grid" : "Reduce wiring"}
-              </button>
-            </div>
-          </>
+          <PowerGrid />
         ) : (
           <>
             <div className="demo-caption">
@@ -688,8 +788,9 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
               <h2>Keep every building connected</h2>
               <p>
                 Reduce the wiring to see Kruskal’s algorithm select the shortest
-                available wire that connects two separate groups. With 12
-                buildings, it takes just 11 wires to connect the campus.
+                available wire that connects two separate groups. The green
+                lines connect all {sites.length} buildings with {tree.length}{" "}
+                wires.
               </p>
               <p>
                 That saves cable, but it also removes every backup path. A
@@ -713,8 +814,9 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
             </>
           )}
           <small>
-            Interactive adaptation of my Java project. The power grid is
-            fictional.
+            Interactive adaptation of my Java project. Cable lengths are
+            straight-line estimates between mapped entrances. The wiring is
+            simulated.
           </small>
         </div>
       ) : null}

@@ -60,6 +60,7 @@ export default function ExperienceSection() {
           {["Timeline", "Calendar"].map((view, index) => (
             <button
               key={view}
+              aria-label={view}
               aria-pressed={calendar === Boolean(index)}
               onClick={() => setCalendar(Boolean(index))}
             >

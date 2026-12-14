@@ -80,8 +80,8 @@ buildings.forEach((_, a) => {
   if (a < 8) wires.push({ a, b: a + 4, meters: 70 + ((a * 29) % 55) });
 });
 // Kruskal's algorithm joins separate components in increasing length order.
-export function consolidate(edges: Wire[]) {
-  const parent = buildings.map((_, i) => i);
+export function consolidate(edges: Wire[], size = buildings.length) {
+  const parent = Array.from({ length: size }, (_, i) => i);
   function root(i: number): number {
     if (parent[i] !== i) parent[i] = root(parent[i]);
     return parent[i];
