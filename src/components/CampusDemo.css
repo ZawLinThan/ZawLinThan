@@ -4,22 +4,6 @@
   max-width: 570px;
   margin-inline: auto;
 }
-.campus-map {
-  position: relative;
-  overflow: hidden;
-  border-radius: 6% / 9%;
-  background: white;
-}
-.campus-map img {
-  width: 100%;
-  height: auto;
-}
-.campus-map svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
 .route-info,
 .demo-caption,
 .demo-tabs,
@@ -535,4 +519,72 @@
 .gt-comparison p {
   font-size: 0.8rem;
   width: 100%;
+}
+.power {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.power-map {
+  display: block;
+  width: 100%;
+  max-height: 48vh;
+  background: var(--gt-land);
+  border-radius: 14px;
+}
+.power-wire,
+.power-kept {
+  stroke: var(--gt-route);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.3s;
+}
+.power-kept {
+  stroke: var(--success);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.power-caption,
+.power-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.power-caption {
+  justify-content: space-between;
+  font-size: 0.91rem;
+  font-variant-numeric: tabular-nums;
+}
+.power-caption span,
+.power p {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.power p {
+  min-height: 2.9em;
+  line-height: 1.45;
+}
+.power input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.power-actions button:first-child {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.power-actions button:disabled {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .power-kept {
+    stroke-dasharray: 1;
+    animation: trace-route 0.38s ease-out;
+  }
+  .power-map circle {
+    transition:
+      r 0.23s,
+      fill 0.23s;
+  }
 }

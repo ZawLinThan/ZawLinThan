@@ -839,3 +839,112 @@
     font-size: 10px;
   }
 }
+
+/* Keep the static layout fully readable without scroll timelines. */
+@media (prefers-reduced-motion: no-preference) {
+  .career-switch button {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+  .career :is(.calendar-head, .career-list),
+  .career details {
+    animation: career-view-in 260ms ease-out;
+  }
+  .career .event-bar {
+    transform-origin: left;
+    animation: calendar-span 420ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  @supports (animation-timeline: view()) and
+    (animation-range: cover 0px cover 120px) {
+    .portfolio
+      :is(
+        .block-section h2,
+        .work-list > a,
+        .skill-category,
+        .career-role,
+        .career-list p,
+        .education-list > li,
+        #honors li
+      ) {
+      animation: portfolio-arrival ease-out both;
+      animation-timeline: view(block);
+      animation-range: cover 0px cover min(16vh, 128px);
+    }
+    .portfolio .work-list > a:focus-visible,
+    .portfolio .education-list > li:focus-within {
+      animation: none;
+    }
+    /* The image moves inside its clipped card, independent of hover. */
+    .portfolio .work-list > a:first-child {
+      view-timeline: --folio block;
+    }
+    .portfolio .work-list img {
+      transform-origin: center bottom;
+      animation: folio-depth ease-out both;
+      animation-timeline: --folio;
+      animation-range: cover 0% cover 48%;
+    }
+    .career-list li {
+      view-timeline: --role block;
+    }
+    .career-icon svg {
+      animation: milestone ease-out both;
+      animation-timeline: --role;
+      animation-range: cover 0px cover 120px;
+    }
+    .career-list li:not(:last-child) .career-icon::after {
+      transform-origin: top;
+      animation: connect-roles linear both;
+      animation-timeline: --role;
+      animation-range: entry 76px entry calc(100% + 76px);
+    }
+  }
+}
+@keyframes portfolio-arrival {
+  from {
+    opacity: 0.56;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes folio-depth {
+  from {
+    translate: 0 7%;
+    scale: 0.965;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes milestone {
+  from {
+    scale: 0.78;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes connect-roles {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes career-view-in {
+  from {
+    opacity: 0.75;
+    translate: 0 5px;
+  }
+}
+@keyframes calendar-span {
+  from {
+    scale: 0 1;
+  }
+}
