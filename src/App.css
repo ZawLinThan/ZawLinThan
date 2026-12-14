@@ -795,7 +795,6 @@ h1.section-label {
 }
 .project-facts {
   margin-bottom: 28px;
-  border-top: 3px solid var(--accent);
 }
 .project-facts > div + div {
   border-top: 1px solid var(--border);

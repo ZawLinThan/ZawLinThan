@@ -1,7 +1,7 @@
 const honors = [
   [
     "HackATL",
-    "4th place and honorable mention among roughly 60 teams",
+    "4th place and Honorable Mention among ~ 60 teams",
     "Oct 2026",
   ],
   [
@@ -16,6 +16,7 @@ const honors = [
   ],
   ["Jack Kent Cooke Transfer Scholarship", "Semifinalist", "Mar 2026"],
 ];
+
 export default function HonorsSection() {
   return (
     <section id="honors" className="wrap block-section divided">

@@ -1,7 +1,9 @@
 import ActionIcon from "./ActionIcon";
 import ResumeViewer from "./ResumeViewer";
+
 const courses = [
   "Data Structures & Algorithms",
+  "Database Systems",
   "Linear Algebra",
   "Discrete Math",
   "Multivariable Calculus",

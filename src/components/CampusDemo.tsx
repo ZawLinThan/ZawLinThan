@@ -1,15 +1,7 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import campus from "../assets/campus.webp";
-import {
-  buildings,
-  junctions,
-  lake,
-  tolls,
-  routeTo,
-  wires,
-  consolidate,
-} from "../data/campus";
+import { buildings, wires, consolidate } from "../data/campus";
 import "./CampusDemo.css";
 
 const tree = consolidate(wires);
@@ -37,7 +29,7 @@ function Grid({ reduced }: { reduced: boolean }) {
           cx={center(i)[0]}
           cy={center(i)[1]}
           r={23}
-          stroke="white"
+          stroke="var(--gt-paths)"
           strokeWidth={9}
           fill="#112143"
         />
@@ -45,64 +37,596 @@ function Grid({ reduced }: { reduced: boolean }) {
     </g>
   );
 }
-function Road({ destination, path }: { destination: number; path: number[] }) {
-  const start = junctions[path[0]],
-    end = junctions[path.at(-1)!];
-  const finish = end.y + (destination < 8 ? -45 : 66);
-  const d = `M${start.x} ${start.y + 68} ${path.map((i) => junctions[i].x + "," + junctions[i].y).join(" ")} ${end.x} ${finish}`;
+import map from "../data/georgiaTech.json";
+import { walk, paths, points, stops, kinds, type Kind } from "../data/walking";
+
+type View = { cx: number; cy: number; width: number };
+type Pixel = { x: number; y: number };
+const clamp = (v: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, v));
+function move(
+  view: View,
+  scale: number,
+  at: Pixel,
+  delta: Pixel = { x: 0, y: 0 },
+) {
+  const width = clamp(view.width * scale, 120, 1480);
+  return {
+    width,
+    cx: clamp(
+      view.cx + at.x * (view.width - width) - delta.x * view.width,
+      180 + width / 2,
+      1660 - width / 2,
+    ),
+    cy: clamp(
+      view.cy + at.y * (view.width - width) - delta.y * view.width,
+      120 + width * 0.3,
+      1210 - width * 0.3,
+    ),
+  };
+}
+const middle = { x: 0, y: 0 };
+function gesture(pointers: Map<number, Pixel>) {
+  const [a, b = a] = pointers.values();
+  return {
+    x: (a.x + b.x) / 2,
+    y: (a.y + b.y) / 2,
+    size: Math.max(0.01, Math.hypot(a.x - b.x, a.y - b.y)),
+  };
+}
+
+function useCamera(bounds: View & { span: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pixels, setPixels] = useState(550);
+  // Reserve space for the floating controls and endpoint radius on narrow maps.
+  const fit = useMemo(() => {
+    const w = Math.max(240, pixels);
+    const width = Math.max(
+      bounds.width,
+      bounds.span * 1.4,
+      (bounds.span * w) / (w - 88),
+    );
+    const inset = Math.max(0, 64 - w * (0.5 - (0.5 * bounds.span) / width));
+    return { ...bounds, width, cx: bounds.cx + (width * inset) / w };
+  }, [bounds, pixels]);
+  const [custom, setCustom] = useState<View | null>(null);
+  const pointers = useRef(new Map<number, Pixel>());
+  const dragged = useRef(false);
+  const view = custom ?? fit;
+  function zoom(scale: number) {
+    setCustom(move(view, scale, middle));
+  }
+  useEffect(() => {
+    const el = ref.current!;
+    const observer = new ResizeObserver(() => setPixels(el.clientWidth));
+    observer.observe(el);
+    function wheel(event: WheelEvent) {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      const rect = el.getBoundingClientRect();
+      const at = {
+        x: (event.clientX - rect.left) / rect.width - 0.5,
+        y: (event.clientY - rect.top) / rect.width - 0.3,
+      };
+      setCustom((prev) =>
+        move(prev ?? fit, Math.exp(clamp(event.deltaY * 0.01, -0.4, 0.4)), at),
+      );
+    }
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("wheel", wheel);
+    };
+  }, [fit]);
+  function location(e: React.PointerEvent) {
+    const r = ref.current!.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) / r.width - 0.5,
+      y: (e.clientY - r.top) / r.width - 0.3,
+    };
+  }
+  function end(e: React.PointerEvent) {
+    pointers.current.delete(e.pointerId);
+  }
+  const handlers = {
+    onPointerDown(e: React.PointerEvent) {
+      if (e.button !== 0) return;
+      if (!pointers.current.size) dragged.current = false;
+      else dragged.current = true;
+      pointers.current.set(e.pointerId, location(e));
+      (e.target as Element).setPointerCapture(e.pointerId);
+    },
+    onPointerMove(e: React.PointerEvent) {
+      const active = pointers.current;
+      const last = active.get(e.pointerId);
+      if (!last) return;
+      const next = location(e);
+      if (
+        !dragged.current &&
+        Math.hypot(next.x - last.x, next.y - last.y) * pixels < 5
+      )
+        return;
+      dragged.current = true;
+      const before = gesture(active);
+      active.set(e.pointerId, next);
+      const after = gesture(active);
+      setCustom((prev) =>
+        move(prev ?? fit, before.size / after.size, after, {
+          x: after.x - before.x,
+          y: after.y - before.y,
+        }),
+      );
+    },
+    onPointerUp: end,
+    onPointerCancel: end,
+    onLostPointerCapture: end,
+    onClickCapture(e: React.MouseEvent) {
+      if (e.detail && dragged.current) e.stopPropagation();
+    },
+    onKeyDown(e: React.KeyboardEvent) {
+      const offsets: Record<string, Pixel> = {
+        ArrowLeft: { x: 0.12, y: 0 },
+        ArrowRight: { x: -0.12, y: 0 },
+        ArrowUp: { x: 0, y: 0.12 },
+        ArrowDown: { x: 0, y: -0.12 },
+      };
+      if (offsets[e.key]) setCustom(move(view, 1, middle, offsets[e.key]));
+      else if (e.key === "+" || e.key === "=") zoom(0.7);
+      else if (e.key === "-") zoom(1 / 0.7);
+      else if (e.key === "Home") setCustom(null);
+      else return;
+      e.preventDefault();
+    },
+  };
+  return { ref, handlers, pixels, view, zoom, reset: () => setCustom(null) };
+}
+
+const symbols: Record<Kind, string> = {
+  Stairs: "M2 19h5v-5h5V9h5V4h5",
+  Crossings: "M3 4h18M3 20h18M5 8v8m5-8v8m5-8v8m5-8v8",
+  Bridges: "M2 11h20M4 19a8 6 0 0 1 16 0M5 7v4m14-4v4",
+  Inclines: "M2 19h20V6ZM3 12l10-7m-5 0h5v5",
+  Construction: "M3 7h18v8H3zM6 15v5m12-5v5M4 14l6-7m0 8 6-8m0 8 5-6",
+};
+const descriptions: Record<Kind, string> = {
+  Stairs: "Mapped stair flights",
+  Crossings: "Pedestrian crossings",
+  Bridges: "Pedestrian bridges",
+  Inclines: "Mapped slopes in either direction. Grade unknown.",
+  Construction: "Footway tagged for construction. Current status unverified.",
+};
+function SymbolIcon({ kind }: { kind: Kind }) {
   return (
-    <>
-      <g strokeLinecap="round" strokeLinejoin="round" fill="none">
-        <path d={d} stroke="white" strokeWidth="31" />
-        <path
-          key={d}
-          className="drive"
-          pathLength="1"
-          d={d}
-          stroke="#1649ff"
-          strokeWidth="21"
-        />
-      </g>
-      {[...tolls].map((i) => (
-        <g key={i} transform={`translate(${junctions[i].x} ${junctions[i].y})`}>
-          <circle r="31" fill="#ffcc45" stroke="white" strokeWidth="7" />
-          <text
-            y="16"
-            textAnchor="middle"
-            fontSize="46"
-            fontWeight="bold"
-            fill="#392610"
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={symbols[kind]} />
+    </svg>
+  );
+}
+function duration(meters: number) {
+  return Math.max(1, Math.round(meters / 80));
+}
+function WalkingMap() {
+  const [from, setFrom] = useState(0);
+  const [to, setTo] = useState(1);
+  const [lastMarker, setLastMarker] = useState<Kind | null>(null);
+  const [avoid, setAvoid] = useState<Kind[]>(["Stairs"]);
+  const fastest = useMemo(() => walk(from, to), [from, to]);
+  const preferred = useMemo(
+    () => (avoid.length ? walk(from, to, avoid) : fastest),
+    [from, to, avoid, fastest],
+  );
+  const { route, meters } = preferred;
+  const count = (trip: typeof fastest) =>
+    trip.obstacles.filter((o) => avoid.includes(o.kind)).length;
+  const remaining = count(preferred);
+  const saved = count(fastest) - remaining;
+  const avoidedTypes = avoid.filter((k) =>
+    fastest.obstacles.some((o) => o.kind === k),
+  );
+  const extraMinutes = duration(meters) - duration(fastest.meters);
+
+  const combined = [...route, ...fastest.route];
+  const xs = combined.map((p) => p[0]),
+    ys = combined.map((p) => p[1]);
+  const left = Math.min(...xs),
+    top = Math.min(...ys),
+    right = Math.max(...xs),
+    bottom = Math.max(...ys);
+
+  const { ref, handlers, reset, zoom, view, pixels } = useCamera(
+    useMemo(
+      () => ({
+        cx: (left + right) / 2,
+        cy: (top + bottom) / 2,
+        span: right - left,
+        width: Math.max(470, (bottom - top) * 2.35),
+      }),
+      [left, right, top, bottom],
+    ),
+  );
+  const { width, cx, cy } = view;
+  const height = width * 0.6,
+    x = cx - width / 2,
+    y = cy - height / 2;
+
+  function toggle(kind: Kind, marker = false) {
+    setLastMarker(marker ? kind : null);
+    setAvoid((old) =>
+      old.includes(kind) ? old.filter((k) => k !== kind) : [...old, kind],
+    );
+    reset();
+    setSelected(null);
+  }
+  const [selected, setSelected] = useState<number | null>(null);
+  // Collapse adjacent flights at overview scale. Zooming in separates them.
+  const markers: { left: number; top: number; kind: Kind }[] = [];
+  for (const { kind, at } of [...preferred.obstacles, ...fastest.obstacles]) {
+    const left = ((at[0] - x) * pixels) / width,
+      top = ((at[1] - y) * pixels) / width;
+    if (left < 12 || left > pixels - 12 || top < 12 || top > pixels * 0.6 - 12)
+      continue;
+    if (markers.some((m) => Math.hypot(m.left - left, m.top - top) < 26))
+      continue;
+    markers.push({ left, top, kind });
+  }
+  const activeStop = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (selected === null) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!activeStop.current?.contains(event.target as Node))
+        setSelected(null);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [selected]);
+  const swap = () => {
+    reset();
+    setFrom(to);
+    setTo(from);
+  };
+  function choose(i: number, start: boolean) {
+    setLastMarker(null);
+    if (i === (start ? to : from)) swap();
+    else if (start) setFrom(i);
+    else setTo(i);
+    reset();
+    setSelected(null);
+  }
+  function picker(start: boolean) {
+    return (
+      <label>
+        <span aria-hidden="true">{start ? "A" : "B"}</span>
+        <select
+          aria-label={start ? "From" : "To"}
+          value={start ? from : to}
+          onChange={(e) => choose(Number(e.target.value), start)}
+        >
+          {stops.map(({ name }, i) => (
+            <option key={name} value={i}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
+  return (
+    <div className="gt-walk">
+      <div className="gt-pickers">
+        {picker(true)}
+        <button onClick={swap} aria-label="Swap start and destination">
+          ⇄
+        </button>
+        {picker(false)}
+      </div>
+      <div className="gt-map-frame">
+        <div
+          className="gt-plan"
+          ref={ref}
+          {...handlers}
+          tabIndex={0}
+          role="group"
+          aria-label="Georgia Tech map. Arrow keys pan, plus and minus zoom, Home fits the route."
+        >
+          <svg
+            viewBox={[x, y, width, height].join(" ")}
+            aria-hidden="true"
+            strokeLinejoin="round"
+            strokeLinecap="round"
           >
-            $
-          </text>
-        </g>
-      ))}
-      <circle
-        cx={start.x}
-        cy={start.y + 68}
-        r="31"
-        fill="#214bfa"
-        stroke="white"
-        strokeWidth="11"
-      />
-      <g transform={`translate(${end.x} ${finish})`}>
-        <path
-          d="M0 2 C-16 -21 -55 -49 -55 -84 A55 55 0 1 1 55 -84 C55 -49 16 -21 0 2Z"
-          fill="#ff5237"
-          stroke="white"
-          strokeWidth="8"
-        />
-        <circle cy="-84" r="19" fill="white" />
-      </g>
-    </>
+            <path d={map.grass} fill="var(--gt-grass)" />
+            <path d={map.water} fill="var(--gt-water)" />
+            <path
+              d={map.roads}
+              fill="none"
+              stroke="var(--gt-roads)"
+              strokeWidth="8"
+            />
+            <path
+              d={map.blocks}
+              fill="var(--gt-blocks)"
+              stroke="var(--gt-outline)"
+              strokeWidth="1.1"
+            />
+            <path
+              d={paths}
+              fill="none"
+              stroke="var(--gt-paths)"
+              strokeWidth="4"
+            />
+            {saved > 0 && (
+              <polyline
+                points={fastest.route.join(" ")}
+                stroke="var(--gt-baseline)"
+                strokeWidth="4"
+                strokeDasharray="6 7"
+                vectorEffect="non-scaling-stroke"
+                fill="none"
+              />
+            )}
+            <polyline
+              key={from + "-" + to + "-" + avoid.join()}
+              points={route.join(" ")}
+              className="drive"
+              pathLength="1"
+              stroke="var(--gt-route)"
+              strokeWidth="5"
+              vectorEffect="non-scaling-stroke"
+              fill="none"
+            />
+          </svg>
+          {markers.map(({ left, top, kind }, i) => (
+            <button
+              key={i + kind}
+              className="gt-feature"
+              style={{ left, top }}
+              aria-pressed={avoid.includes(kind)}
+              aria-label={"Avoid " + kind.toLowerCase()}
+              title={descriptions[kind] + " Click to toggle avoidance."}
+              onClick={() => toggle(kind, true)}
+            >
+              <SymbolIcon kind={kind} />
+            </button>
+          ))}
+          {stops.map(({ name, doors }, i) => {
+            const marker = i === from ? "A" : i === to ? "B" : "";
+            const [mx, my] =
+              i === from
+                ? route[0]
+                : i === to
+                  ? route[route.length - 1]
+                  : points[doors[0]];
+            const left = ((mx - x) * pixels) / width,
+              top = ((my - y) * pixels) / width;
+            if (
+              left < 4 ||
+              left > pixels - 4 ||
+              top < 4 ||
+              top > pixels * 0.6 - 4
+            )
+              return null;
+            const half = Math.min(94, pixels / 2 - 5);
+            const open = selected === i;
+            const above = top >= pixels * 0.3;
+            const popupHeight = 84;
+            const popupTop = clamp(
+              above ? top - popupHeight - 18 : top + 18,
+              4,
+              pixels * 0.6 - popupHeight - 4,
+            );
+            return (
+              <div
+                key={name}
+                ref={open ? activeStop : null}
+                onBlur={(e) => {
+                  if (open && !e.currentTarget.contains(e.relatedTarget))
+                    setSelected(null);
+                }}
+                onKeyDown={(e) => {
+                  if (open && e.key === "Escape") {
+                    e.stopPropagation();
+                    activeStop.current?.querySelector("button")?.focus();
+                    setSelected(null);
+                  }
+                }}
+              >
+                <button
+                  className="gt-stop"
+                  style={{ left, top }}
+                  aria-expanded={open}
+                  aria-label={
+                    name +
+                    (marker === "A"
+                      ? ", current start"
+                      : marker === "B"
+                        ? ", current destination"
+                        : "")
+                  }
+                  onClick={() => setSelected(open ? null : i)}
+                >
+                  <span className="gt-dot">{marker}</span>
+                  <span
+                    aria-hidden="true"
+                    className="gt-tip"
+                    style={{
+                      left:
+                        14 + clamp(left, half + 4, pixels - half - 4) - left,
+                      top: top < 50 ? 32 : -32,
+                    }}
+                  >
+                    {name}
+                  </span>
+                </button>
+                {open && (
+                  <div
+                    role="group"
+                    aria-label={name}
+                    className="gt-popup"
+                    style={{
+                      left: clamp(left, 110, pixels - 110),
+                      top: popupTop,
+                    }}
+                    onPointerDown={(e) => e.stopPropagation()}
+                  >
+                    <strong>{name}</strong>
+                    <button
+                      onClick={() => {
+                        choose(i, true);
+                        ref.current?.focus({ preventScroll: true });
+                      }}
+                    >
+                      Start here
+                    </button>
+                    <button
+                      onClick={() => {
+                        choose(i, false);
+                        ref.current?.focus({ preventScroll: true });
+                      }}
+                    >
+                      Go here
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="gt-controls">
+          <button
+            aria-label="Zoom in"
+            title="Zoom in"
+            disabled={width <= 120}
+            onClick={() => zoom(0.7)}
+          >
+            +
+          </button>
+          <button
+            aria-label="Zoom out"
+            title="Zoom out"
+            disabled={width >= 1480}
+            onClick={() => zoom(1 / 0.7)}
+          >
+            −
+          </button>
+          <button aria-label="Fit route" title="Fit route" onClick={reset}>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div className="gt-tools">
+        <details className="gt-filters">
+          <summary>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+              <circle cx="9" cy="7" r="3" />
+              <circle cx="15" cy="17" r="3" />
+            </svg>
+            <span>
+              {avoid.length === 0
+                ? "Route options"
+                : avoid.length > 2
+                  ? "Avoiding " + avoid.length + " features"
+                  : "Avoiding " + avoid.join(", ").toLowerCase()}
+            </span>
+          </summary>
+          <div
+            className="gt-options"
+            role="group"
+            aria-label="Avoid on this walk"
+          >
+            {kinds.map((kind) => (
+              <label key={kind} title={descriptions[kind]}>
+                <input
+                  type="checkbox"
+                  checked={avoid.includes(kind)}
+                  onChange={() => toggle(kind)}
+                />
+                <SymbolIcon kind={kind} />
+                {kind}
+              </label>
+            ))}
+          </div>
+        </details>
+      </div>
+      <div className="gt-comparison" role="status">
+        {lastMarker && (
+          <p>
+            {descriptions[lastMarker]} ·{" "}
+            {avoid.includes(lastMarker) ? "Avoidance on" : "Avoidance off"}
+          </p>
+        )}
+        {saved > 0 && (
+          <div className="gt-baseline">
+            Fastest{" "}
+            <strong>
+              {fastest.meters} m | ~{duration(fastest.meters)} min
+            </strong>
+          </div>
+        )}
+        <div>
+          {avoid.length ? "Preferred" : "Fastest"}{" "}
+          <strong>
+            {meters} m | ~{duration(meters)} min
+          </strong>
+        </div>
+        <p>
+          {saved > 0
+            ? `${saved} ${avoidedTypes.length === 1 && avoidedTypes[0] === "Stairs" ? "stair segment" : "obstacle"}${saved === 1 ? "" : "s"} avoided | +${meters - fastest.meters} m${extraMinutes > 0 ? " | +" + extraMinutes + " min" : ""}`
+            : avoid.length
+              ? "Fastest route retained"
+              : "Select a feature to compare routes."}
+          {remaining > 0 && ` · ${remaining} unavoidable on mapped paths`}
+        </p>
+      </div>
+      {lastMarker !== "Construction" &&
+        (avoid.includes("Construction") ||
+          markers.some((m) => m.kind === "Construction")) && (
+          <small>{descriptions.Construction}</small>
+        )}
+      <div className="gt-stats">
+        <span>No live closure data</span>
+        <a href="https://www.openstreetmap.org/copyright">
+          © OpenStreetMap contributors
+        </a>
+      </div>
+    </div>
   );
 }
 export default function CampusDemo({ detail = false }: { detail?: boolean }) {
-  const [destination, setDestination] = useState(3);
-  const [avoid, setAvoid] = useState(false);
   const [grid, setGrid] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const trip = routeTo(destination, avoid);
   const edges = reduced ? tree : wires;
   return (
     <section
@@ -110,77 +634,45 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
       aria-label="WaddleWorks interactive demo"
     >
       <div>
-        <div className="campus-map">
-          <img
-            src={campus}
-            width="1536"
-            height="1024"
-            alt="Illustrated campus with twelve blocks on a street grid"
-          />
-          <svg viewBox="0 0 1536 1024" aria-hidden="true">
-            {grid ? (
-              <Grid reduced={reduced} />
-            ) : (
-              <Road destination={destination} path={trip.path} />
-            )}
-          </svg>
-          {!grid && (
-            <div className="destinations">
-              {buildings.map((name, i) => (
-                <button
-                  key={name}
-                  title={i === lake ? "Lake · Reset to library" : name}
-                  aria-label={
-                    i === lake ? "Reset route to library" : "Route to " + name
-                  }
-                  aria-pressed={destination === i}
-                  onClick={() => setDestination(i === lake ? 3 : i)}
-                />
-              ))}
+        {grid ? (
+          <>
+            <div className="campus-map">
+              <img
+                src={campus}
+                width="1536"
+                height="1024"
+                alt="Illustrated campus with twelve blocks on a street grid"
+              />
+              <svg viewBox="0 0 1536 1024" aria-hidden="true">
+                <Grid reduced={reduced} />
+              </svg>
             </div>
-          )}
-        </div>
-        <div className="route-info">
-          <div role="status">
-            {grid ? (
-              <>
+            <div className="route-info">
+              <div role="status">
                 <strong>
                   {edges.length} wires · {total(edges)} m
                 </strong>
                 <span>{total(wires) - total(edges)} m saved</span>
-              </>
-            ) : (
-              <>
-                <strong>Lake → {buildings[destination]}</strong>
-                <span>
-                  {trip.seconds === 0
-                    ? "Across the street"
-                    : `${Math.floor(trip.seconds / 60)}m ${trip.seconds % 60}s`}{" "}
-                  · {trip.tolls} {trip.tolls === 1 ? "toll" : "tolls"}
-                </span>
-              </>
-            )}
-          </div>
-          {grid ? (
-            <button className="mode-btn" onClick={() => setReduced(!reduced)}>
-              {reduced ? "Restore grid" : "Reduce wiring"}
-            </button>
-          ) : (
-            <button
-              className="mode-btn"
-              aria-pressed={avoid}
-              onClick={() => setAvoid(!avoid)}
-            >
-              <span aria-hidden="true" />
-              Avoid tolls
-            </button>
-          )}
-        </div>
+              </div>
+              <button className="mode-btn" onClick={() => setReduced(!reduced)}>
+                {reduced ? "Restore grid" : "Reduce wiring"}
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="demo-caption">
+              <Link to="/projects/waddleworks">WaddleWorks ↗</Link>
+              <span>Georgia Tech | Dijkstra walking demo</span>
+            </div>
+            <WalkingMap />
+          </>
+        )}
       </div>
       {detail ? (
         <div className="demo-notes">
           <div className="demo-tabs">
-            {["Roads", "Power grid"].map((label, i) => (
+            {["Walking", "Power grid"].map((label, i) => (
               <button
                 className="mode-btn"
                 key={label}
@@ -206,30 +698,26 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
             </>
           ) : (
             <>
-              <h2>Is the fastest route worth a toll?</h2>
+              <h2>Walk across Georgia Tech</h2>
               <p>
-                Pick a destination, then switch on Avoid tolls. The yellow
-                markers are toll intersections. Try the library first to see how
-                much extra time the detour adds.
+                Select a dot on the map, then choose “Start here” or “Go here”.
+                Choose what to avoid or tap an orange marker. My version of
+                Dijkstra’s algorithm minimizes encounters with those features
+                first, then chooses the fastest walk.
               </p>
               <p>
-                The route planner counts tolls first when avoidance is on.
-                Travel time breaks ties, so a route can still cross a toll if
-                every alternative does too.
+                The dashed line shows the fastest route when a detour helps. If
+                every path crosses an obstacle, the blue route keeps those
+                encounters to a minimum. Times assume 80 metres per minute.
               </p>
             </>
           )}
           <small>
-            Interactive TypeScript adaptation of my Java project. The campus,
-            travel times and wire lengths are illustrative.
+            Interactive adaptation of my Java project. The power grid is
+            fictional.
           </small>
         </div>
-      ) : (
-        <div className="demo-caption">
-          Pick a destination on the map
-          <Link to="/projects/waddleworks">WaddleWorks ↗</Link>
-        </div>
-      )}
+      ) : null}
     </section>
   );
 }

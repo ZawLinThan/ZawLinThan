@@ -72,7 +72,7 @@ export default function Terminal() {
       role="region"
     >
       <div className="console-bar">
-        <span aria-hidden="true">🔴 🟡 🟢</span>zaw@atlanta ~ portfolio
+        <span aria-hidden="true">🔴 🟡 🟢</span>zaw ~ portfolio
       </div>
       <div className="console-body" ref={shell}>
         {cleared === -1 && (
@@ -87,7 +87,9 @@ export default function Terminal() {
                 <br />
                 <b>Major</b> Computer Science
                 <br />
-                <b>Focus</b> AI &amp; Networks
+                <b>Focus</b> AI &amp; Information Internetworks
+                <br />
+                <b>GPA</b> 4.00
                 <br />
                 <b>Class</b> May 2028
                 <br />
