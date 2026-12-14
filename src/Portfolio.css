@@ -369,10 +369,10 @@
   white-space: pre;
   margin: 20px 0 26px;
 }
-.console-profile pre {
-  margin: 0;
-  font: 18px/1 var(--mono);
-  color: #b39cff;
+.console-profile img {
+  width: min(28%, 126px);
+  height: auto;
+  min-width: 0;
 }
 .console-panel strong {
   color: #bbaaff;
@@ -429,9 +429,6 @@
   }
   .hero-links a:nth-child(-n + 2) {
     padding: 12px 15px;
-  }
-  .console-profile pre {
-    font-size: 14px;
   }
   .console-buttons button:before {
     content: none;
@@ -556,9 +553,6 @@
     font-size: 12px;
     gap: 5px;
   }
-  .console-profile pre {
-    font-size: 11px;
-  }
   .console-bar {
     text-align: right;
     padding-right: 24px;
@@ -571,7 +565,11 @@
   }
 }
 @media (max-width: 380px) {
-  .console-profile pre,
+  .console-profile {
+    font-size: 12px;
+    gap: 3%;
+  }
+
   .nav-resume .action-icon,
   .hero-links a:nth-child(2) span {
     display: none;

@@ -1,3 +1,4 @@
+import bee from "../assets/terminal-bee.svg";
 import { useRef, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { projects } from "../data/projects";
@@ -72,13 +73,7 @@ export default function Terminal() {
           <>
             <b>❯ whoami</b>
             <div className="console-profile">
-              <pre aria-hidden="true">{`  ▄     ▄
-   ▀▄ ▄▀
-  ▄█████▄
-▄██▀███▀██▄
-███████████
-█ █     █ █
-   ▀▀ ▀▀`}</pre>
+              <img src={bee} alt="" width="126" height="112" />
               <div>
                 <strong>zaw@gatech</strong>
                 <br />
