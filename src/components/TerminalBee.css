@@ -1,0 +1,141 @@
+.terminal-bee {
+  overflow: visible;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+.console-profile .terminal-bee {
+  width: min(28%, 126px);
+}
+.console-bar .terminal-bee {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 40px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bee-gaze {
+    transform: translate(var(--bee-x, 0px), var(--bee-y, 0px));
+    transition: transform 100ms ease-out;
+  }
+  .bee-wings,
+  .bee-head,
+  .bee-eyes,
+  .bee-laptop,
+  .bee-stars {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .bee-eyes {
+    animation: bee-blink 5.2s infinite;
+  }
+  [data-reaction="typing"] .bee-gaze {
+    transform: translateY(1px);
+  }
+  [data-reaction="typing"] .bee-laptop {
+    animation: bee-type 160ms steps(2) infinite alternate;
+  }
+  [data-reaction="typing"] .bee-head {
+    transform: translateY(0.6px);
+  }
+  [data-reaction="typing"] .bee-wings,
+  [data-reaction="sent"] .bee-wings {
+    animation: bee-flutter 105ms ease-in-out infinite alternate;
+  }
+  [data-reaction="sent"] .terminal-bee {
+    animation: bee-hop 480ms ease-out;
+  }
+  [data-reaction="sent"] .bee-stars {
+    animation: bee-sparkle 490ms ease-out;
+  }
+  .bee-head {
+    transition: transform 0.12s;
+  }
+}
+@keyframes bee-blink {
+  0%,
+  46%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.16);
+  }
+}
+@keyframes bee-type {
+  to {
+    transform: translateY(-0.75px);
+  }
+}
+@keyframes bee-flutter {
+  to {
+    transform: translateY(-2px) scale(1.06, 0.8);
+  }
+}
+@keyframes bee-hop {
+  35% {
+    transform: translateY(-9%) rotate(-5deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes bee-sparkle {
+  45% {
+    transform: scale(1.15);
+    filter: brightness(1.4);
+  }
+}
+
+.bee-puzzled,
+.bee-happy,
+.bee-question,
+.bee-heart,
+[data-reaction="confused"] :is(.bee-smile, .bee-gaze, .bee-stars),
+[data-reaction="heart"] :is(.bee-gaze, .bee-smile, .bee-stars),
+[data-reaction="excited"] :is(.bee-gaze, .bee-smile) {
+  display: none;
+}
+[data-reaction="confused"] :is(.bee-puzzled, .bee-question),
+[data-reaction="heart"] :is(.bee-heart, .bee-happy),
+[data-reaction="excited"] .bee-happy {
+  display: inline;
+}
+[data-reaction="confused"] .bee-head {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-10deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reaction="confused"] .bee-head {
+    animation: bee-puzzle 440ms ease-out;
+  }
+  [data-reaction="excited"] .bee-wings {
+    animation: bee-flutter 65ms ease-in-out infinite alternate;
+  }
+  [data-reaction="excited"] .terminal-bee {
+    animation: bee-hop 220ms ease-out 2;
+  }
+  [data-reaction="excited"] .bee-stars {
+    animation: bee-sparkle 360ms ease-out 2;
+  }
+  [data-reaction="heart"] .bee-heart {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bee-heartbeat 420ms ease-in-out 2;
+  }
+}
+@keyframes bee-puzzle {
+  from {
+    transform: rotate(0);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes bee-heartbeat {
+  50% {
+    transform: scale(1.25);
+  }
+}

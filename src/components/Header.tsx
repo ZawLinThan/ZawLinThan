@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import ResumeViewer from "./ResumeViewer";
 import ActionIcon from "./ActionIcon";
-import portrait from "../assets/zaw-lin-than-thumbnail.jpg";
 
 const sections = ["projects", "experience", "skills", "about", "contact"];
 function useActiveSection() {
@@ -49,7 +48,7 @@ export default function Header() {
     <div className="site-header-shell">
       <header className="portfolio-nav wrap">
         <Link to="/" className="wordmark">
-          <img src={portrait} width="38" height="38" alt="" />
+          <img src="/favicon.svg" width="38" height="38" alt="" />
           Zaw Lin Than
         </Link>
         <nav aria-label="Main navigation">

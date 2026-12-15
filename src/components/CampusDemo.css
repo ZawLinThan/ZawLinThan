@@ -33,7 +33,7 @@
   padding-top: 12px;
 }
 .demo-caption a {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 .mode-btn {
@@ -123,29 +123,31 @@
 }
 
 .gt-walk {
-  --gt-land: #202632;
-  --gt-grass: #234338;
-  --gt-water: #1b4766;
-  --gt-roads: #151b26;
-  --gt-blocks: #3a4354;
-  --gt-outline: #515e72;
-  --gt-paths: #606e80;
-  --gt-route: #6baaff;
+  --gt-land: #1c2f45;
+  --gt-grass: #2b425c;
+  --gt-water: #285c91;
+  --gt-roads: #1e2935;
+  --gt-blocks: #374559;
+  --gt-outline: #576375;
+  --gt-paths: #5c6370;
+  --gt-route: #e4c47c;
+  --gt-route-outline: #49371f;
   --gt-baseline: #d0d7e3;
-  --gt-dot: #e1e9ff;
-  --gt-ring: #202632;
+  --gt-dot: #f5f5f0;
+  --gt-ring: #1c2f45;
 }
 :root[data-cream] .gt-walk {
-  --gt-land: #edf0e7;
-  --gt-grass: #bedcb9;
-  --gt-water: #90c9e6;
-  --gt-roads: #c5cbd0;
-  --gt-blocks: #c5c8be;
-  --gt-outline: #969f98;
+  --gt-land: #f0f4f7;
+  --gt-grass: #d4deea;
+  --gt-water: #9fc4e8;
+  --gt-roads: #e3e6ea;
+  --gt-blocks: #d2d5da;
+  --gt-outline: #b2b9c1;
   --gt-paths: white;
-  --gt-route: #154fda;
+  --gt-route: #d4a53a;
+  --gt-route-outline: #684b16;
   --gt-baseline: #495668;
-  --gt-dot: #172b49;
+  --gt-dot: #10243a;
   --gt-ring: white;
 }
 .gt-map-frame {
@@ -256,9 +258,9 @@
   font: 600 13px var(--display);
 }
 .gt-popup button:last-child {
-  background: #154fda;
-  color: white;
-  border-color: #154fda;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .gt-popup button:hover {
   filter: brightness(0.92);
@@ -267,7 +269,7 @@
   display: none;
 }
 .gt-stop[aria-expanded="true"] .gt-dot {
-  outline: 2px solid #154fda;
+  outline: 2px solid var(--accent);
 }
 .gt-stop {
   position: absolute;
@@ -285,8 +287,8 @@
 .gt-dot {
   display: grid;
   place-items: center;
-  background: #154fda;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: 2px solid white;
   border-radius: 50%;
   width: 24px;
@@ -309,7 +311,7 @@
   border-radius: 6px;
   padding: 6px 9px;
   color: white;
-  background: #172b49;
+  background: #10243a;
   font: 600 12px/16px system-ui;
   box-shadow: 0 2px 5px #14234038;
   pointer-events: none;
@@ -326,7 +328,7 @@
     display: block;
   }
   .gt-stop:hover .gt-dot {
-    outline: 2px solid #154fda;
+    outline: 2px solid var(--accent);
   }
 }
 
@@ -431,10 +433,13 @@
   margin-top: 10px;
   font-size: 0.89rem;
 }
+.gt-stats a,
+.gt-stats span {
+  color: var(--caption);
+}
 .gt-stats a {
   font-size: 0.7rem;
   text-decoration: underline;
-  color: var(--muted);
 }
 .campus-demo .demo-caption {
   margin: 0;
@@ -511,9 +516,12 @@
   border-top: 3px dashed var(--gt-baseline);
 }
 .gt-comparison p,
+.gt-walk small {
+  color: var(--muted);
+}
+.gt-comparison p,
 .gt-walk small,
 .gt-stats span {
-  color: var(--muted);
   font-size: 0.78rem;
 }
 .gt-comparison p {
@@ -534,7 +542,7 @@
 }
 .power-wire,
 .power-kept {
-  stroke: var(--gt-route);
+  stroke: var(--accent);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
   transition: opacity 0.3s;

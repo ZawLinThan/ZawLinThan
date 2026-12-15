@@ -500,6 +500,16 @@ function WalkingMap() {
               />
             )}
             <polyline
+              key={"outline-" + from + "-" + to + "-" + avoid.join()}
+              points={route.join(" ")}
+              className="drive"
+              pathLength="1"
+              stroke="var(--gt-route-outline)"
+              strokeWidth="6.5"
+              vectorEffect="non-scaling-stroke"
+              fill="none"
+            />
+            <polyline
               key={from + "-" + to + "-" + avoid.join()}
               points={route.join(" ")}
               className="drive"
@@ -808,7 +818,7 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
               </p>
               <p>
                 The dashed line shows the fastest route when a detour helps. If
-                every path crosses an obstacle, the blue route keeps those
+                every path crosses an obstacle, the gold route keeps those
                 encounters to a minimum. Times assume 80 metres per minute.
               </p>
             </>
