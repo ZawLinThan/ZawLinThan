@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#1a1920"/>
-  <path d="m15 22 13 10-13 10m19 0h15" fill="none" stroke="#ffbd7d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Zaw Lin Than</title>
+  <rect width="64" height="64" rx="14" fill="#091522"/>
+  <path fill="#e4c47c" d="M12 12h36v8L24 44h12v8H12v-8l24-24H12z"/>
+  <rect x="40" y="44" width="14" height="8" rx="1" fill="#8dbbee"/>
 </svg>

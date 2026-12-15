@@ -152,7 +152,7 @@ html {
 .fact-label,
 .project-number,
 .preview-caption {
-  color: var(--accent);
+  color: var(--accent-text);
   font: 600 0.76rem/1.6 var(--mono);
   letter-spacing: 0.045em;
 }

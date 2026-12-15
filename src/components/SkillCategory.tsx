@@ -4,19 +4,21 @@ import SkillTile from "./SkillTile";
 const SkillCategory = ({
   title,
   skills,
-  fullWidth = false,
+  stack,
 }: {
   title: string;
   skills: Skill[];
-  fullWidth?: boolean;
+  stack: ReadonlySet<string>;
 }) => (
-  <section
-    className={`skill-category${fullWidth ? " skill-category-wide" : ""}`}
-  >
+  <section className="skill-category">
     <h3>{title}</h3>
     <ul className="skill-tiles">
       {skills.map((skill) => (
-        <SkillTile key={skill.name} skill={skill} />
+        <SkillTile
+          key={skill.name}
+          skill={skill}
+          highlighted={stack.has(skill.name.toLowerCase())}
+        />
       ))}
     </ul>
   </section>

@@ -223,7 +223,7 @@
 .career-role div {
   font-size: 0.92rem;
   line-height: 1.5;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
 }
 .career-list p {

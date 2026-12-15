@@ -1,7 +1,13 @@
 import type { Skill } from "../data/skills";
 
-const SkillTile = ({ skill }: { skill: Skill }) => (
-  <li className="skill-tile">
+const SkillTile = ({
+  skill,
+  highlighted,
+}: {
+  skill: Skill;
+  highlighted: boolean;
+}) => (
+  <li className="skill-tile" data-highlighted={highlighted || undefined}>
     <span className="skill-symbol">
       <img
         src={`/skill-icons/${skill.icon}.svg`}
@@ -11,6 +17,15 @@ const SkillTile = ({ skill }: { skill: Skill }) => (
       />
     </span>
     <span className="skill-details">{skill.name}</span>
+    {highlighted && (
+      <span
+        className="skill-check"
+        aria-label="Used in selected project"
+        role="img"
+      >
+        ✓
+      </span>
+    )}
   </li>
 );
 

@@ -23,6 +23,7 @@ export const skillGroups: {
     title: "Frontend",
     skills: [
       { name: "React", icon: "react" },
+      { name: "Vite", icon: "vite" },
       { name: "Next.js", icon: "nextjs" },
       { name: "TanStack Query", icon: "query" },
       { name: "Zustand", icon: "zustand" },
