@@ -28,27 +28,11 @@ const icons: Record<string, string> = {
 };
 export default function ExperienceSection() {
   const [calendar, setCalendar] = useState(false);
-  const now = new Date();
-  const current = now.getFullYear() * 12 + now.getMonth();
-  const first = Math.floor(
-    Math.min(...timeline.map((role) => month(role.start))) / 12,
-  );
-  const last = Math.floor(
-    Math.max(
-      current,
-      ...timeline.map((role) => month(role.end ?? role.start)),
-    ) / 12,
-  );
-  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
-  const months = years.length * 12;
   return (
     <section
       tabIndex={-1}
       id="experience"
       className="wrap block-section career"
-      style={
-        { "--quarter": 100 / (years.length * 4) + "%" } as React.CSSProperties
-      }
     >
       <div className="career-heading">
         <h2>Experience &amp; leadership</h2>
@@ -83,6 +67,7 @@ export default function ExperienceSection() {
                   }
                 />
               </svg>
+              {view}
             </button>
           ))}
         </div>
@@ -99,20 +84,7 @@ export default function ExperienceSection() {
                   <strong>Present</strong>
                 )}
               </div>
-              <span className="career-icon" aria-hidden="true">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d={icons[role.title]} />
-                </svg>
-              </span>
+              <RoleIcon title={role.title} />
               <div className="career-role">
                 <h3>{role.title}</h3>
                 <div>{role.organization}</div>
@@ -122,68 +94,157 @@ export default function ExperienceSection() {
           ))}
         </ol>
       ) : (
-        <>
-          <div className="calendar-head" aria-hidden="true">
-            <span>Role &amp; organization</span>
-            <div className="calendar-years">
-              {years.map((year) => (
-                <div key={year}>
-                  <strong>{year}</strong>
-                  <div>
-                    {["Jan", "Apr", "Jul", "Oct"].map((m) => (
-                      <span key={m}>{m}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          {timeline.map((role) => {
-            const start = month(role.start);
-            const end = role.end ? month(role.end) : Math.max(start, current);
-            return (
-              <details key={role.title} open={!role.end}>
-                <summary>
-                  <span className="role-name">
-                    <strong>{role.title}</strong>
-                    <span>{role.organization}</span>
-                  </span>
-                  <span className="calendar-track">
-                    <span className="event-date">
-                      <time dateTime={role.start}>{label(role.start)}</time> –{" "}
-                      {role.end ? (
-                        <time dateTime={role.end}>{label(role.end)}</time>
-                      ) : (
-                        "Present"
-                      )}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="event-bar"
-                      style={{
-                        marginLeft: ((start - first * 12) * 100) / months + "%",
-                        width: ((end - start + 1) * 100) / months + "%",
-                      }}
-                    />
-                  </span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path d="m5 8 5 5 5-5" />
-                  </svg>
-                </summary>
-                <p>{role.description}</p>
-              </details>
-            );
-          })}
-        </>
-      )}{" "}
+        <ExperienceCalendar />
+      )}
     </section>
+  );
+}
+
+function RoleIcon({ title }: { title: string }) {
+  return (
+    <span className="career-icon" aria-hidden="true">
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d={icons[title]} />
+      </svg>
+    </span>
+  );
+}
+
+const monthNames = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+function ExperienceCalendar() {
+  const [year, setYear] = useState<number | null>(null);
+  const now = new Date();
+  const current = now.getFullYear() * 12 + now.getMonth();
+  const first = Math.floor(
+    Math.min(...timeline.map((role) => month(role.start))) / 12,
+  );
+  const last = Math.floor(
+    Math.max(
+      current,
+      ...timeline.map((role) => month(role.end ?? role.start)),
+    ) / 12,
+  );
+  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+
+  const visibleYears = year === null ? years : [year];
+  const from = visibleYears[0] * 12;
+  const count = visibleYears.length * 12;
+  const roles = timeline
+    .map((role) => {
+      const start = month(role.start);
+      const end = role.end ? month(role.end) : Math.max(start, current);
+      return { role, start, end };
+    })
+    .filter(({ start, end }) => start < from + count && end >= from);
+
+  return (
+    <div
+      className="experience-calendar"
+      style={{ "--months": count } as React.CSSProperties}
+    >
+      <div className="calendar-toolbar">
+        <div
+          role="group"
+          aria-label="Filter experience by year"
+          className="year-filters"
+        >
+          {[null, ...years].map((option) => (
+            <button
+              key={option ?? "all"}
+              aria-pressed={year === option}
+              onClick={() => setYear(option)}
+            >
+              {option ?? "All years"}
+            </button>
+          ))}
+        </div>
+        <span role="status">
+          {roles.length} {roles.length === 1 ? "role" : "roles"}
+        </span>
+      </div>
+      <div className="calendar-head" aria-hidden="true">
+        <span>Role &amp; organization</span>
+        <div className="calendar-years">
+          {visibleYears.map((y) => (
+            <div key={y}>
+              <strong>{y}</strong>
+              <div>
+                {monthNames.map((m) => (
+                  <span key={m}>{m}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      {roles.map(({ role, start, end }) => (
+        <details key={role.title} open={!role.end}>
+          <summary>
+            <span className="role-name">
+              <RoleIcon title={role.title} />
+              <strong>{role.title}</strong>
+              <span>{role.organization}</span>
+              <span className="event-date">
+                <time dateTime={role.start}>{label(role.start)}</time> –{" "}
+                {role.end ? (
+                  <time dateTime={role.end}>{label(role.end)}</time>
+                ) : (
+                  <b>Present</b>
+                )}
+              </span>
+            </span>
+            <span className="calendar-track" aria-hidden="true">
+              {Array.from({ length: count }, (_, i) => {
+                const active = from + i >= start && from + i <= end;
+                return (
+                  <span
+                    key={from + i}
+                    className={
+                      active ? (role.end ? "worked" : "ongoing") : undefined
+                    }
+                  />
+                );
+              })}
+            </span>
+            <svg
+              className="expand-role"
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="m5 8 5 5 5-5" />
+            </svg>
+          </summary>
+          <p>{role.description}</p>
+        </details>
+      ))}
+    </div>
   );
 }

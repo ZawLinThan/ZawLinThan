@@ -6,7 +6,7 @@ export const timeline = [
     title: "Project Manager",
     organization: "GT WebDev \u00b7 Georgia Tech",
     description:
-      "Leading a team of 6 on a full-stack AI Study Assistant project using retrieval-augmented generation.",
+      "Led a six-person team to build Folio, a study assistant that retrieves relevant passages from course materials to generate answers.",
   },
   {
     start: "2025-02",

@@ -12,7 +12,7 @@ const NotFoundPage = () => {
         <p>The link may have changed. You can browse all projects below.</p>
       </SectionHeading>
       <Link className="button" to="/projects">
-        Explore projects ↗
+        Explore projects
       </Link>
     </div>
   );

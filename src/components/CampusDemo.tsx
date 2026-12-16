@@ -1,3 +1,5 @@
+import ActionIcon from "./ActionIcon";
+import Arrow from "./Arrow";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import map from "../data/georgiaTech.json";
@@ -11,13 +13,11 @@ const sites = stops.map((stop) => points[stop.doors[0]]);
 // site's three nearest neighbours plus any links needed for connectivity.
 const spans = sites
   .flatMap(([x, y], a) =>
-    sites
-      .slice(a + 1)
-      .map(([u, v], j) => ({
-        a,
-        b: a + j + 1,
-        meters: Math.round(Math.hypot(x - u, y - v)),
-      })),
+    sites.slice(a + 1).map(([u, v], j) => ({
+      a,
+      b: a + j + 1,
+      meters: Math.round(Math.hypot(x - u, y - v)),
+    })),
   )
   .sort((a, b) => a.meters - b.meters);
 const network = new Set(consolidate(spans, sites.length));
@@ -133,7 +133,7 @@ function PowerGrid() {
       />
       <p aria-live={playing ? "off" : "polite"}>
         {current
-          ? `${stops[current.a].name} → ${stops[current.b].name} · ${current.meters} m`
+          ? `${stops[current.a].name} to ${stops[current.b].name} · ${current.meters} m`
           : "Drag the slider to inspect each connection."}
       </p>
       <div className="power-actions">
@@ -469,7 +469,7 @@ function WalkingMap() {
       <div className="gt-pickers">
         {picker(true)}
         <button onClick={swap} aria-label="Swap start and destination">
-          ⇄
+          <ActionIcon name="swap" />
         </button>
         {picker(false)}
       </div>
@@ -772,8 +772,10 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
         ) : (
           <>
             <div className="demo-caption">
-              <Link to="/projects/waddleworks">WaddleWorks ↗</Link>
-              <span>Georgia Tech | Dijkstra walking demo</span>
+              <Link to="/projects/waddleworks">
+                WaddleWorks <Arrow />
+              </Link>
+              <span>Walking routes at Georgia Tech</span>
             </div>
             <WalkingMap />
           </>

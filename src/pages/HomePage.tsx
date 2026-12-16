@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Arrow from "../components/Arrow";
 import Hero from "../components/Hero";
 import ExperienceSection from "../components/ExperienceSection";
 import SkillsSection from "../components/SkillsSection";
@@ -18,14 +19,14 @@ const featured = [
     copy: "I built the document pipeline that lets students search their course materials and generate flashcards and practice tests.",
   },
   {
+    slug: "xplain-it",
+    title: "Xplain-it",
+    copy: "Students explain their code aloud and instructors review the transcript alongside rubric-based feedback.",
+  },
+  {
     slug: "fieldwork",
     title: "FieldWork",
     copy: "An AI research agent that plans searches, checks sources, and writes reports with citations.",
-  },
-  {
-    slug: "xplain-it",
-    title: "Xplain-it",
-    copy: "An oral assessment tool that placed fourth among roughly 60 teams at HackATL.",
   },
 ];
 function Illustration({ network }: { network: boolean }) {
@@ -86,11 +87,13 @@ export default function HomePage() {
       <section tabIndex={-1} id="projects" className="wrap block-section">
         <div className="work-title">
           <h2>Selected work</h2>
-          <Link to="/projects">All projects ↗</Link>
+          <Link to="/projects">
+            All projects <Arrow />
+          </Link>
         </div>
         <div className="work-list">
           {featured.map(({ slug, title, copy }) => (
-            <Link key={slug} to={"/projects/" + slug}>
+            <article key={slug}>
               {slug === "folio" ? (
                 <img
                   src={chat}
@@ -103,19 +106,26 @@ export default function HomePage() {
               )}
               <div>
                 {slug === "folio" && (
-                  <strong>GT WebDev · Project manager</strong>
+                  <strong>GT WebDev · Project Manager</strong>
                 )}
+                {slug === "xplain-it" && (
+                  <strong>
+                    {projects.find((p) => p.slug === slug)?.award}
+                  </strong>
+                )}
+                {slug === "fieldwork" && <strong>In development</strong>}
                 <h3>
-                  {title} <span>↗</span>
+                  <Link className="stretched-link" to={"/projects/" + slug}>
+                    {title} <Arrow />
+                  </Link>
                 </h3>
                 <p>{copy}</p>
                 <TechStack
-                  items={projects
-                    .find((p) => p.slug === slug)!
-                    .stack.slice(0, 3)}
+                  items={projects.find((p) => p.slug === slug)!.stack}
+                  limit={3}
                 />
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </section>

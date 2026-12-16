@@ -4,16 +4,16 @@ import myCloudDashboard from "../assets/myCloud/dashboard_page.png";
 import myCloudFolders from "../assets/myCloud/folders_page.png";
 import myCloudPlan from "../assets/myCloud/plan_purchase.png";
 
-import bondSignIn from '../assets/bond/sign_in.png'
-import bondSignUp from "../assets/bond/sign_up.png"
-import bondHomePage from "../assets/bond/home_page.png"
-import bondExplorePage from '../assets/bond/explore_page.png'
-import bondBondsPage from '../assets/bond/bonds_page.png'
-import bondNotificationPage from '../assets/bond/notifications_page.png'
-import bondProfilePage from '../assets/bond/profile_page.png'
-import bondMobileView from "../assets/bond/mobile_view.png"
+import bondSignIn from "../assets/bond/sign_in.png";
+import bondSignUp from "../assets/bond/sign_up.png";
+import bondHomePage from "../assets/bond/home_page.png";
+import bondExplorePage from "../assets/bond/explore_page.png";
+import bondBondsPage from "../assets/bond/bonds_page.png";
+import bondNotificationPage from "../assets/bond/notifications_page.png";
+import bondProfilePage from "../assets/bond/profile_page.png";
+import bondMobileView from "../assets/bond/mobile_view.png";
 
-import landingPage from "../assets/xplain-it/landing_page.png"
+import landingPage from "../assets/xplain-it/landing_page.png";
 
 import folioOverview from "../assets/folio/overviewPage.png";
 import folioSignIn from "../assets/folio/sign_in.jpg";
@@ -31,9 +31,15 @@ export interface Project {
   slug: string;
   title: string;
   category: string;
-  date: string;
-  status: ProjectStatus
+  date?: string;
+  award?: string;
+  workflow?: string[];
+  focus?: string;
+  review?: string;
+  group: "Featured" | "In development" | "More projects" | "Archive";
+  status: ProjectStatus;
   summary: string;
+  cardSummary?: string;
   description: string;
   highlights: string[];
   stack: string[];
@@ -47,71 +53,34 @@ export interface Project {
 // Files in public can instead use a root-relative URL such as /screenshots/example.png.
 export const projects: Project[] = [
   {
-    slug: "fieldwork",
-    title: "FieldWork - AI Research Agent",
-    category: "AI / Automation",
-    date: "In progress",
-    status: "In progress",
-    summary:
-      "From a research question to an evidence-based report with citations.",
-    description:
-      "Building an AI agent that generates research plans, searches the web, evaluates sources, and synthesizes findings into cited reports. The asynchronous planning and search pipeline uses Redis and BullMQ to coordinate work.",
-    highlights: [
-      "Engineered a pipeline that revises queries as research develops.",
-      "Evaluates evidence quality before synthesizing findings.",
-      "Launches follow-up searches to close coverage gaps.",
-    ],
-    stack: [
-      "TypeScript",
-      "React",
-      "Express",
-      "Supabase",
-      "Redis",
-      "BullMQ",
-      "Exa",
-      "PostgreSQL",
-    ],
-    screenshots: [],
-    websiteUrl: null,
-    githubUrl: [],
-  },
-  {
-    slug: "waddleworks",
-    title: "WaddleWorks",
-    category: "Algorithms",
-    date: "November 2026",
-    status: "Done",
-    summary:
-      "A Java city planning simulation for road networks and electrical grids.",
-    description:
-      "For my CS 1332 project at Georgia Tech, I modeled a city with two weighted graphs. Roads connect intersections and carry travel times. Wires connect buildings and carry lengths. Each building links to its closest road intersection, so the planner can route between buildings without treating wires as roads.",
-    highlights: [
-      "I used Union-Find to update the neighborhood count as new roads joined previously separate components.",
-      "I used breadth-first search for the fewest road segments and a modified Dijkstra search for travel time. The priority queue ranks routes by how many intersections of the selected types they cross, then by total time.",
-      "I ran Dijkstra’s algorithm from each candidate power site and chose the one with the smallest sum of wire distances to all buildings.",
-      "I used Kruskal’s algorithm to retain a minimum spanning tree and calculated the fraction of wiring removed.",
-    ],
-    stack: ["Java", "Graphs", "Dijkstra's algorithm", "Disjoint Set", "Minimum Spanning Tree"],
-    screenshots: [],
-    websiteUrl: null,
-    githubUrl: [],
-  },
-  {
     slug: "folio",
-    title: "Folio - RAG Study Assistant",
-    category: "AI / Team project",
+    group: "Featured",
+    title: "Folio",
+    cardSummary:
+      "An AI study assistant that turns lecture notes into answers, quizzes and flashcards.",
+    category: "AI / GT WebDev",
     date: "November 2026",
-    status: "Done",
+    status: "Completed",
     summary:
-      "A centralized study assistant that generates context-aware explanations, practice tests, and flashcards from user-uploaded course materials.",
+      "Students can ask questions about their lecture notes and turn the same material into practice tests and flashcards.",
+    focus: "My role",
     description:
-      "Led a 6-member team and built a full-stack retrieval-augmented generation study assistant as a Product Manager. \
-      It generates context-aware explanations, practice tests, and flashcards from user-uploaded course materials.",
-    highlights: [
-      "Developed asynchronous document processing and retrieval pipeline using Redis.",
-      "Support semantic search across course materials.",
-      "Generate context-aware explanations, practice tests, and flashcards.",
+      "As project manager at GT WebDev, I led a six-person team and built the pipeline that processes course documents and retrieves relevant passages. The challenge was finding the right context when a student describes a concept differently from the lecture notes.",
+    workflow: [
+      "Upload notes",
+      "Queue processing",
+      "Index material",
+      "Search by meaning",
+      "Retrieve passages",
+      "Generate study tools",
     ],
+    highlights: [
+      "I used BullMQ and Redis to queue document processing. This separates the upload request from the work of preparing a document for search.",
+      "I used semantic search to retrieve passages by meaning. A student can ask a question without knowing the exact wording in the slides.",
+      "The study assistant uses those passages as context for explanations, quiz questions and flashcards. The same retrieval step supports all three tasks.",
+    ],
+    review:
+      "I’d test retrieval separately from answer quality. For a set of questions with known source passages, I’d check whether the search found the right notes before scoring the generated answers.",
     stack: [
       "TypeScript",
       "React",
@@ -121,38 +90,63 @@ export const projects: Project[] = [
       "BullMQ",
       "PostgreSQL",
       "Cloudflare R2",
-      "Sentry"
+      "Sentry",
     ],
     screenshots: [
-      { src: folioSignIn, alt: "Folio sign-in page", caption: "Sign in" },
-      { src: folioSignUp, alt: "Folio sign-up page", caption: "Create an account" },
-      { src: folioOverview, alt: "RAG Study Assistant overview page", caption: "Overview" },
-      { src: folioCourses, alt: "Folio courses workspace", caption: "Courses" },
-      { src: folioDocuments, alt: "Folio documents page", caption: "Documents" },
       { src: folioChat, alt: "Folio chat page", caption: "Chat" },
       { src: folioTests, alt: "Folio tests page", caption: "Practice tests" },
-      { src: folioFlashcards, alt: "Folio flashcards page", caption: "Flashcards" },
+      {
+        src: folioFlashcards,
+        alt: "Folio flashcards page",
+        caption: "Flashcards",
+      },
+      {
+        src: folioDocuments,
+        alt: "Folio documents page",
+        caption: "Documents",
+      },
+      {
+        src: folioOverview,
+        alt: "RAG Study Assistant overview page",
+        caption: "Overview",
+      },
+      { src: folioCourses, alt: "Folio courses workspace", caption: "Courses" },
       { src: folioTimer, alt: "Folio timer page", caption: "Study timer" },
+      { src: folioSignIn, alt: "Folio sign-in page", caption: "Sign in" },
+      {
+        src: folioSignUp,
+        alt: "Folio sign-up page",
+        caption: "Create an account",
+      },
     ],
     websiteUrl: "https://folio-frontend-tau.vercel.app/",
-    githubUrl: ["https://github.com/ZawLinThan/folio_frontend", "https://github.com/ZawLinThan/folio_backend"],
+    githubUrl: [
+      "https://github.com/ZawLinThan/folio_frontend",
+      "https://github.com/ZawLinThan/folio_backend",
+    ],
   },
   {
     slug: "xplain-it",
-    title: "Xplain-it  |  HackATL",
-    category: "AI / Full stack",
+    group: "Featured",
+    title: "Xplain-it",
+    cardSummary:
+      "Students explain their code aloud and get rubric-based feedback.",
+    category: "AI / HackATL",
     date: "October 2026",
-    status: "Done",
+    status: "Completed",
+    award: "HackATL · 4th of ~60 teams · Honorable Mention",
     summary:
-      "An AI-powered oral assessment platform that helps students demonstrate their understanding of submitted code.\
-      \nPlaced 4th out of ~60 teams and received Honorable Mention.",
+      "Students explain their own code aloud. Instructors review their answers alongside rubric-based feedback.",
+    focus: "What I built",
     description:
-      "Built a full-stack platform that generates oral questions from submitted assignments, transcribes spoken answers, and provides rubric-based grading. Instructors review feedback, gaze-tracking events, and speaker consistency signals through a dedicated dashboard.",
+      "I built a full-stack assessment flow that generates questions from a submitted assignment. I connected Groq language models, ElevenLabs speech synthesis and Whisper transcription so students can answer questions about their implementation in their own words.",
     highlights: [
-      "Integrated Groq LLMs, Whisper transcription, and ElevenLabs text-to-speech.",
-      "Implemented browser-local gaze tracking with MediaPipe and optional speaker consistency checks using SpeechBrain.",
-      "Validated AI responses with Pydantic and reduced redundant API calls through caching and batched grading.",
+      "I validated model responses with Pydantic so the application could check the structure of feedback before displaying it.",
+      "I used caching to avoid repeat requests and batched grading to reduce the number of API calls.",
+      "I ran gaze tracking in the browser with MediaPipe and added optional speaker consistency checks with SpeechBrain. Instructors can review these signals alongside the transcript.",
     ],
+    review:
+      "I’d compare the rubric feedback with independent instructor reviews, especially for correct answers that use an unexpected approach.",
     stack: [
       "TypeScript",
       "React",
@@ -169,7 +163,11 @@ export const projects: Project[] = [
       "PyTorch",
     ],
     screenshots: [
-      { src: landingPage, alt: "Xplain-it landing page", caption: "Landing Page" }
+      {
+        src: landingPage,
+        alt: "Xplain-it landing page",
+        caption: "Landing Page",
+      },
     ],
     video: {
       embedUrl:
@@ -181,11 +179,83 @@ export const projects: Project[] = [
     githubUrl: ["https://github.com/ZawLinThan/Xplain-it-HackATL"],
   },
   {
+    slug: "waddleworks",
+    group: "Featured",
+    title: "WaddleWorks",
+    focus: "Modeling a city",
+    review:
+      "I’d compare routes across more campus destinations to see where avoiding a single stairway adds the most walking time.",
+    category: "Algorithms",
+    date: "November 2026",
+    status: "Completed",
+    summary:
+      "A Java city planning simulation for road networks and electrical grids.",
+    description:
+      "For my CS 1332 project at Georgia Tech, I modeled a city with two weighted graphs. Roads connect intersections and carry travel times. Wires connect buildings and carry lengths. Each building links to its closest road intersection, so the planner can route between buildings without treating wires as roads.",
+    highlights: [
+      "I used Union-Find to update the neighborhood count as new roads joined previously separate components.",
+      "I used breadth-first search for the fewest road segments. For routes with preferences, I modified Dijkstra’s algorithm. The priority queue ranks routes by how many intersections of the selected types they cross, then by total time.",
+      "I ran Dijkstra’s algorithm from each candidate power site and chose the one with the smallest sum of wire distances to all buildings.",
+      "I used Kruskal’s algorithm to retain a minimum spanning tree and calculated the fraction of wiring removed.",
+    ],
+    stack: [
+      "Java",
+      "Graphs",
+      "Dijkstra's algorithm",
+      "Disjoint Set",
+      "Minimum Spanning Tree",
+    ],
+    screenshots: [],
+    websiteUrl: null,
+    githubUrl: [],
+  },
+  {
+    slug: "fieldwork",
+    group: "In development",
+    title: "FieldWork",
+    category: "AI / Research automation",
+    status: "In progress",
+    summary:
+      "An AI research agent that turns a question into a report with citations.",
+    focus: "The research problem",
+    description:
+      "A first round of web searches can leave parts of a question unanswered. I’m building FieldWork to identify those gaps and revise its search plan before drafting a report.",
+    workflow: [
+      "Plan research",
+      "Search the web",
+      "Assess evidence",
+      "Identify gaps",
+      "Refine searches",
+      "Write with citations",
+    ],
+    highlights: [
+      "I use BullMQ and Redis to coordinate planning and search jobs asynchronously. The plan can change as the agent gathers evidence.",
+      "The agent checks source quality and looks for gaps in coverage. Missing evidence triggers a follow-up search with a revised query.",
+      "The final report connects findings to sources so readers can check the evidence behind a claim.",
+    ],
+    review:
+      "I’d compare a single search pass with follow-up searches on the same questions, then check how many claims each report supports with a relevant citation.",
+    stack: [
+      "TypeScript",
+      "React",
+      "Express",
+      "Supabase",
+      "Redis",
+      "BullMQ",
+      "Exa",
+      "PostgreSQL",
+    ],
+    screenshots: [],
+    websiteUrl: null,
+    githubUrl: [],
+  },
+  {
     slug: "bond",
+    group: "More projects",
     title: "Bond",
     category: "Full stack",
     date: "July 2026",
-    status: "Done",
+    status: "Completed",
     summary:
       "A social platform with real-time messaging and graph-based friend suggestions.",
     description:
@@ -207,24 +277,33 @@ export const projects: Project[] = [
       "Cloudflare R2",
     ],
     screenshots: [
-      { src: bondSignIn, alt: "Bond sign-in page", caption: "Sign in" },
-      { src: bondSignUp, alt: "Bond sign-up page", caption: "Create an account" },
       { src: bondHomePage, alt: "Bond home page", caption: "Home" },
       { src: bondExplorePage, alt: "Bond explore page", caption: "Explore" },
       { src: bondBondsPage, alt: "Bond connections page", caption: "Bonds" },
-      { src: bondNotificationPage, alt: "Bond notifications page", caption: "Notifications" },
+      {
+        src: bondNotificationPage,
+        alt: "Bond notifications page",
+        caption: "Notifications",
+      },
       { src: bondProfilePage, alt: "Bond profile page", caption: "Profile" },
       { src: bondMobileView, alt: "Bond mobile view", caption: "Mobile View" },
+      { src: bondSignIn, alt: "Bond sign-in page", caption: "Sign in" },
+      {
+        src: bondSignUp,
+        alt: "Bond sign-up page",
+        caption: "Create an account",
+      },
     ],
     websiteUrl: "https://bond-k7wq.onrender.com",
     githubUrl: ["https://github.com/ZawLinThan/Bond"],
   },
   {
     slug: "mycloud",
+    group: "More projects",
     title: "myCloud",
     category: "Full stack",
     date: "May 2026",
-    status: "Done",
+    status: "Completed",
     summary: "Subscription-based cloud storage with direct file uploads.",
     description:
       "Built a cloud storage application using Firebase Auth and Firestore for user management, Cloudflare R2 for file storage, and Stripe for subscriptions.",
@@ -244,24 +323,37 @@ export const projects: Project[] = [
     ],
     screenshots: [
       {
+        src: myCloudDashboard,
+        alt: "myCloud dashboard page",
+        caption: "Dashboard",
+      },
+      { src: myCloudFolders, alt: "myCloud folder page", caption: "Folders" },
+      {
+        src: myCloudPlan,
+        alt: "myCloud plan purchase page",
+        caption: "Choose a storage plan",
+      },
+      {
         src: myCloudSignIn,
         alt: "myCloud sign-in page with email, password, and Google sign-in options",
         caption: "Sign in",
       },
-      { src: myCloudSignUp, alt: "myCloud sign-up page", caption: "Create an account" },
-      { src: myCloudDashboard, alt: "myCloud dashboard page", caption: "Dashboard" },
-      { src: myCloudFolders, alt: "myCloud folder page", caption: "Folders" },
-      { src: myCloudPlan, alt: "myCloud plan purchase page", caption: "Choose a storage plan" },
+      {
+        src: myCloudSignUp,
+        alt: "myCloud sign-up page",
+        caption: "Create an account",
+      },
     ],
     websiteUrl: "https://mycloud-nine.vercel.app/",
     githubUrl: ["https://github.com/ZawLinThan/myCloud"],
   },
   {
     slug: "salary-prediction-model",
+    group: "More projects",
     title: "Salary Prediction Model",
     category: "Machine learning",
     date: "March 2026",
-    status: "Done",
+    status: "Completed",
     summary:
       "An end-to-end machine learning pipeline for predicting job salaries.",
     description:
@@ -278,16 +370,17 @@ export const projects: Project[] = [
   },
   {
     slug: "cryptocurrency-portfolio",
+    group: "Archive",
     title: "Cryptocurrency Portfolio Management",
     category: "Algorithms",
     date: "October 2025",
-    status: "Done",
+    status: "Completed",
     summary: "A digital wallet management system",
     description:
       "Designed and implemented a wallet management system supporting balance tracking, multi-asset holdings, and real-time portfolio updates.",
     highlights: [
       "Developed buy and sell transaction logic with validation",
-      "Dynamic balance updates",
+      "Updated portfolio balances after each transaction.",
       "Built a transaction history module with singly linked list",
     ],
     stack: ["C", "Singly Linked List", "Data Structures", "Pointers"],
@@ -297,16 +390,17 @@ export const projects: Project[] = [
   },
   {
     slug: "modified-pomodoro-timer",
+    group: "Archive",
     title: "AI-Backed Custom Pomodoro Timer",
     category: "Full Stack / Hardware",
     date: "May 2025",
-    status: "Done",
+    status: "Completed",
     summary:
-      "A custom pomodoro productivity that monitors user focus and break intervals using AI backend.",
+      "A Pomodoro timer that tracks focus sessions and breaks and offers personalized feedback.",
     description:
-      "Collaborated on a team of 4 and built an AI-driven backend using Gemini API to analyze usage patterms and deliver personalized productivity insights.",
+      "Collaborated on a team of 4 and built an AI-driven backend using Gemini API to analyze usage patterns and deliver personalized productivity insights.",
     highlights: [
-      "Built an AI backend that tracks user's activity using React and Javascript",
+      "Built activity tracking with React and JavaScript.",
       "Worked on hardware-software integrations for real-time motion tracking and feedback",
     ],
     stack: [
@@ -323,10 +417,11 @@ export const projects: Project[] = [
   },
   {
     slug: "navigation-system",
+    group: "Archive",
     title: "Navigation System",
     category: "Algorithms",
     date: "March 2025",
-    status: "Done",
+    status: "Completed",
     summary:
       "Finding the shortest route between two points with graph algorithms.",
     description:
@@ -342,10 +437,11 @@ export const projects: Project[] = [
   },
   {
     slug: "six-degrees-of-separation",
+    group: "Archive",
     title: "6 Degrees of Separation",
     category: "Algorithms",
     date: "December 2024",
-    status: "Done",
+    status: "Completed",
     summary:
       "Exploring connections in the IMDb dataset with breadth-first search.",
     description:
@@ -361,11 +457,12 @@ export const projects: Project[] = [
   },
   {
     slug: "movie-player",
+    group: "Archive",
     title: "Movie Player with Doubly Linked List",
     category: "Algorithms",
     date: "November 2024",
-    status: "Done",
-    summary: "A movie player with C++",
+    status: "Completed",
+    summary: "A C++ movie player with reel-to-reel playback controls.",
     description:
       "Designed a reel-to-reel style movie player supporting play, pause, rewind, delete, and copy features.",
     highlights: [
