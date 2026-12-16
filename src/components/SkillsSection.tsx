@@ -1,4 +1,5 @@
-import { useState } from "react";
+import Arrow from "./Arrow";
+import { useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 import { skillGroups, spokenLanguages } from "../data/skills";
@@ -10,9 +11,22 @@ const shortTitles: Record<string, string> = {
   "modified-pomodoro-timer": "Pomodoro Timer",
 };
 const skills = skillGroups.flatMap((group) => group.skills);
+const mobile = window.matchMedia("(max-width: 640px)");
+function subscribeToMobile(onChange: () => void) {
+  mobile.addEventListener("change", onChange);
+  return () => mobile.removeEventListener("change", onChange);
+}
+
 export default function SkillsSection() {
+  const isMobile = useSyncExternalStore(subscribeToMobile, () => mobile.matches);
+  const [expanded, setExpanded] = useState(false);
+  function toggleStacks() {
+    setExpanded(!expanded);
+    document.getElementById("skills")?.focus();
+  }
   const [slug, setSlug] = useState("");
   const project = projects.find((item) => item.slug === slug);
+  const showAll = !isMobile || expanded || !!project;
   const stack = new Set(project?.stack.map((item) => item.toLowerCase()));
   const matches = skills.filter((skill) =>
     stack.has(skill.name.toLowerCase()),
@@ -33,7 +47,7 @@ export default function SkillsSection() {
             value={slug}
             onChange={(event) => setSlug(event.target.value)}
           >
-            <option value="">All skills</option>
+            <option value="">All projects</option>
             {projects.map((item) => (
               <option key={item.slug} value={item.slug}>
                 {shortTitles[item.slug] ?? item.title.split(/ +[-|] +/)[0]}
@@ -56,17 +70,38 @@ export default function SkillsSection() {
                   Clear
                 </button>
               </span>
-              <Link to={"/projects/" + project.slug}>View project ↗</Link>
+              <Link to={"/projects/" + project.slug}>
+                View project <Arrow />
+              </Link>
             </>
           )}
         </div>
       </div>
+      {isMobile && expanded && !project && (
+        <button
+          type="button"
+          className="skills-toggle"
+          aria-expanded="true"
+          aria-controls="skill-categories"
+          onClick={toggleStacks}
+        >
+          Show core skills <span aria-hidden="true">−</span>
+        </button>
+      )}
       <div
+        id="skill-categories"
         className="skill-categories"
+        data-compact={showAll ? undefined : true}
         data-filtered={project ? true : undefined}
       >
         {skillGroups.map((group) => (
-          <SkillCategory key={group.title} {...group} stack={stack} />
+          <SkillCategory
+            key={group.title}
+            {...group}
+            stack={stack}
+            showAll={showAll}
+            onShowAll={toggleStacks}
+          />
         ))}
       </div>
       <div className="spoken">

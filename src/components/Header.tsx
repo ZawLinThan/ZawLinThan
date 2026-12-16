@@ -2,7 +2,6 @@ import { useLayoutEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import ResumeViewer from "./ResumeViewer";
-import ActionIcon from "./ActionIcon";
 
 const sections = ["projects", "experience", "skills", "about", "contact"];
 function useActiveSection() {
@@ -65,7 +64,7 @@ export default function Header() {
         <div>
           <ThemeToggle />
           <ResumeViewer className="nav-resume">
-            Résumé <ActionIcon name="download" />
+            Résumé
           </ResumeViewer>
         </div>
       </header>

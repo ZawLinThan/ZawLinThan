@@ -1,9 +1,10 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import fullPortrait from "../assets/zaw-lin-than.jpg";
 import portrait from "../assets/zaw-lin-than-thumbnail.jpg";
 import CampusDemo from "./CampusDemo";
 import HomeActions from "./HomeActions";
 export default function Hero() {
+  const [showMap, setShowMap] = useState(false);
   const viewer = useRef<HTMLDialogElement>(null);
   return (
     <section className="intro wrap" aria-labelledby="hero-title">
@@ -56,20 +57,33 @@ export default function Hero() {
             <h1 id="hero-title">Zaw Lin Than</h1>
           </div>
         </div>
-        <p className="headline">I build AI tools and full-stack apps.</p>
+        <p className="headline">I build AI tools for learning and research.</p>
         <p>
-          I’m a computer science student at <strong>Georgia Tech</strong>. I
-          lead a six-person team building Folio, an AI study assistant.
+          I’m a computer science student at <strong>Georgia Tech</strong>. I led
+          a six-person team at GT WebDev to build Folio, an AI study assistant.
         </p>
         <ul className="hero-facts" aria-label="Quick facts">
           <li>4.00 GPA</li>
-          <li aria-label="Expected graduation May 2028">May 2028</li>
+          <li>Graduating May 2028</li>
           <li>AI &amp; Internetworks</li>
           <li>Atlanta, GA</li>
         </ul>
         <HomeActions />
       </div>
-      <CampusDemo />
+      <div className="map-panel">
+        <button
+          className="map-toggle"
+          aria-expanded={showMap}
+          aria-controls="campus-map"
+          onClick={() => setShowMap(!showMap)}
+        >
+          {showMap ? "Hide" : "Try"} the Georgia Tech route planner{" "}
+          <span aria-hidden="true">{showMap ? "−" : "+"}</span>
+        </button>
+        <div id="campus-map">
+          <CampusDemo />
+        </div>
+      </div>
     </section>
   );
 }

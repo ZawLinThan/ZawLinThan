@@ -1,5 +1,7 @@
 export const honors = [
-  ["HackATL", "4th place and Honorable Mention among ~ 60 teams", "Oct 2026"],
+  ["HackATL", 
+    "4th place and Honorable Mention among ~ 60 teams", 
+    "Oct 2026"],
   [
     "AMATYC Student Math League",
     "6th place at Santa Monica College",
@@ -10,5 +12,7 @@ export const honors = [
     "3rd place in the Nevada and California region",
     "Mar 2026",
   ],
-  ["Jack Kent Cooke Transfer Scholarship", "Semifinalist", "Mar 2026"],
+  ["Jack Kent Cooke Transfer Scholarship", 
+    "Semifinalist", 
+    "Mar 2026"],
 ];

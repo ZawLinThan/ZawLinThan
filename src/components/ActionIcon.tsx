@@ -1,10 +1,36 @@
 interface ActionIconProps {
-  name: "arrow" | "download" | "linkedin" | "github";
+  name:
+    | "previous"
+    | "next"
+    | "mail"
+    | "document"
+    | "play"
+    | "swap"
+    | "expand"
+    | "download"
+    | "linkedin"
+    | "github";
 }
 
 const ActionIcon = ({ name }: ActionIconProps) => {
   const paths = {
-    arrow: <path d="M7 17 17 7M7 7h10v10" />,
+    previous: <path d="m15 6-6 6 6 6" />,
+    next: <path d="m9 6 6 6-6 6" />,
+    mail: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m4 7 8 6 8-6" />
+      </>
+    ),
+    document: <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h4" />,
+    play: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m10 8 6 4-6 4z" />
+      </>
+    ),
+    swap: <path d="M4 8h16l-4-4m4 12H4l4 4" />,
+    expand: <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />,
     download: (
       <>
         <path d="M12 3v12m-5-5 5 5 5-5" />

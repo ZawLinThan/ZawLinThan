@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
-import StatusBadge from "./StatusBadge";
 import TechStack from "./TechStack";
 import ProjectPreview from "./ProjectPreview";
 import Arrow from "./Arrow";
@@ -14,27 +13,48 @@ const ProjectCard = ({
 }) => {
   const Heading = headingLevel;
   return (
-    <Link
-      className="project-card"
-      to={`/projects/${project.slug}`}
-      aria-label={`View ${project.title} project`}
-    >
-      <div className="project-filebar">
-        <span className="eyebrow">{project.category}</span>
-        <StatusBadge status={project.date} />
-      </div>
-      <div className="project-title">
-        <Heading>{project.title}</Heading>
+    <article className="project-card">
+      <div>
+        <div className="project-filebar">
+          <span className="eyebrow">{project.category}</span>
+          <span>
+            {project.date?.replace(/^([A-Za-z]{3})[a-z]+ /, "$1 ") ??
+              project.status}
+          </span>
+        </div>
+        <Heading className="project-title">{project.title}</Heading>
       </div>
       <ProjectPreview project={project} />
       <div className="project-copy">
-        <p>{project.summary}</p>
-        <TechStack items={project.stack} />
-        <span className="card-link">
-          View project <Arrow />
-        </span>
+        {project.award && (
+          <strong className="card-award">
+            <svg
+              aria-hidden="true"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v6m-4 1h8" />
+            </svg>
+            {project.award}
+          </strong>
+        )}
+        <p>{project.cardSummary ?? project.summary}</p>
       </div>
-    </Link>
+      <TechStack items={project.stack} limit={4} />
+      <Link
+        className="card-link stretched-link"
+        to={`/projects/${project.slug}`}
+        aria-label={`View ${project.title} project`}
+      >
+        View project <Arrow />
+      </Link>
+    </article>
   );
 };
 

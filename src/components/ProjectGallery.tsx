@@ -1,56 +1,102 @@
+import { useState } from "react";
 import type { Project } from "../data/projects";
-const ProjectGallery = ({
+import ActionIcon from "./ActionIcon";
+
+export default function ProjectGallery({
   screenshots,
   video,
-}: {
-  screenshots: Project["screenshots"];
-  video?: Project["video"];
-}) => {
-  return (
-    <section className="detail-section">
-      <h2>Screenshots</h2>
+}: Pick<Project, "screenshots" | "video">) {
+  const [index, setIndex] = useState(0);
+  const count = screenshots.length + (video ? 1 : 0);
+  const image = screenshots[index - (video ? 1 : 0)];
+  const showingVideo = video && index === 0;
+  if (!count) return null;
 
-      {screenshots.length || video ? (
-        <div className="screenshot-gallery">
-          {video && (
-            <figure>
-              <iframe
-                className="project-video"
-                src={video.embedUrl}
-                title={video.title}
-                loading="lazy"
-                allow="fullscreen"
-                allowFullScreen
-              />
-              <figcaption>
-                {video.title} ·{" "}
-                <a href={video.url} target="_blank" rel="noreferrer">
-                  Open in Google Drive ↗
-                </a>
-              </figcaption>
-            </figure>
+  return (
+    <section className="screenshot-gallery" aria-label="Project gallery">
+      <figure>
+        <div className="gallery-frame">
+          {showingVideo ? (
+            <iframe
+              className="project-video"
+              src={video.embedUrl}
+              title={video.title}
+              loading="lazy"
+              allow="fullscreen"
+              allowFullScreen
+            />
+          ) : (
+            <a
+              key={image.src}
+              href={image.src}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open screenshot: ${image.alt}`}
+            >
+              <img src={image.src} alt={image.alt} />
+            </a>
           )}
-          {screenshots.map((image) => (
-            <figure key={image.src}>
-              <a
-                href={image.src}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open screenshot: ${image.alt}`}
-              >
-                <img src={image.src} alt={image.alt} loading="lazy" />
-              </a>
-              {image.caption && <figcaption>{image.caption}</figcaption>}
-            </figure>
-          ))}
         </div>
-      ) : (
-        <p className="empty-state">
-          Screenshots haven’t been added for this project yet.
-        </p>
-      )}
+        <figcaption>
+          <span aria-live="polite" aria-atomic="true">
+            <span className="gallery-count">
+              {index + 1} / {count}
+            </span>
+            <a
+              href={showingVideo ? video.url : image.src}
+              target="_blank"
+              rel="noreferrer"
+              title={showingVideo ? "Watch on Google Drive" : "Open full size"}
+            >
+              {showingVideo
+                ? "Watch on Google Drive"
+                : (image.caption ?? image.alt)}
+              <ActionIcon name={showingVideo ? "play" : "expand"} />
+            </a>
+          </span>
+          {count > 1 && (
+            <div className="gallery-arrows">
+              <button
+                type="button"
+                aria-label="Previous slide"
+                onClick={() => setIndex((index + count - 1) % count)}
+              >
+                <ActionIcon name="previous" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                onClick={() => setIndex((index + 1) % count)}
+              >
+                <ActionIcon name="next" />
+              </button>
+            </div>
+          )}
+        </figcaption>
+      </figure>
+      <div className="gallery-options">
+        {video && (
+          <button
+            type="button"
+            aria-pressed={index === 0}
+            onClick={() => setIndex(0)}
+          >
+            ▶ Demo
+          </button>
+        )}
+        {screenshots.map((item, i) => (
+          <button
+            type="button"
+            key={item.src}
+            aria-pressed={index === i + (video ? 1 : 0)}
+            onClick={() => setIndex(i + (video ? 1 : 0))}
+            aria-label={item.caption ?? item.alt}
+            title={item.caption}
+          >
+            <img src={item.src} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
     </section>
   );
-};
-
-export default ProjectGallery;
+}

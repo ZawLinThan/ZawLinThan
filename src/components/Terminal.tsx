@@ -66,7 +66,7 @@ function WalkExample() {
     preferred = walk(start, end, ["Stairs"]);
   return (
     <>
-      <b>Clough → Instructional Center</b>
+      <b>Clough to Instructional Center</b>
       {(
         [
           ["Fastest", fast],
@@ -79,7 +79,7 @@ function WalkExample() {
           segments
         </div>
       ))}
-      <Link to="/projects/waddleworks">Explore the routing demo ↗</Link>
+      <Link to="/projects/waddleworks">Explore the routing demo</Link>
     </>
   );
 }
@@ -140,7 +140,8 @@ const Output = memo(function Output({
               </button>
             ))}
           </div>
-          ↑ ↓ history · → complete · Esc reset · Ctrl L clear
+          Up/Down for history · Right to complete · Esc to reset · Ctrl+L to
+          clear
         </>
       );
     case "whoami":
@@ -160,7 +161,7 @@ const Output = memo(function Output({
                 {r.description}
               </div>
             ))}
-          <Link to="/projects/folio">See Folio ↗</Link>
+          <Link to="/projects/folio">See Folio</Link>
         </>
       );
     case "walk":
@@ -174,12 +175,12 @@ const Output = memo(function Output({
           {project.summary}
           <br />
           {project.stack.join(" · ")}
-          <Link to={"/projects/" + project.slug}>View case study ↗</Link>
+          <Link to={"/projects/" + project.slug}>View case study</Link>
         </>
       ) : (
         <>
           Use {verb} followed by a project name.{" "}
-          <button onClick={() => run("projects")}>List projects →</button>
+          <button onClick={() => run("projects")}>List projects</button>
         </>
       );
     case "find":
@@ -191,9 +192,7 @@ const Output = memo(function Output({
         return (
           <>
             No matches for “{query}”.{" "}
-            <button onClick={() => run("projects")}>
-              Browse all projects →
-            </button>
+            <button onClick={() => run("projects")}>Browse all projects</button>
           </>
         );
       return (
@@ -222,7 +221,7 @@ const Output = memo(function Output({
               {g.skills.map((s) => s.name).join(", ")}
             </div>
           ))}
-          <button onClick={() => run("languages")}>Spoken languages →</button>
+          <button onClick={() => run("languages")}>Spoken languages</button>
         </>
       );
     case "languages":
@@ -253,26 +252,26 @@ const Output = memo(function Output({
           AI &amp; Information Internetworks
           <br />
           Santa Monica College · A.S. Computer Science · 2026
-          <Link to="/#education">Coursework &amp; transcripts ↓</Link>
+          <Link to="/#education">Coursework &amp; transcripts</Link>
         </>
       );
     case "contact":
       return (
         <>
           <a href="mailto:zthan3@gatech.edu">zthan3@gatech.edu</a>
-          <a href="https://github.com/ZawLinThan">GitHub ↗</a>
+          <a href="https://github.com/ZawLinThan">GitHub</a>
           <a href="https://www.linkedin.com/in/zaw-lin-than-88541b192">
-            LinkedIn ↗
+            LinkedIn
           </a>
         </>
       );
     case "resume":
-      return <a href={resumePdfUrl}>Download résumé ↗</a>;
+      return <a href={resumePdfUrl}>Download résumé</a>;
     default:
       return (
         <>
           Unknown command.{" "}
-          <button onClick={() => run("help")}>See available commands →</button>
+          <button onClick={() => run("help")}>See available commands</button>
         </>
       );
   }
@@ -354,7 +353,7 @@ export default function Terminal() {
         {visible.length > 0 ? (
           <TerminalBee key={history.length} />
         ) : (
-          <span aria-hidden="true">● ● ●</span>
+          <span className="window-lights" aria-hidden="true" />
         )}
         zaw ~ portfolio
       </div>
@@ -364,7 +363,7 @@ export default function Terminal() {
             <b>❯ whoami</b>
             <Profile />
             <button className="console-try" onClick={() => run("find python")}>
-              Try “find python” →
+              Try “find python”
             </button>
           </>
         )}
@@ -443,10 +442,10 @@ export default function Terminal() {
                 ?.focus({ preventScroll: true });
             }}
           >
-            → {hint}
+            {hint}
           </button>
         )}
-        <button aria-label="Run command">↵</button>
+        <button aria-label="Run command">Run</button>
       </form>
       <div className="console-buttons">
         {["help", "projects", "skills", "contact", "clear"].map((key) => (

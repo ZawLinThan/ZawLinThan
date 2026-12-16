@@ -21,12 +21,7 @@ function EmailLink() {
   }
   return (
     <div className="contact-email">
-      <a href={"mailto:" + email}>
-        <span className="send-email">
-          Send email <ActionIcon name="arrow" />
-        </span>
-        <span className="email-address">{email}</span>
-      </a>
+      <a href={"mailto:" + email}>{email}</a>
       <button
         onClick={copy}
         aria-label="Copy email address"
@@ -34,8 +29,8 @@ function EmailLink() {
       >
         <svg
           viewBox="0 0 24 24"
-          width="18"
-          height="18"
+          width="14"
+          height="14"
           stroke="currentColor"
           strokeWidth="1.75"
           fill="none"
@@ -97,17 +92,20 @@ export default function ContactSection() {
       <div className="wrap">
         <FlightPath />
         <h2>Let’s talk.</h2>
-        <p>I’m open to software engineering internships and co-ops.</p>
+        <p>
+          I’m open to software engineering internships, co-ops and project
+          collaborations.
+        </p>
         <EmailLink />
         <div className="contact-actions">
           <a href="https://www.linkedin.com/in/zaw-lin-than-88541b192">
-            LinkedIn <ActionIcon name="arrow" />
+            LinkedIn <ActionIcon name="linkedin" />
           </a>
           <a href="https://github.com/ZawLinThan">
-            GitHub <ActionIcon name="arrow" />
+            GitHub <ActionIcon name="github" />
           </a>
           <ResumeViewer>
-            Résumé <ActionIcon name="download" />
+            Résumé <ActionIcon name="document" />
           </ResumeViewer>
         </div>
       </div>

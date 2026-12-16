@@ -14,10 +14,6 @@ export default function AboutSection() {
           notes. For Bond, it means tracing mutual friendships to suggest people
           you might know.
         </p>
-        <p>
-          At GT WebDev, I lead the six-person team building Folio and work on
-          the document processing and search pipeline.
-        </p>
       </div>
       <Terminal />
     </section>
