@@ -1370,6 +1370,31 @@ html:has(.portrait-viewer[open]) {
 .disclosure {
   border-block: 1px solid var(--border);
 }
+.wrap-archive > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  list-style: none;
+}
+.wrap-archive > summary::-webkit-details-marker {
+  display: none;
+}
+.wrap-archive > summary::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.65em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.wrap-archive[open] > summary::before {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wrap-archive > summary::before {
+    transition: transform 200ms ease-in-out;
+  }
+}
 .disclosure summary,
 .map-toggle {
   padding: 18px 0;
