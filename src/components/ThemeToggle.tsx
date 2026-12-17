@@ -1,15 +1,16 @@
-import { useState } from "react";
+import { useId, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 const ThemeToggle = () => {
+  const maskId = useId();
   const [cream, setCream] = useState(
     () =>
       typeof document !== "undefined" &&
       document.documentElement.hasAttribute("data-cream"),
   );
 
-  const toggle = () => {
-    const next = !cream;
-    document.documentElement.toggleAttribute("data-cream", next);
+  const switchTheme = () => {
+    const next = document.documentElement.toggleAttribute("data-cream");
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute(
@@ -27,12 +28,33 @@ const ThemeToggle = () => {
     }
   };
 
+  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      switchTheme();
+      return;
+    }
+
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.ceil(
+      Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)),
+    );
+    const root = document.documentElement;
+    root.style.setProperty("--wipe-origin", `${x}px ${y}px`);
+    root.style.setProperty("--wipe-radius", `${radius}px`);
+    document.startViewTransition(() => flushSync(switchTheme));
+  };
+
   return (
     <button
       type="button"
       className="theme-toggle"
-      aria-label="Light theme"
-      aria-pressed={cream}
+      aria-label={cream ? "Switch to dark mode" : "Switch to light mode"}
       onClick={toggle}
     >
       <svg
@@ -43,8 +65,32 @@ const ThemeToggle = () => {
         strokeLinecap="round"
         aria-hidden="true"
       >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+        <defs>
+          <mask
+            id={maskId}
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="24"
+            height="24"
+            stroke="none"
+          >
+            <rect width="24" height="24" fill="white" />
+            <circle className="moon-cutout" cx="16" cy="8" r="8" fill="black" />
+          </mask>
+        </defs>
+        <circle
+          className="theme-disc"
+          cx="12"
+          cy="12"
+          r="8.5"
+          fill="currentColor"
+          mask={`url(#${maskId})`}
+        />
+        <path
+          className="sun-rays"
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+        />
       </svg>
     </button>
   );
