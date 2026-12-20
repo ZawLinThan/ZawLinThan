@@ -1,4 +1,4 @@
-.portfolio {
+:root:not([data-cream]) .portfolio {
   background: radial-gradient(
     ellipse 60% 520px at 78% 220px,
     color-mix(in srgb, var(--accent) 10%, transparent),
@@ -278,6 +278,9 @@
   transform: rotate(-90deg);
   pointer-events: none;
 }
+:root[data-cream] .portrait-ring {
+  stroke: var(--border);
+}
 .portrait-trigger .portrait-zoom {
   position: absolute;
   right: 2%;
@@ -374,6 +377,9 @@ html:has(.portrait-viewer[open]) {
   line-height: 1.5;
   white-space: nowrap;
 }
+:root[data-cream] .hero-facts li {
+  background: #e8e8ed;
+}
 @container (max-width: 473px) {
   .hero-facts {
     display: grid;
@@ -399,7 +405,7 @@ html:has(.portrait-viewer[open]) {
   border-radius: 40px;
 }
 .hero-links a:first-child {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--on-accent);
   border-color: transparent;
 }
@@ -558,6 +564,104 @@ html:has(.portrait-viewer[open]) {
 }
 #contact.block-section p {
   margin-top: 12px;
+}
+:root[data-cream] .portfolio {
+  --card-edge: #e1e1e6;
+  --card-shadow: #00000008;
+  --chip-bg: #e8e8ed;
+  --chip-text: #414144;
+  --language-divider: var(--surface-soft);
+  --contact-edge: var(--contact-surface);
+
+  .spoken dt {
+    background: var(--accent-surface);
+  }
+  .contact-actions > :is(a, button),
+  .contact-email {
+    --accent: #84beff;
+  }
+}
+:root:not([data-cream]) .portfolio {
+  --card-edge: #354658;
+  --card-shadow: #0002;
+  --chip-bg: #24374c;
+  --chip-text: #dce4ee;
+  --language-divider: var(--card-edge);
+  --contact-edge: var(--border);
+
+  .console-panel {
+    border: 1px solid var(--card-edge);
+  }
+}
+:root .portfolio {
+  .work-list strong,
+  .spoken dt,
+  #honors h3 {
+    color: var(--ink);
+  }
+
+  .work-list > article,
+  .spoken dl > div,
+  .education-list > li {
+    background: var(--surface);
+    border: 1px solid var(--card-edge);
+  }
+  .work-list > article {
+    overflow: hidden;
+    box-shadow: 0 3px 10px var(--card-shadow);
+  }
+  .work-list > article:not(:first-child) {
+    border-radius: 18px;
+  }
+  .work-list > article:not(:first-child) > div {
+    padding: 22px 25px 25px;
+  }
+  .work-list > article > svg {
+    border-radius: 0;
+  }
+  .work-list .tags li,
+  .coursework li {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+  }
+  .spoken dl > div {
+    border-radius: 12px;
+  }
+  .spoken dt {
+    font-weight: 700;
+  }
+  .spoken dd {
+    border-left: 1px solid var(--language-divider);
+    @media (max-width: 600px) {
+      border-left: 0;
+      border-top: 1px solid var(--language-divider);
+    }
+  }
+
+  #contact {
+    border-color: var(--contact-edge);
+    color: white;
+  }
+  #contact .wrap > p {
+    color: #c7c7cc;
+  }
+  .contact-email a {
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    color: #1d1d1f;
+    padding: 5px 20px;
+    border-radius: 40px;
+    font-size: 1rem;
+  }
+  .contact-email button {
+    --control-border: #d2d2d7;
+    --ink: white;
+  }
+  .contact-flight {
+    --surface: #323234;
+    --accent: #f5f5f7;
+  }
 }
 .console-panel {
   color: #f5f5f0;
@@ -859,6 +963,7 @@ html:has(.portrait-viewer[open]) {
   opacity: 0;
 }
 :root[data-cream] .portfolio-nav .nav-lens {
+  filter: grayscale(1);
   background:
     linear-gradient(155deg, #ffffffbd, #ffffff24 55%, #ffffff99),
     rgb(187 202 222 / 56%);
@@ -1139,11 +1244,6 @@ html:has(.portrait-viewer[open]) {
   display: grid;
   place-items: center;
   padding: 8px;
-}
-.spoken dt {
-  background: var(--accent-surface);
-  color: var(--accent-text);
-  font-weight: 600;
 }
 .spoken dd {
   margin: 0;

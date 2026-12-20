@@ -137,6 +137,7 @@
   --gt-ring: #1c2f45;
 }
 :root[data-cream] .gt-walk {
+  --gt-endpoint: #8a681e;
   --gt-land: #f0f4f7;
   --gt-grass: #d4deea;
   --gt-water: #9fc4e8;
@@ -184,7 +185,7 @@
   min-width: 0;
 }
 .gt-pickers span {
-  color: var(--accent);
+  color: var(--gt-endpoint, var(--accent));
   font: 700 0.78rem var(--mono);
 }
 .gt-pickers select {
@@ -287,7 +288,7 @@
 .gt-dot {
   display: grid;
   place-items: center;
-  background: var(--accent);
+  background: var(--gt-endpoint, var(--accent));
   color: var(--on-accent);
   border: 2px solid white;
   border-radius: 50%;

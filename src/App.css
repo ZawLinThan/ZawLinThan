@@ -56,7 +56,7 @@ html {
       --glass-edge: rgb(255 255 255 / 18%);
     }
     :root[data-cream] .site-header-shell[data-scrolled] {
-      --nav-current: #483307;
+      --nav-current: #054d9c;
       --glass-filter: blur(12px) saturate(165%) contrast(0.8);
       --glass-tint: rgb(255 255 255 / 60%);
       --glass-edge: rgb(16 36 58 / 16%);
