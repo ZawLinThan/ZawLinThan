@@ -100,29 +100,17 @@
     --entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   html[data-entrance] {
-    .portfolio-nav,
+    /* The loader uncovers the name, portrait, navigation and map directly. */
     .intro
       :is(
-        .portrait-trigger,
         .available,
-        h1 > span,
         .headline > span,
         .headline + p,
         .hero-facts li,
-        .hero-links,
-        .map-panel
+        .hero-links
       ) {
       animation: enter var(--duration, 550ms) var(--entrance-ease)
         var(--delay, 0ms) backwards;
-    }
-    .portfolio-nav {
-      --duration: 300ms;
-      --rise: 0px;
-    }
-    .portrait-trigger {
-      --delay: 40ms;
-      --rise: 8px;
-      --scale: 0.96;
     }
     .available {
       --delay: 90ms;
@@ -131,21 +119,13 @@
       stroke-dasharray: 1;
       animation: trace-route 550ms var(--entrance-ease) 50ms backwards;
     }
-    #hero-title,
     .intro .headline {
       overflow: clip;
       overflow-clip-margin: 2px;
     }
-    #hero-title > span,
     .intro .headline > span {
       display: block;
       --rise: 100%;
-    }
-    #hero-title {
-      --delay: 100ms;
-    }
-    .headline {
-      --delay: 210ms;
     }
     .headline + p {
       --delay: 260ms;
@@ -167,17 +147,6 @@
     .hero-links {
       --delay: 470ms;
       --duration: 380ms;
-    }
-    .map-panel {
-      --rise: 0px;
-      --delay: 540ms;
-      --duration: 360ms;
-    }
-    @media (width > 960px) {
-      .map-panel {
-        --delay: 0ms;
-        --duration: 300ms;
-      }
     }
     .map-panel .initial-route,
     .map-panel .route-traveler {
