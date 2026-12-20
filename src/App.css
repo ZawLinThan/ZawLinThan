@@ -1476,14 +1476,18 @@ h1.section-label {
 }
 .project-row {
   display: grid;
-  grid-template-columns: 1fr 2fr auto 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto 20px;
   gap: 20px;
-  align-items: baseline;
+  align-items: center;
   border-top: 1px solid var(--border);
   padding: 20px 0;
 }
-.project-row .project-chevron {
-  align-self: center;
+@media (width > 780px) {
+  .project-row small {
+    /* Reserve the same space for every month and year, including September. */
+    width: 14ch;
+    text-align: end;
+  }
 }
 .project-row span,
 .project-chevron {
