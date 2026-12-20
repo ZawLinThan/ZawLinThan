@@ -1,4 +1,4 @@
-import campus from "../assets/campus.webp";
+import { CampusPreview } from "./CampusDemo";
 import type { Project } from "../data/projects";
 
 const stepGlyphs = [
@@ -53,8 +53,14 @@ export function Workflow({ workflow }: { workflow: string[] }) {
   );
 }
 export default function ProjectPreview({ project }: { project: Project }) {
-  const src =
-    project.slug === "waddleworks" ? campus : project.screenshots[0]?.src;
+  if (project.slug === "waddleworks") {
+    return (
+      <div className="project-preview">
+        <CampusPreview />
+      </div>
+    );
+  }
+  const src = project.screenshots[0]?.src;
   if (!src) return null;
   return (
     <div className="project-preview">

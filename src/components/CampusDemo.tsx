@@ -868,3 +868,30 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
     </section>
   );
 }
+
+export function CampusPreview() {
+  const route = useMemo(() => walk(0, 1, ["Stairs"]).route, []);
+  return (
+    <svg
+      className="gt-walk"
+      viewBox="580 590 648 360"
+      width="100%"
+      style={{ display: "block", background: "var(--gt-land)" }}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <CampusPaths />
+      <polyline points={route.join(" ")} fill="none" stroke="var(--gt-route-outline)" strokeWidth="13" />
+      <polyline points={route.join(" ")} fill="none" stroke="var(--gt-route)" strokeWidth="9" />
+      {[route[0], route[route.length - 1]].map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <circle r="23" fill="#10243a" stroke="white" strokeWidth="4" />
+          <text y="8" textAnchor="middle" fill="white" fontWeight="700" fontSize="24">{i ? "B" : "A"}</text>
+        </g>
+      ))}
+      <rect x="580" y="916" width="276" height="34" fill="var(--gt-land)" />
+      <text x="592" y="939" fill="var(--ink)" fontSize="19">© OpenStreetMap contributors</text>
+    </svg>
+  );
+}
