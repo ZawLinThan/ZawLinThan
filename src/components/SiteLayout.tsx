@@ -17,16 +17,15 @@ export default function SiteLayout() {
     };
   }, []);
   useLayoutEffect(() => {
+    if (pathname !== "/" || hash)
+      delete document.documentElement.dataset.entrance;
     const target = hash ? document.getElementById(hash.slice(1)) : null;
     if (target) {
-      const smooth =
-        action === "PUSH" &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.focus({ preventScroll: true });
       target.scrollIntoView({
         block: hash === "#terminal" ? "center" : "start",
-        behavior: smooth ? "smooth" : "instant",
+        behavior: action === "PUSH" ? "auto" : "instant",
       });
-      target.focus({ preventScroll: true });
       return;
     }
 

@@ -16,8 +16,24 @@ export default function Hero() {
             aria-haspopup="dialog"
             onClick={() => viewer.current?.showModal()}
           >
-            <img src={portrait} width="136" height="136" alt="" />
+            <img
+              src={portrait}
+              fetchPriority="high"
+              width="136"
+              height="136"
+              alt=""
+            />
+            <svg className="portrait-ring" aria-hidden="true" fill="none">
+              <circle
+                cx="50%"
+                cy="50%"
+                r="50%"
+                pathLength="1"
+                strokeWidth="2"
+              />
+            </svg>
             <svg
+              className="portrait-zoom"
               viewBox="0 0 24 24"
               aria-hidden="true"
               fill="none"
@@ -54,10 +70,14 @@ export default function Hero() {
           </dialog>
           <div>
             <div className="available">Open to internships &amp; co-ops</div>
-            <h1 id="hero-title">Zaw Lin Than</h1>
+            <h1 id="hero-title">
+              <span>Zaw Lin Than</span>
+            </h1>
           </div>
         </div>
-        <p className="headline">I build AI tools for learning and research.</p>
+        <p className="headline">
+          <span>I build AI tools for learning and research.</span>
+        </p>
         <p>
           I’m a computer science student at <strong>Georgia Tech</strong>. I led
           a six-person team at GT WebDev to build Folio, an AI study assistant.
@@ -78,10 +98,12 @@ export default function Hero() {
           onClick={() => setShowMap(!showMap)}
         >
           {showMap ? "Hide" : "Try"} the Georgia Tech route planner{" "}
-          <span aria-hidden="true">{showMap ? "−" : "+"}</span>
+          <span aria-hidden="true">+</span>
         </button>
         <div id="campus-map">
-          <CampusDemo />
+          <div>
+            <CampusDemo />
+          </div>
         </div>
       </div>
     </section>

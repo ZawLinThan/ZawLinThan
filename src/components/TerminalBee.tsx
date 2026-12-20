@@ -1,5 +1,4 @@
 import { useId } from "react";
-import "./TerminalBee.css";
 
 export default function TerminalBee() {
   const wing = useId();

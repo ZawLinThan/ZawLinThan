@@ -19,7 +19,7 @@ const EducationSection = () => (
     <h2 id="education-title">Education</h2>
     <ul className="education-list">
       {education.map((e) => (
-        <li>
+        <li key={e.institution}>
         <div className="education-heading">
           <h3> {e.institution} </h3>
           <p className="education-dates">

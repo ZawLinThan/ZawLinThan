@@ -10,6 +10,7 @@ const SkillTile = ({
   <li className="skill-tile" data-highlighted={highlighted || undefined}>
     <span className="skill-symbol">
       <img
+        loading="lazy"
         src={`/skill-icons/${skill.icon}.svg`}
         alt=""
         width="24"

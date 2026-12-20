@@ -1,12 +1,20 @@
-import { useId, useState, type MouseEvent } from "react";
+import { useId, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
+
+function subscribeTheme(update: () => void) {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, {
+    attributeFilter: ["data-cream"],
+  });
+  return () => observer.disconnect();
+}
 
 const ThemeToggle = () => {
   const maskId = useId();
-  const [cream, setCream] = useState(
-    () =>
-      typeof document !== "undefined" &&
-      document.documentElement.hasAttribute("data-cream"),
+  const cream = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.hasAttribute("data-cream"),
+    () => true,
   );
 
   const switchTheme = () => {
@@ -19,7 +27,6 @@ const ThemeToggle = () => {
           .getPropertyValue("--background")
           .trim(),
       );
-    setCream(next);
 
     try {
       localStorage.setItem("portfolio-theme", next ? "cream" : "dark");

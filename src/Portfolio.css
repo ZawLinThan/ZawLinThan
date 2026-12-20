@@ -36,6 +36,7 @@
   object-fit: cover;
 }
 .portfolio-nav nav {
+  position: relative;
   gap: clamp(18px, 2.6vw, 40px);
   font-size: 15px;
 }
@@ -89,6 +90,165 @@
 .intro > div:first-child {
   container-type: inline-size;
 }
+.portfolio > section[id] {
+  /* Added to the responsive scroll padding reserved for the sticky header. */
+  scroll-margin-top: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    --entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html[data-entrance] {
+    .portfolio-nav,
+    .intro
+      :is(
+        .portrait-trigger,
+        .available,
+        h1 > span,
+        .headline > span,
+        .headline + p,
+        .hero-facts li,
+        .hero-links,
+        .map-panel
+      ) {
+      animation: enter var(--duration, 550ms) var(--entrance-ease)
+        var(--delay, 0ms) backwards;
+    }
+    .portfolio-nav {
+      --duration: 300ms;
+      --rise: 0px;
+    }
+    .portrait-trigger {
+      --delay: 40ms;
+      --rise: 8px;
+      --scale: 0.96;
+    }
+    .available {
+      --delay: 90ms;
+    }
+    .portrait-ring circle {
+      stroke-dasharray: 1;
+      animation: trace-route 550ms var(--entrance-ease) 50ms backwards;
+    }
+    #hero-title,
+    .intro .headline {
+      overflow: clip;
+      overflow-clip-margin: 2px;
+    }
+    #hero-title > span,
+    .intro .headline > span {
+      display: block;
+      --rise: 100%;
+    }
+    #hero-title {
+      --delay: 100ms;
+    }
+    .headline {
+      --delay: 210ms;
+    }
+    .headline + p {
+      --delay: 260ms;
+    }
+    .hero-facts li {
+      --rise: 8px;
+      --duration: 415ms;
+      --delay: 330ms;
+    }
+    .hero-facts li:nth-child(2) {
+      --delay: 365ms;
+    }
+    .hero-facts li:nth-child(3) {
+      --delay: 400ms;
+    }
+    .hero-facts li:nth-child(4) {
+      --delay: 435ms;
+    }
+    .hero-links {
+      --delay: 470ms;
+      --duration: 380ms;
+    }
+    .map-panel {
+      --rise: 0px;
+      --delay: 540ms;
+      --duration: 360ms;
+    }
+    @media (width > 960px) {
+      .map-panel {
+        --delay: 0ms;
+        --duration: 300ms;
+      }
+    }
+    .map-panel .initial-route,
+    .map-panel .route-traveler {
+      animation: trace-route 1250ms linear 150ms backwards;
+    }
+    .map-panel .initial-route {
+      stroke-dasharray: 1;
+    }
+    .map-panel .route-traveler {
+      animation-name: travel;
+    }
+    /* Keep the switchbacks unobstructed until the dot has passed. */
+    .map-panel:has(.initial-route) .gt-feature:not(:focus-visible) {
+      animation: show-route-features 160ms var(--entrance-ease) 900ms backwards;
+    }
+    .map-panel:has(.initial-route) [data-destination] {
+      animation: arrive 200ms ease-in-out 1400ms;
+    }
+    @media (max-width: 960px) {
+      .map-toggle[aria-expanded="false"]
+        + #campus-map
+        :is(.initial-route, .route-traveler, .gt-feature, [data-destination]) {
+        animation-play-state: paused;
+      }
+    }
+    .portfolio-nav:focus-within,
+    .intro :is(.portrait-trigger, .hero-links, .map-panel):focus-within {
+      animation-delay: -1s;
+    }
+  }
+  .intro .drive {
+    animation: trace-route 1140ms linear 90ms backwards;
+  }
+  @keyframes travel {
+    from {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: -1;
+      opacity: 1;
+    }
+  }
+  @keyframes arrive {
+    50% {
+      transform: scale(1.16);
+    }
+  }
+  @keyframes show-route-features {
+    from {
+      opacity: 0;
+    }
+  }
+  .reveal-pending:not(:focus-within) {
+    opacity: 0;
+  }
+  .reveal-in:not(:focus-within) {
+    --rise: 16px;
+    animation: enter 500ms var(--entrance-ease) var(--stagger, 0ms) backwards;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise, 12px)) scale(var(--scale, 1));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
 .hero-identity {
   display: flex;
   align-items: center;
@@ -105,7 +265,20 @@
   padding: 0;
   cursor: zoom-in;
 }
-.portrait-trigger svg {
+.route-traveler {
+  opacity: 0;
+}
+.portrait-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  overflow: visible;
+  stroke: color-mix(in srgb, var(--accent) 58%, transparent);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.portrait-trigger .portrait-zoom {
   position: absolute;
   right: 2%;
   bottom: 2%;
@@ -116,7 +289,7 @@
   color: var(--ink);
   box-shadow: 0 1px 5px #0003;
 }
-.portrait-trigger:is(:hover, :focus-visible) svg {
+.portrait-trigger:is(:hover, :focus-visible) .portrait-zoom {
   color: var(--accent);
 }
 .portrait-viewer {
@@ -156,8 +329,6 @@ html:has(.portrait-viewer[open]) {
   width: 100%;
   height: auto;
   border-radius: 50%;
-  outline: 2px solid color-mix(in srgb, var(--accent) 58%, transparent);
-  outline-offset: 3px;
 }
 .hero-identity .available {
   font-size: clamp(0.72rem, 3.65cqi, 0.91rem);
@@ -522,7 +693,7 @@ html:has(.portrait-viewer[open]) {
   }
   .work-list > article:first-child {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
   }
   .work-list > article:first-child > div {
     padding: 24px 6% 0;
@@ -651,18 +822,83 @@ html:has(.portrait-viewer[open]) {
   position: relative;
   padding-block: 6px;
 }
-.portfolio-nav nav a[aria-current] {
-  color: var(--accent);
+.site-header-shell[data-scrolled]
+  .portfolio-nav
+  :is(.theme-toggle, .nav-resume) {
+  border-color: color-mix(in srgb, var(--ink) 24%, transparent);
 }
-.portfolio-nav nav a[aria-current]::after {
-  content: "";
+.portfolio-nav a:hover,
+.portfolio-nav nav a[data-highlighted] {
+  color: var(--nav-current, var(--accent-text));
+}
+
+/* One continuous glass surface tracks the variable-width labels. */
+.portfolio-nav .nav-lens {
+  --inset: clamp(6px, 1.1vw, 16px);
   position: absolute;
+  pointer-events: none;
+  box-sizing: content-box;
+  top: 50%;
   left: 0;
-  right: 0;
-  bottom: -2px;
-  background: currentColor;
-  height: 2px;
-  border-radius: 2px;
+  width: 0;
+  margin-left: calc(-1 * var(--inset));
+  padding-inline: var(--inset);
+  height: 2.55em;
+  transform: translateY(-50%);
+  border-radius: 100vw;
+  background:
+    linear-gradient(155deg, #ffffff3d, #ffffff08 52%, #ffffff24),
+    rgb(10 23 38 / 50%);
+  box-shadow:
+    inset 0 1px 1px #ffffff63,
+    inset 0 -1px 1px #ffffff29,
+    inset 0 0 0 1px #ffffff14,
+    0 2px 6px #0002;
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  backdrop-filter: blur(8px) saturate(160%);
+  opacity: 0;
+}
+:root[data-cream] .portfolio-nav .nav-lens {
+  background:
+    linear-gradient(155deg, #ffffffbd, #ffffff24 55%, #ffffff99),
+    rgb(187 202 222 / 56%);
+  box-shadow:
+    inset 0 1px 1px white,
+    inset 0 -1px 1px #ffffff99,
+    0 0 0 1px #10243a12,
+    0 2px 6px #10243a1a;
+}
+.portfolio-nav nav:has([data-highlighted]) .nav-lens {
+  opacity: 1;
+}
+@media not (forced-colors: active) {
+  .portfolio-nav nav:has([data-highlighted]:focus-visible) .nav-lens {
+    outline: 2px solid var(--nav-current, var(--accent));
+    outline-offset: 2px;
+  }
+  .portfolio-nav nav:has([data-highlighted]:focus-visible) a:focus-visible {
+    outline: none;
+  }
+}
+.portfolio-nav nav a:focus-visible {
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-nav .nav-lens {
+    transition: opacity 140ms ease;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root .portfolio-nav .nav-lens {
+    background: var(--accent-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .portfolio-nav nav a[data-highlighted] {
+    outline: 2px solid Highlight;
+  }
 }
 .portfolio > section:focus {
   outline: none;
@@ -1087,7 +1323,6 @@ html:has(.portrait-viewer[open]) {
     padding: 16px;
   }
 }
-/* Keep the static layout fully readable without scroll timelines. */
 @media (prefers-reduced-motion: no-preference) {
   .career-switch button {
     transition:
@@ -1097,87 +1332,6 @@ html:has(.portrait-viewer[open]) {
   .career :is(.calendar-head, .career-list),
   .career details {
     animation: career-view-in 260ms ease-out;
-  }
-  @supports (animation-timeline: view()) and
-    (animation-range: cover 0px cover 120px) {
-    .portfolio
-      :is(
-        .block-section h2,
-        .work-list > article,
-        .skill-category,
-        .career-role,
-        .career-list p,
-        .education-list > li,
-        #honors li
-      ) {
-      animation: portfolio-arrival ease-out both;
-      animation-timeline: view(block);
-      animation-range: cover 0px cover min(16vh, 128px);
-    }
-    .portfolio .work-list > article:focus-within,
-    .portfolio .education-list > li:focus-within {
-      animation: none;
-    }
-    /* The image moves inside its clipped card, independent of hover. */
-    .portfolio .work-list > article:first-child {
-      view-timeline: --folio block;
-    }
-    .portfolio .work-list img {
-      transform-origin: center bottom;
-      animation: folio-depth ease-out both;
-      animation-timeline: --folio;
-      animation-range: cover 0% cover 48%;
-    }
-    .career-list li {
-      view-timeline: --role block;
-    }
-    .career-icon svg {
-      animation: milestone ease-out both;
-      animation-timeline: --role;
-      animation-range: cover 0px cover 120px;
-    }
-    .career-list li:not(:last-child) .career-icon::after {
-      transform-origin: top;
-      animation: connect-roles linear both;
-      animation-timeline: --role;
-      animation-range: entry 76px entry calc(100% + 76px);
-    }
-  }
-}
-@keyframes portfolio-arrival {
-  from {
-    opacity: 0.56;
-    translate: 0 14px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-@keyframes folio-depth {
-  from {
-    translate: 0 7%;
-    scale: 0.965;
-  }
-  to {
-    translate: 0 0;
-    scale: 1;
-  }
-}
-@keyframes milestone {
-  from {
-    scale: 0.78;
-  }
-  to {
-    scale: 1;
-  }
-}
-@keyframes connect-roles {
-  from {
-    scale: 1 0;
-  }
-  to {
-    scale: 1 1;
   }
 }
 @keyframes career-view-in {
@@ -1270,8 +1424,8 @@ html:has(.portrait-viewer[open]) {
       content: "";
       position: absolute;
       bottom: -1px;
-      left: 0;
-      width: 100%;
+      inset-inline: 0;
+      transition: inset var(--header-motion, 0s);
       height: 2px;
       background: linear-gradient(90deg, var(--accent), var(--accent-hover));
       transform-origin: left;
@@ -1279,6 +1433,13 @@ html:has(.portrait-viewer[open]) {
       animation-timeline: scroll(root block);
       pointer-events: none;
     }
+  }
+}
+@media (width > 960px) {
+  .site-header-shell[data-scrolled]:has(+ main .portfolio)::before {
+    inset-inline: calc(var(--header-inset) + 28px);
+    bottom: 4px;
+    border-radius: 2px;
   }
 }
 @keyframes reading-progress {
@@ -1468,11 +1629,34 @@ html:has(.portrait-viewer[open]) {
     align-items: center;
     gap: 10px;
   }
-  .map-toggle[aria-expanded="false"] + #campus-map {
-    display: none;
-  }
   #campus-map {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+  #campus-map > div {
+    min-height: 0;
+    overflow: clip;
+  }
+  #campus-map .campus-demo {
     padding-top: 16px;
+  }
+  .map-toggle[aria-expanded="true"] + #campus-map {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .map-toggle[aria-expanded="true"] span {
+    transform: rotate(45deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #campus-map {
+      transition:
+        grid-template-rows 250ms ease,
+        visibility 250ms;
+    }
+    .map-toggle span {
+      transition: transform 250ms ease;
+    }
   }
   .intro {
     gap: 22px;

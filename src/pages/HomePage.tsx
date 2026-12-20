@@ -1,3 +1,5 @@
+import { CampusMapDefinitions } from "../components/CampusDemo";
+import { useScrollReveals } from "../useScrollReveals";
 import { Link } from "react-router-dom";
 import Arrow from "../components/Arrow";
 import Hero from "../components/Hero";
@@ -40,8 +42,8 @@ function Illustration({ network }: { network: boolean }) {
         <>
           {Array.from({ length: 22 }, (_, i) => {
             const a = (i * Math.PI) / 11,
-              x = 280 + Math.cos(a) * (i % 2 ? 159 : 215),
-              y = 89 + Math.sin(a) * (i % 2 ? 62 : 76);
+              x = Number((280 + Math.cos(a) * (i % 2 ? 159 : 215)).toFixed(4)),
+              y = Number((89 + Math.sin(a) * (i % 2 ? 62 : 76)).toFixed(4));
             return (
               <g key={i}>
                 <path
@@ -68,7 +70,7 @@ function Illustration({ network }: { network: boolean }) {
               stroke="currentColor"
               strokeWidth={3}
               strokeLinecap="round"
-              d={`M${13 + i * 6} ${89 - h}v${2 * h}`}
+              d={`M${13 + i * 6} ${(89 - h).toFixed(4)}v${(2 * h).toFixed(4)}`}
             />
           );
         })
@@ -77,8 +79,9 @@ function Illustration({ network }: { network: boolean }) {
   );
 }
 export default function HomePage() {
+  const page = useScrollReveals();
   return (
-    <div className="portfolio">
+    <div className="portfolio" ref={page}>
       <PageMeta
         title="Computer Science at Georgia Tech"
         description="AI and full-stack projects by Zaw Lin Than. Seeking internships and co-ops."
@@ -94,14 +97,7 @@ export default function HomePage() {
         <div className="work-list">
           {featured.map(({ slug, title, copy }) => (
             <article key={slug}>
-              {slug === "folio" ? (
-                <img
-                  src={chat}
-                  alt="Folio study assistant answering a question about a course document"
-                  width="2432"
-                  height="1500"
-                />
-              ) : (
+              {slug !== "folio" && (
                 <Illustration network={slug === "fieldwork"} />
               )}
               <div>
@@ -125,6 +121,14 @@ export default function HomePage() {
                   limit={3}
                 />
               </div>
+              {slug === "folio" && (
+                <img
+                  src={chat}
+                  alt="Folio study assistant answering a question about a course document"
+                  width="2432"
+                  height="1500"
+                />
+              )}
             </article>
           ))}
         </div>
@@ -135,6 +139,7 @@ export default function HomePage() {
       <EducationSection />
       <HonorsSection />
       <ContactSection />
+      <CampusMapDefinitions />
     </div>
   );
 }

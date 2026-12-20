@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { timeline } from "../data/experience";
-import "./ExperienceSection.css";
 
 function month(value: string) {
   const [year, number] = value.split("-").map(Number);

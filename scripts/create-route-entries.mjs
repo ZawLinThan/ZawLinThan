@@ -1,3 +1,4 @@
+import { build } from "vite";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 
 // Explicit HTML entries make direct visits and refreshes work on static hosting.
@@ -19,3 +20,10 @@ for (const route of routes) {
   await writeFile(`dist/${route}/index.html`, html);
 }
 console.log(`Created ${routes.length} direct route entries.`);
+
+// Only the landing page hydrates. Other routes keep their client-rendered shell.
+await build({
+  build: { ssr: "src/prerender.tsx", outDir: "dist-ssr", copyPublicDir: false },
+});
+const { renderHome } = await import("../dist-ssr/prerender.js");
+await writeFile("dist/index.html", renderHome(html));

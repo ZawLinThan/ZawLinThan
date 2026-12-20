@@ -9,6 +9,15 @@ export default defineConfig(({ command }) => {
   return {
     define: { __BUILD_VERSION__: JSON.stringify(version) },
     plugins: [
+      {
+        name: "portfolio-home-preview",
+        apply: "serve",
+        async transformIndexHtml(html, { server, originalUrl }) {
+          if (!server || originalUrl?.split("?")[0] !== "/") return html;
+          const { renderHome } = await server.ssrLoadModule("/src/prerender.tsx");
+          return renderHome(html);
+        },
+      },
       react(),
       tailwindcss(),
       {

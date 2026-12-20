@@ -2,6 +2,20 @@
 <html lang="en" data-cream>
   <head>
     <meta charset="UTF-8" />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
+    <link rel="stylesheet" href="/src/components/CampusDemo.css" />
+    <link rel="stylesheet" href="/src/components/ExperienceSection.css" />
+    <link rel="stylesheet" href="/src/components/TerminalBee.css" />
+    <link rel="stylesheet" href="/src/App.css" />
+    <link rel="stylesheet" href="/src/Portfolio.css" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f8f9fb" />
@@ -14,6 +28,30 @@
         }
       } catch {
         // Keep the default theme when storage is unavailable.
+      }
+      // Decide before paint. Without storage or scripting, show the static page.
+      try {
+        const navigation = performance.getEntriesByType("navigation")[0]?.type;
+        if (
+          location.pathname === "/" &&
+          navigation !== "back_forward" &&
+          (navigation === "reload" || !sessionStorage.getItem("hero-seen"))
+        ) {
+          sessionStorage.setItem("hero-seen", "1");
+          const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+          if (!location.hash && motion.matches) {
+            document.documentElement.dataset.entrance = "";
+            motion.addEventListener(
+              "change",
+              () => {
+                delete document.documentElement.dataset.entrance;
+              },
+              { once: true },
+            );
+          }
+        }
+      } catch {
+        // Storage may be blocked.
       }
     </script>
     <meta

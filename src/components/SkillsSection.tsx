@@ -11,14 +11,18 @@ const shortTitles: Record<string, string> = {
   "modified-pomodoro-timer": "Pomodoro Timer",
 };
 const skills = skillGroups.flatMap((group) => group.skills);
-const mobile = window.matchMedia("(max-width: 640px)");
+const mobile = globalThis.matchMedia?.("(max-width: 640px)");
 function subscribeToMobile(onChange: () => void) {
   mobile.addEventListener("change", onChange);
   return () => mobile.removeEventListener("change", onChange);
 }
 
 export default function SkillsSection() {
-  const isMobile = useSyncExternalStore(subscribeToMobile, () => mobile.matches);
+  const isMobile = useSyncExternalStore(
+    subscribeToMobile,
+    () => mobile.matches,
+    () => false,
+  );
   const [expanded, setExpanded] = useState(false);
   function toggleStacks() {
     setExpanded(!expanded);

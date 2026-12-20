@@ -6,7 +6,6 @@ import map from "../data/georgiaTech.json";
 import { walk, paths, points, stops, kinds, type Kind } from "../data/walking";
 
 import { consolidate, type Wire } from "../data/campus";
-import "./CampusDemo.css";
 
 const sites = stops.map((stop) => points[stop.doors[0]]);
 // Simulate straight cable spans between mapped entrances. Include each
@@ -162,6 +161,19 @@ function PowerGrid() {
     </div>
   );
 }
+// Stream the large path data after the layout so it cannot shift the hero.
+export function CampusMapDefinitions() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+      <defs>
+        <g id="campus-paths">
+          <CampusPaths />
+        </g>
+      </defs>
+    </svg>
+  );
+}
+
 function CampusPaths() {
   return (
     <g>
@@ -359,7 +371,8 @@ function SymbolIcon({ kind }: { kind: Kind }) {
 function duration(meters: number) {
   return Math.max(1, Math.round(meters / 80));
 }
-function WalkingMap() {
+function WalkingMap({ detail }: { detail: boolean }) {
+  const [traceRoute, setTraceRoute] = useState(detail);
   const [from, setFrom] = useState(0);
   const [to, setTo] = useState(1);
   const [lastMarker, setLastMarker] = useState<Kind | null>(null);
@@ -399,11 +412,24 @@ function WalkingMap() {
     ),
   );
   const { width, cx, cy } = view;
+  // Keep the dash and path in SVG units so the trace reaches B at 100%.
+  // Convert only the stroke thickness from screen pixels.
+  const unitsPerPixel = width / Math.max(1, pixels);
+  const routePoints = route.join(" ");
   const height = width * 0.6,
     x = cx - width / 2,
     y = cy - height / 2;
 
+  // Match the SVG's 5:3 viewport even before ResizeObserver measures it.
+  function markerPosition(left: number, top: number) {
+    return {
+      left: (left / pixels) * 100 + "%",
+      top: (top / (pixels * 0.6)) * 100 + "%",
+    };
+  }
+
   function toggle(kind: Kind, marker = false) {
+    setTraceRoute(true);
     setLastMarker(marker ? kind : null);
     setAvoid((old) =>
       old.includes(kind) ? old.filter((k) => k !== kind) : [...old, kind],
@@ -434,11 +460,13 @@ function WalkingMap() {
     return () => document.removeEventListener("pointerdown", dismiss);
   }, [selected]);
   const swap = () => {
+    setTraceRoute(true);
     reset();
     setFrom(to);
     setTo(from);
   };
   function choose(i: number, start: boolean) {
+    setTraceRoute(true);
     setLastMarker(null);
     if (i === (start ? to : from)) swap();
     else if (start) setFrom(i);
@@ -488,7 +516,7 @@ function WalkingMap() {
             strokeLinejoin="round"
             strokeLinecap="round"
           >
-            <CampusPaths />
+            {detail ? <CampusPaths /> : <use href="#campus-paths" />}
             {saved > 0 && (
               <polyline
                 points={fastest.route.join(" ")}
@@ -501,30 +529,35 @@ function WalkingMap() {
             )}
             <polyline
               key={"outline-" + from + "-" + to + "-" + avoid.join()}
-              points={route.join(" ")}
-              className="drive"
+              points={routePoints}
+              className={traceRoute ? "drive" : "initial-route"}
               pathLength="1"
               stroke="var(--gt-route-outline)"
-              strokeWidth="6.5"
-              vectorEffect="non-scaling-stroke"
+              strokeWidth={6.5 * unitsPerPixel}
               fill="none"
             />
             <polyline
               key={from + "-" + to + "-" + avoid.join()}
-              points={route.join(" ")}
-              className="drive"
+              points={routePoints}
+              className={traceRoute ? "drive" : "initial-route"}
               pathLength="1"
               stroke="var(--gt-route)"
-              strokeWidth="5"
-              vectorEffect="non-scaling-stroke"
+              strokeWidth={5 * unitsPerPixel}
               fill="none"
             />
+            {!traceRoute && (
+              <g className="route-traveler" fill="none" strokeDasharray="0 2">
+                {/* One round dash on the same path keeps the dot exactly at the tip. */}
+                <polyline points={routePoints} pathLength="1" stroke="white" strokeWidth={15 * unitsPerPixel} />
+                <polyline points={routePoints} pathLength="1" stroke="var(--gt-route)" strokeWidth={11 * unitsPerPixel} />
+              </g>
+            )}
           </svg>
           {markers.map(({ left, top, kind }, i) => (
             <button
               key={i + kind}
               className="gt-feature"
-              style={{ left, top }}
+              style={markerPosition(left, top)}
               aria-pressed={avoid.includes(kind)}
               aria-label={"Avoid " + kind.toLowerCase()}
               title={descriptions[kind] + " Click to toggle avoidance."}
@@ -577,7 +610,7 @@ function WalkingMap() {
               >
                 <button
                   className="gt-stop"
-                  style={{ left, top }}
+                  style={markerPosition(left, top)}
                   aria-expanded={open}
                   aria-label={
                     name +
@@ -589,7 +622,7 @@ function WalkingMap() {
                   }
                   onClick={() => setSelected(open ? null : i)}
                 >
-                  <span className="gt-dot">{marker}</span>
+                  <span className="gt-dot" data-destination={marker === "B" || undefined}>{marker}</span>
                   <span
                     aria-hidden="true"
                     className="gt-tip"
@@ -777,7 +810,7 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
               </Link>
               <span>Walking routes at Georgia Tech</span>
             </div>
-            <WalkingMap />
+            <WalkingMap detail={detail} />
           </>
         )}
       </div>
