@@ -42,7 +42,8 @@
         html[data-loading="ready"]::after {
           animation: lift-logo 480ms ease-in-out forwards;
         }
-        html[data-loading][data-entrance] #root * {
+        html[data-loading="pending"][data-entrance] #root *,
+        html[data-loading][data-entrance] #root .map-panel * {
           animation-play-state: paused !important;
         }
         @keyframes lift-logo {

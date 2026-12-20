@@ -100,53 +100,14 @@
     --entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   html[data-entrance] {
-    /* The loader uncovers the name, portrait, navigation and map directly. */
-    .intro
-      :is(
-        .available,
-        .headline > span,
-        .headline + p,
-        .hero-facts li,
-        .hero-links
-      ) {
-      animation: enter var(--duration, 550ms) var(--entrance-ease)
-        var(--delay, 0ms) backwards;
-    }
-    .available {
-      --delay: 90ms;
-    }
-    .portrait-ring circle {
-      stroke-dasharray: 1;
-      animation: trace-route 550ms var(--entrance-ease) 50ms backwards;
-    }
-    .intro .headline {
-      overflow: clip;
-      overflow-clip-margin: 2px;
-    }
-    .intro .headline > span {
-      display: block;
-      --rise: 100%;
-    }
-    .headline + p {
-      --delay: 260ms;
-    }
-    .hero-facts li {
+    .intro > div:first-child {
+      /* Start as the circle reaches the hero, during the logo fade. */
+      --enter-opacity: 0.35;
       --rise: 8px;
-      --duration: 415ms;
-      --delay: 330ms;
+      animation: enter 500ms var(--entrance-ease) 300ms backwards;
     }
-    .hero-facts li:nth-child(2) {
-      --delay: 365ms;
-    }
-    .hero-facts li:nth-child(3) {
-      --delay: 400ms;
-    }
-    .hero-facts li:nth-child(4) {
-      --delay: 435ms;
-    }
-    .hero-links {
-      --delay: 470ms;
-      --duration: 380ms;
+    .intro > div:first-child:focus-within {
+      animation-delay: -500ms;
     }
     .map-panel .initial-route,
     .map-panel .route-traveler {
@@ -171,10 +132,6 @@
         :is(.initial-route, .route-traveler, .gt-feature, [data-destination]) {
         animation-play-state: paused;
       }
-    }
-    .portfolio-nav:focus-within,
-    .intro :is(.portrait-trigger, .hero-links, .map-panel):focus-within {
-      animation-delay: -1s;
     }
   }
   .intro .drive {
@@ -209,7 +166,7 @@
   }
   @keyframes enter {
     from {
-      opacity: 0;
+      opacity: var(--enter-opacity, 0);
       transform: translateY(var(--rise, 12px)) scale(var(--scale, 1));
     }
     to {
