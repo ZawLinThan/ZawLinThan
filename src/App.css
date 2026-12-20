@@ -1587,3 +1587,40 @@ a:is(:hover, :focus-visible) .project-chevron {
     height: 16px;
   }
 }
+
+.project-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 100%;
+}
+:where(.project-image) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--surface-soft) var(--preview) center top / cover no-repeat;
+  filter: blur(7px);
+  transform: scale(1.06);
+}
+.gallery-frame .project-image::after {
+  background-position: center;
+  background-size: contain;
+}
+.project-image[data-loaded]::after {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-image::after {
+    transition: opacity 350ms ease-out, visibility 350ms;
+  }
+}
+@media (scripting: none) {
+  .project-image::after { display: none; }
+}

@@ -375,7 +375,7 @@ html:has(.portrait-viewer[open]) {
   grid-template-columns: 40% 60%;
   align-items: center;
 }
-.work-list img {
+.work-list .project-image {
   grid-column: 2;
   grid-row: 1;
   width: 94%;
@@ -405,7 +405,7 @@ html:has(.portrait-viewer[open]) {
 .work-list .stretched-link:hover {
   text-decoration: none;
 }
-.work-list > article:has(.stretched-link:hover) img {
+.work-list > article:has(.stretched-link:hover) .project-image {
   transform: translateY(-5px);
 }
 .work-list > article > svg {
@@ -728,7 +728,7 @@ html:has(.portrait-viewer[open]) {
   .work-list > article:first-child > div {
     padding: 24px 6% 0;
   }
-  .work-list img {
+  .work-list .project-image {
     margin: 24px auto 0;
     width: 88%;
   }

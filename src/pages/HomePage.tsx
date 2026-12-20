@@ -1,3 +1,4 @@
+import ProjectImage from "../components/ProjectImage";
 import { CampusMapDefinitions } from "../components/CampusDemo";
 import { useScrollReveals } from "../useScrollReveals";
 import { Link } from "react-router-dom";
@@ -122,11 +123,10 @@ export default function HomePage() {
                 />
               </div>
               {slug === "folio" && (
-                <img
+                <ProjectImage
+                  variant="home"
                   src={chat}
                   alt="Folio study assistant answering a question about a course document"
-                  width="2432"
-                  height="1500"
                 />
               )}
             </article>

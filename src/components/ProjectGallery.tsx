@@ -1,3 +1,5 @@
+import { projectImages } from "../data/projectImages";
+import ProjectImage from "./ProjectImage";
 import { useState } from "react";
 import type { Project } from "../data/projects";
 import ActionIcon from "./ActionIcon";
@@ -33,7 +35,12 @@ export default function ProjectGallery({
               rel="noreferrer"
               aria-label={`Open screenshot: ${image.alt}`}
             >
-              <img src={image.src} alt={image.alt} />
+              <ProjectImage
+                variant="gallery"
+                src={image.src}
+                alt={image.alt}
+                next={screenshots[((index + 1) % count) - (video ? 1 : 0)]?.src}
+              />
             </a>
           )}
         </div>
@@ -93,7 +100,15 @@ export default function ProjectGallery({
             aria-label={item.caption ?? item.alt}
             title={item.caption}
           >
-            <img src={item.src} alt="" loading="lazy" />
+            <img
+              src={
+                projectImages[item.src]
+                  ? projectImages[item.src].base + "-160.webp"
+                  : item.src
+              }
+              alt=""
+              loading="lazy"
+            />
           </button>
         ))}
       </div>

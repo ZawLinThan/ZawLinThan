@@ -1,3 +1,4 @@
+import ProjectImage from "./ProjectImage";
 import { CampusPreview } from "./CampusDemo";
 import type { Project } from "../data/projects";
 
@@ -65,7 +66,7 @@ export default function ProjectPreview({ project }: { project: Project }) {
   return (
     <div className="project-preview">
       <div className="project-screenshot">
-        <img src={src} alt="" loading="lazy" decoding="async" />
+        <ProjectImage variant="card" src={src} alt="" />
       </div>
     </div>
   );
