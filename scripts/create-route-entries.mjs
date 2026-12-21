@@ -42,5 +42,10 @@ await writeFile(
 await build({
   build: { ssr: "src/prerender.tsx", outDir: "dist-ssr", copyPublicDir: false },
 });
-const { renderHome } = await import("../dist-ssr/prerender.js");
+const { renderHome, renderRoute } = await import("../dist-ssr/prerender.js");
 await writeFile("dist/index.html", renderHome(html));
+for (const route of routes) {
+  await mkdir(`dist/${route}`, { recursive: true });
+  await writeFile(`dist/${route}/index.html`, renderRoute(html, "/" + route));
+}
+console.log(`Created ${routes.length} direct route entries.`);
