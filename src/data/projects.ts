@@ -249,6 +249,27 @@ export const projects: Project[] = [
     websiteUrl: null,
     githubUrl: [],
   },
+    {
+    slug: "daledb",
+    group: "More projects",
+    title: "DaleDB",
+    category: "Data structures",
+    date: "October 2026",
+    status: "Completed",
+    summary:
+      "A partitioned record store built on a HashMap and AVL TreeMap I implemented from scratch.",
+    description:
+      "For CS 1332 at Georgia Tech, I built the map implementations first, then composed them into DaleDB, a database that partitions records by pond and orders them by timestamp — the same partition-key / sort-key shape as a NoSQL store. No Java Map implementations were allowed anywhere in the project.",
+    highlights: [
+      "I implemented a linear-probing HashMap with soft-delete flags so probing chains survive removals, resizing to 2n + 1 when the load factor passes 0.67.",
+      "I refactored an AVL tree into a key-ordered TreeMap with rotations on insert and remove, range queries in O(log n + k), and an in-order iterator using O(log n) extra space.",
+      "DaleDB maps each pond to its own TreeMap of timestamped records for O(log r) lookup, and pairs a doubly linked list with a HashMap so choosing the least-recently-used pond to evict is O(1).",
+    ],
+    stack: ["Java", "HashMap", "AVL Tree", "LRU Eviction", "NoSQL Design"],
+    screenshots: [],
+    websiteUrl: null,
+    githubUrl: [],
+  },
   {
     slug: "bond",
     group: "More projects",
@@ -346,27 +367,6 @@ export const projects: Project[] = [
     ],
     websiteUrl: "https://mycloud-nine.vercel.app/",
     githubUrl: ["https://github.com/ZawLinThan/myCloud"],
-  },
-  {
-    slug: "daledb",
-    group: "More projects",
-    title: "DaleDB",
-    category: "Data structures",
-    date: "October 2026",
-    status: "Completed",
-    summary:
-      "A partitioned record store built on a HashMap and AVL TreeMap I implemented from scratch.",
-    description:
-      "For CS 1332 at Georgia Tech, I built the map implementations first, then composed them into DaleDB, a database that partitions records by pond and orders them by timestamp — the same partition-key / sort-key shape as a NoSQL store. No Java Map implementations were allowed anywhere in the project.",
-    highlights: [
-      "I implemented a linear-probing HashMap with soft-delete flags so probing chains survive removals, resizing to 2n + 1 when the load factor passes 0.67.",
-      "I refactored an AVL tree into a key-ordered TreeMap with rotations on insert and remove, range queries in O(log n + k), and an in-order iterator using O(log n) extra space.",
-      "DaleDB maps each pond to its own TreeMap of timestamped records for O(log r) lookup, and pairs a doubly linked list with a HashMap so choosing the least-recently-used pond to evict is O(1).",
-    ],
-    stack: ["Java", "HashMap", "AVL Tree", "LRU Eviction", "NoSQL Design"],
-    screenshots: [],
-    websiteUrl: null,
-    githubUrl: [],
   },
   {
     slug: "salary-prediction-model",
