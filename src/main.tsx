@@ -15,5 +15,11 @@ const app = (
 if (root.hasChildNodes() && location.pathname === "/") {
   hydrateRoot(root, app);
 } else {
+  // Client-rendered routes replace the static metadata supplied to crawlers.
+  document.head
+    .querySelectorAll(
+      'title, link[rel="canonical"], meta[name="description"], meta[property^="og:"], meta[name="twitter:card"]',
+    )
+    .forEach((tag) => tag.remove());
   createRoot(root).render(app);
 }
