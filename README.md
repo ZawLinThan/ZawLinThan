@@ -24,10 +24,4 @@ I used a two-hop breadth-first search to suggest friends through the people a us
 
 [Project walkthrough](https://www.zawlinthan.me/projects/bond) · Express, PostgreSQL, Socket.IO, Cloudflare R2
 
-## GitHub contributions
-
-<a href="https://github.com/ZawLinThan?tab=overview#js-contribution-activity">
-  <img src="https://ghchart.rshah.org/ZawLinThan" width="100%" alt="Zaw Lin Than’s daily GitHub contributions over the past year" />
-</a>
-
-[View contribution activity](https://github.com/ZawLinThan?tab=overview#js-contribution-activity) · [Explore all projects](https://www.zawlinthan.me/projects)
+[Explore all projects](https://www.zawlinthan.me/projects)
