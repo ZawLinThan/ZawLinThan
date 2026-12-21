@@ -12,7 +12,7 @@ export function renderRoute(html: string, path: string) {
   // Move React's head tags into the static HTML for crawlers without JavaScript.
   const metadata: string[] = [];
   const content = markup.replace(
-    /<title>[^<]*<\/title>|<meta (?:name="(?:description|twitter:card)"|property="og:[^"]+")[^>]*>|<link rel="canonical"[^>]*>/g,
+    /<title>[^<]*<\/title>|<meta (?:name="(?:description|twitter:card|twitter:image)"|property="og:[^"]+")[^>]*>|<link rel="canonical"[^>]*>/g,
     (tag) => {
       metadata.push(tag);
       return "";
