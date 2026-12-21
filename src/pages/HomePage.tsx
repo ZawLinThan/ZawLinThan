@@ -85,7 +85,7 @@ export default function HomePage() {
     <div className="portfolio" ref={page}>
       <PageMeta
         title="Computer Science at Georgia Tech"
-        description="Zaw Lin Than — Computer Science student at Georgia Tech focusing on Artificial Intelligence and Information Internetworks. Seeking internships and co-ops."
+        description="Zaw Lin Than — Computer Science student at Georgia Tech focusing on AI and Information Internetworks. Seeking internships and co-ops."
       />
       <Hero />
       <section tabIndex={-1} id="projects" className="wrap block-section">
