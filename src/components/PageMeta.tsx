@@ -34,6 +34,36 @@ const PageMeta = ({
       />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="description" content={description} />
+      {pathname === "/" && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "@id": url + "#person",
+            name: "Zaw Lin Than",
+            url,
+            description,
+            image: origin + "/social-preview.jpg",
+            affiliation: {
+              "@type": "CollegeOrUniversity",
+              name: "Georgia Institute of Technology",
+            },
+            alumniOf: {
+              "@type": "CollegeOrUniversity",
+              name: "Santa Monica College",
+            },
+            knowsAbout: [
+              "Computer Science",
+              "Artificial Intelligence",
+              "Information Internetworks",
+            ],
+            sameAs: [
+              "https://github.com/ZawLinThan",
+              "https://www.linkedin.com/in/zaw-lin-than-88541b192",
+            ],
+          }).replace(/</g, "\\u003c")}
+        </script>
+      )}
     </>
   );
 };
