@@ -1,9 +1,31 @@
+import { useState } from "react";
 import Arrow from "../components/Arrow";
 import ProjectLink from "../components/ProjectLink";
 import SectionHeading from "../components/SectionHeading";
 import ProjectGrid from "../components/ProjectGrid";
 import PageMeta from "../components/PageMeta";
 import { projects, type Project } from "../data/projects";
+
+const filters = [
+  { id: "all", label: "All", match: () => true },
+  {
+    id: "ai",
+    label: "AI & ML",
+    match: (p: Project) =>
+      p.category.startsWith("AI") || p.category === "Machine learning",
+  },
+  {
+    id: "fullstack",
+    label: "Full stack",
+    match: (p: Project) => p.category.toLowerCase().startsWith("full stack"),
+  },
+  {
+    id: "algorithms",
+    label: "Algorithms & DS",
+    match: (p: Project) =>
+      p.category === "Algorithms" || p.category === "Data structures",
+  },
+] as const;
 
 function ProjectRow({ project }: { project: Project }) {
   return (
@@ -20,8 +42,13 @@ function ProjectRow({ project }: { project: Project }) {
   );
 }
 
-const archive = projects.filter((p) => p.group === "Archive");
 const ProjectsPage = () => {
+  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]["id"]>("all");
+  const currentFilter = filters.find((f) => f.id === activeFilter) ?? filters[0];
+  const filtered = projects.filter(currentFilter.match);
+  const archive = filtered.filter((p) => p.group === "Archive");
+  const isFiltered = activeFilter !== "all";
+
   return (
     <div className="wrap page">
       <PageMeta
@@ -29,14 +56,32 @@ const ProjectsPage = () => {
         description="Explore projects in AI, full-stack development, and algorithms."
       />
       <SectionHeading label="" title="Things I’ve built.">
-        <p>
-          {projects.length} projects across AI, full-stack development, and
-          algorithms.
+        <p role="status">
+          {isFiltered
+            ? `Showing ${filtered.length} of ${projects.length} projects in ${currentFilter.label}.`
+            : `${projects.length} projects across AI, full-stack development, and algorithms.`}
         </p>
       </SectionHeading>
+      <div
+        className="project-filters"
+        role="group"
+        aria-label="Filter projects by focus area"
+      >
+        {filters.map((filter) => (
+          <button
+            key={filter.id}
+            type="button"
+            aria-pressed={activeFilter === filter.id}
+            onClick={() => setActiveFilter(filter.id)}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
       {(["Featured", "In development", "More projects"] as const).map(
         (group) => {
-          const items = projects.filter((p) => p.group === group);
+          const items = filtered.filter((p) => p.group === group);
+          if (!items.length) return null;
           return (
             <section key={group} className="project-group">
               <h2>{group}</h2>
@@ -49,12 +94,18 @@ const ProjectsPage = () => {
           );
         },
       )}
-      <details className="disclosure wrap-archive">
-        <summary>Coursework & smaller projects ({archive.length})</summary>
-        {archive.map((p) => (
-          <ProjectRow key={p.slug} project={p} />
-        ))}
-      </details>
+      {archive.length > 0 && (
+        <details
+          className="disclosure wrap-archive"
+          key={activeFilter}
+          open={isFiltered}
+        >
+          <summary>Coursework &amp; smaller projects ({archive.length})</summary>
+          {archive.map((p) => (
+            <ProjectRow key={p.slug} project={p} />
+          ))}
+        </details>
+      )}
     </div>
   );
 };

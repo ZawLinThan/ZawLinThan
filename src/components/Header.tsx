@@ -11,9 +11,12 @@ function useHeaderScroll() {
   useLayoutEffect(() => {
     const targets =
       pathname === "/"
-        ? sections.map((id) => document.getElementById(id)!)
+        ? sections
+            .map((id) => document.getElementById(id))
+            .filter((el): el is HTMLElement => el !== null)
         : [];
-    const header = document.querySelector(".site-header-shell")!;
+    const header = document.querySelector(".site-header-shell");
+    if (!header) return;
     const update = () => {
       const scrollTop = window.scrollY;
 
@@ -61,7 +64,13 @@ function SectionNav({ active }: { active: string }) {
     const bar = nav.current!;
     const glass = lens.current!;
     const link = bar.querySelector<HTMLElement>("[data-highlighted]");
-    if (!link) return;
+    if (!link) {
+      glide.current?.cancel();
+      glass.style.left = "";
+      glass.style.width = "";
+      glass.style.scale = "";
+      return;
+    }
 
     let lastX: number;
     let lastWidth: number;

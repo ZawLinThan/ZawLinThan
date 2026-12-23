@@ -39,6 +39,7 @@ export default function ExperienceSection() {
           className="career-switch"
           role="group"
           aria-label="Experience view"
+          data-view={calendar ? "calendar" : "timeline"}
         >
           {["Timeline", "Calendar"].map((view, index) => (
             <button

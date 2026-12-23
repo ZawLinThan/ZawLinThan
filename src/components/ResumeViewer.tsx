@@ -40,6 +40,9 @@ const ResumeViewer = ({
         className="resume-dialog"
         ref={dialog}
         aria-labelledby={headingId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
       >
         <div className="resume-toolbar">
           <h2 id={headingId}>{documentTitle}</h2>

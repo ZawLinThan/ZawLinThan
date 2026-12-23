@@ -209,6 +209,27 @@
 :root[data-cream] .portrait-ring {
   stroke: var(--border);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-ring {
+    transition: stroke 200ms ease;
+  }
+  .portrait-trigger:is(:hover, :focus-visible) .portrait-ring {
+    stroke: var(--accent);
+  }
+  html[data-entrance] .portrait-ring circle {
+    stroke-dasharray: 1;
+    animation: portrait-ring-draw 720ms cubic-bezier(0.22, 1, 0.36, 1) 260ms
+      backwards;
+  }
+  @keyframes portrait-ring-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
 .portrait-trigger .portrait-zoom {
   position: absolute;
   right: 2%;
@@ -233,6 +254,25 @@
 }
 .portrait-viewer::backdrop {
   background: rgb(5 11 20 / 80%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-viewer[open] {
+    animation: dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .portrait-viewer[open]::backdrop {
+    animation: backdrop-in 200ms ease-out;
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 html:has(.portrait-viewer[open]) {
   overflow: hidden;
@@ -407,7 +447,8 @@ html:has(.portrait-viewer[open]) {
 .work-list .stretched-link:hover {
   text-decoration: none;
 }
-.work-list > article:has(.stretched-link:hover) .project-image {
+.work-list > article:has(.stretched-link:is(:hover, :focus-visible))
+  .project-image {
   transform: translateY(-5px);
 }
 .work-list > article > svg {
@@ -415,6 +456,14 @@ html:has(.portrait-viewer[open]) {
   width: 100%;
   border-radius: 16px;
   fill: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-list > article > svg {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-list > article:has(.stretched-link:is(:hover, :focus-visible)) > svg {
+    transform: scale(1.025);
+  }
 }
 .research-art {
   background: #e1ebf6;
@@ -1064,7 +1113,9 @@ html:has(.portrait-viewer[open]) {
   line-height: 1.25;
   transition:
     background 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    opacity 220ms ease,
+    filter 220ms ease;
 }
 @media (min-width: 601px) {
   .skill-tiles {
@@ -1142,6 +1193,17 @@ html:has(.portrait-viewer[open]) {
   display: grid;
   place-items: center;
   font: 700 10px system-ui;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-check {
+    animation: skill-check-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes skill-check-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
 }
 @media (hover: hover) {
   .skill-tile:hover {
@@ -1348,7 +1410,12 @@ html:has(.portrait-viewer[open]) {
 }
 @media (max-width: 560px) {
   .portfolio-nav nav {
-    font-size: clamp(11px, 3.5vw, 14px);
+    font-size: clamp(12.5px, 3.6vw, 14px);
+    gap: 2px;
+  }
+  .portfolio-nav nav a {
+    padding-inline: 4px;
+    padding-block: 8px;
   }
   #education .education-list li {
     padding: 16px;
@@ -1426,6 +1493,38 @@ html:has(.portrait-viewer[open]) {
   background: var(--ink);
   border-radius: 7px;
   padding: 5px 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-email [role="status"][data-visible] {
+    animation: status-pop 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes status-pop {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.95);
+    }
+  }
+  .contact-flight[data-motion-active] .flight-trail {
+    stroke-dashoffset: 0;
+    animation: flight-draw 950ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .contact-flight[data-motion-active] .flight-plane {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: plane-arrive 950ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes flight-draw {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0.2;
+    }
+  }
+  @keyframes plane-arrive {
+    from {
+      opacity: 0;
+      transform: translate(-18px, 14px) scale(0.92);
+    }
+  }
 }
 @media (max-width: 960px) {
   .contact-flight {
