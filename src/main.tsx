@@ -6,7 +6,8 @@ import App from "./App.tsx";
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>
-    <BrowserRouter>
+    {/* ProjectLink commits navigation synchronously inside a native view transition. */}
+    <BrowserRouter useTransitions={false}>
       <App />
     </BrowserRouter>
   </StrictMode>

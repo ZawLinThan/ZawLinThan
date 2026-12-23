@@ -1,5 +1,5 @@
 import Arrow from "../components/Arrow";
-import { Link } from "react-router-dom";
+import ProjectLink from "../components/ProjectLink";
 import SectionHeading from "../components/SectionHeading";
 import ProjectGrid from "../components/ProjectGrid";
 import PageMeta from "../components/PageMeta";
@@ -7,12 +7,16 @@ import { projects, type Project } from "../data/projects";
 
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <Link className="project-row" to={`/projects/${project.slug}`}>
-      <strong>{project.title}</strong>
+    <ProjectLink
+      className="project-row"
+      slug={project.slug}
+      data-project-card=""
+    >
+      <strong data-project-title="">{project.title}</strong>
       <span>{project.summary}</span>
       <small>{project.date ?? project.status}</small>
       <Arrow />
-    </Link>
+    </ProjectLink>
   );
 }
 

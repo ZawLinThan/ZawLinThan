@@ -37,7 +37,7 @@ const ProjectDetailPage = () => {
         <div className="project-intro">
           <div>
             <p className="eyebrow">{project.category}</p>
-            <h1>{project.title}</h1>
+            <h1 data-project-title="">{project.title}</h1>
             <p className="muted">{project.summary}</p>
             <TechStack items={project.stack} />
             {project.award && (
@@ -95,7 +95,13 @@ const ProjectDetailPage = () => {
           ) : (
             overview
           )}
-          {project.workflow && <Workflow workflow={project.workflow} />}
+          {project.workflow && (
+            <Workflow
+              workflow={project.workflow}
+              animate
+              preview={!hasGallery}
+            />
+          )}
         </div>
         <div className="detail-column">
           {hasGallery && overview}
