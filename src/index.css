@@ -149,7 +149,7 @@ img {
     animation: none;
     mix-blend-mode: normal;
   }
-  ::view-transition-new(root) {
+  :root:not([data-project-navigation])::view-transition-new(root) {
     animation: theme-wipe 480ms cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 }
@@ -180,4 +180,44 @@ img {
   font-display: optional;
   src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
     format("woff2");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scope the shared snapshots to a single project navigation. */
+  :root[data-project-navigation] [data-project-motion="title"] {
+    view-transition-name: project-title;
+  }
+  :root[data-project-navigation] [data-project-motion="preview"] {
+    view-transition-name: project-preview;
+  }
+  :root[data-project-navigation]::view-transition-old(root) {
+    animation: project-page-out 180ms ease-out both;
+  }
+  :root[data-project-navigation]::view-transition-new(root) {
+    animation: project-page-in 260ms ease-out both;
+  }
+  :root[data-project-navigation]::view-transition-group(project-title),
+  :root[data-project-navigation]::view-transition-group(project-preview) {
+    animation-duration: 400ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :root[data-project-navigation]::view-transition-group(project-title) {
+    z-index: 2;
+  }
+  :root[data-project-navigation]::view-transition-old(project-preview),
+  :root[data-project-navigation]::view-transition-new(project-preview) {
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  @keyframes project-page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes project-page-in {
+    from {
+      opacity: 0;
+    }
+  }
 }

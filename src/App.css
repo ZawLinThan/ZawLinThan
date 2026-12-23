@@ -27,6 +27,7 @@ html {
 }
 
 .site-header-shell {
+  --header-motion: 320ms cubic-bezier(0.4, 0, 0.2, 1);
   position: sticky;
   top: 0;
   z-index: 4;
@@ -40,7 +41,8 @@ html {
   z-index: -1;
   inset: 0 0 -1px;
   background: var(--background);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
 }
 
 .site-header-shell[data-scrolled]::after {
@@ -73,7 +75,7 @@ html {
 @media (width > 960px) {
   .site-header-shell {
     --header-inset: 0px;
-    --header-motion: 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    --header-motion: 480ms cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
   }
   .site-header-shell[data-scrolled] {
@@ -85,7 +87,7 @@ html {
   }
   .site-header-shell[data-scrolled]::after {
     inset: 10px var(--header-inset) 4px;
-    border: 1px solid var(--glass-edge, var(--border));
+    border-color: var(--glass-edge, var(--border));
     border-radius: 28px;
     box-shadow: 0 6px 20px var(--shadow);
   }
@@ -102,11 +104,13 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   .site-header-shell::after {
     transition:
-      inset var(--header-motion, 0s),
-      border-radius var(--header-motion, 0s),
-      background-color 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease;
+      inset var(--header-motion),
+      border-radius var(--header-motion),
+      background-color var(--header-motion),
+      border-color var(--header-motion),
+      box-shadow var(--header-motion),
+      -webkit-backdrop-filter var(--header-motion),
+      backdrop-filter var(--header-motion);
   }
   @media (width > 960px) {
     .site-header-shell .portfolio-nav {
@@ -1623,4 +1627,37 @@ a:is(:hover, :focus-visible) .project-chevron {
 }
 @media (scripting: none) {
   .project-image::after { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workflow[data-motion-active] li {
+    animation: workflow-step-highlight 440ms ease-in-out var(--step-delay);
+  }
+  .workflow[data-motion-active] li[data-next]::after {
+    animation: workflow-connector 200ms ease-out calc(var(--step-delay) + 140ms) backwards;
+    transform-origin: left;
+    --connector-x: 0;
+    --connector-y: 1;
+  }
+  .workflow[data-motion-active] li[data-next="left"]::after {
+    transform-origin: right;
+  }
+  .workflow[data-motion-active] li[data-next="down"]::after {
+    transform-origin: top;
+    --connector-x: 1;
+    --connector-y: 0;
+  }
+  @keyframes workflow-step-highlight {
+    45% {
+      border-color: var(--workflow-accent);
+      box-shadow: 0 0 0 2px
+        color-mix(in srgb, var(--workflow-accent) 24%, transparent);
+    }
+  }
+  @keyframes workflow-connector {
+    from {
+      transform: scale(var(--connector-x), var(--connector-y));
+      opacity: 0.35;
+    }
+  }
 }

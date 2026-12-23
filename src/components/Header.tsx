@@ -15,7 +15,10 @@ function useHeaderScroll() {
         : [];
     const header = document.querySelector(".site-header-shell")!;
     const update = () => {
-      setScrolled(window.scrollY > 0);
+      const scrollTop = window.scrollY;
+
+      // Ignore tiny scroll reversals near the top while the glass is moving.
+      setScrolled((previous) => scrollTop > (previous ? 3 : 12));
       if (!targets.length) return;
       const bottom =
         window.scrollY + window.innerHeight >=

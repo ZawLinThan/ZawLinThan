@@ -59,6 +59,7 @@ export default function ProjectImage({
   return (
     <span
       className="project-image"
+      data-project-preview={variant === "home" ? "" : undefined}
       data-loaded={loaded || !data || undefined}
       style={
         data

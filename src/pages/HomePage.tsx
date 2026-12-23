@@ -1,6 +1,9 @@
 import ProjectImage from "../components/ProjectImage";
 import { CampusMapDefinitions } from "../components/CampusDemo";
 import { useScrollReveals } from "../useScrollReveals";
+import { useInViewMotion } from "../useInViewMotion";
+import type { CSSProperties } from "react";
+import ProjectLink from "../components/ProjectLink";
 import { Link } from "react-router-dom";
 import Arrow from "../components/Arrow";
 import Hero from "../components/Hero";
@@ -33,9 +36,13 @@ const featured = [
   },
 ];
 function Illustration({ network }: { network: boolean }) {
+  const illustration = useInViewMotion<SVGSVGElement>(network ? 1800 : 1300);
+
   return (
     <svg
       className={network ? "research-art" : "speech-art"}
+      ref={illustration}
+      data-project-preview=""
       viewBox="0 0 560 178"
       aria-hidden="true"
     >
@@ -45,18 +52,32 @@ function Illustration({ network }: { network: boolean }) {
             const a = (i * Math.PI) / 11,
               x = Number((280 + Math.cos(a) * (i % 2 ? 159 : 215)).toFixed(4)),
               y = Number((89 + Math.sin(a) * (i % 2 ? 62 : 76)).toFixed(4));
+            const connection = `M280 89 Q ${(x + 280) / 2} 89 ${x} ${y}`;
             return (
-              <g key={i}>
+              <g
+                key={i}
+                style={{ "--node-delay": `${i * 42}ms` } as CSSProperties}
+              >
+                <path stroke="currentColor" fill="none" d={connection} />
                 <path
+                  className="research-signal"
                   stroke="currentColor"
+                  strokeWidth={2.5}
+                  strokeLinecap="round"
                   fill="none"
-                  d={`M280 89 Q ${(x + 280) / 2} 89 ${x} ${y}`}
+                  pathLength={1}
+                  d={connection}
                 />
-                <circle cx={x} cy={y} r={(i % 3) + 4} />
+                <circle
+                  className="research-node"
+                  cx={x}
+                  cy={y}
+                  r={(i % 3) + 4}
+                />
               </g>
             );
           })}
-          <circle cx={280} cy={89} r={21} />
+          <circle className="research-hub" cx={280} cy={89} r={21} />
           <path stroke="white" strokeWidth={3} d="M270 89h20m-10-10v20" />
         </>
       ) : (
@@ -71,6 +92,7 @@ function Illustration({ network }: { network: boolean }) {
               stroke="currentColor"
               strokeWidth={3}
               strokeLinecap="round"
+              style={{ "--bar-delay": `${i * 7}ms` } as CSSProperties}
               d={`M${13 + i * 6} ${(89 - h).toFixed(4)}v${(2 * h).toFixed(4)}`}
             />
           );
@@ -97,7 +119,7 @@ export default function HomePage() {
         </div>
         <div className="work-list">
           {featured.map(({ slug, title, copy }) => (
-            <article key={slug}>
+            <article key={slug} data-project-card="">
               {slug !== "folio" && (
                 <Illustration network={slug === "fieldwork"} />
               )}
@@ -111,10 +133,10 @@ export default function HomePage() {
                   </strong>
                 )}
                 {slug === "fieldwork" && <strong>In development</strong>}
-                <h3>
-                  <Link className="stretched-link" to={"/projects/" + slug}>
+                <h3 data-project-title="">
+                  <ProjectLink className="stretched-link" slug={slug}>
                     {title} <Arrow />
-                  </Link>
+                  </ProjectLink>
                 </h3>
                 <p>{copy}</p>
                 <TechStack

@@ -17,7 +17,7 @@ export default function ProjectGallery({
   return (
     <section className="screenshot-gallery" aria-label="Project gallery">
       <figure>
-        <div className="gallery-frame">
+        <div className="gallery-frame" data-project-preview="">
           {showingVideo ? (
             <iframe
               className="project-video"

@@ -799,7 +799,7 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
       className={"campus-demo" + (detail ? " expanded-demo" : "")}
       aria-label="WaddleWorks interactive demo"
     >
-      <div>
+      <div data-project-preview={detail ? "" : undefined}>
         {grid ? (
           <PowerGrid />
         ) : (

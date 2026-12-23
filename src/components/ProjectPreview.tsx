@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import { useInViewMotion } from "../useInViewMotion";
 import ProjectImage from "./ProjectImage";
 import { CampusPreview } from "./CampusDemo";
 import type { Project } from "../data/projects";
@@ -8,9 +10,26 @@ const stepGlyphs = [
   "M4 5h16v14H4zM4 9h16m-12 5 2 2 4-4",
 ];
 
-export function Workflow({ workflow }: { workflow: string[] }) {
+export function Workflow({
+  workflow,
+  animate = false,
+  preview = false,
+}: {
+  workflow: string[];
+  animate?: boolean;
+  preview?: boolean;
+}) {
+  const motion = useInViewMotion<HTMLDivElement>(
+    workflow.length * 200 + 500,
+    animate,
+  );
+
   return (
-    <div className="workflow">
+    <div
+      className="workflow"
+      ref={motion}
+      data-project-preview={preview ? "" : undefined}
+    >
       <ol aria-label="Workflow">
         {workflow.map((step, index) => {
           const row = Math.floor(index / 3);
@@ -29,7 +48,13 @@ export function Workflow({ workflow }: { workflow: string[] }) {
           return (
             <li
               key={index}
-              style={{ gridRow: row + 1, gridColumn: column }}
+              style={
+                {
+                  gridRow: row + 1,
+                  gridColumn: column,
+                  ...(animate ? { "--step-delay": `${index * 200}ms` } : {}),
+                } as CSSProperties
+              }
               data-next={next}
             >
               <span aria-hidden="true" className="workflow-step">
@@ -56,7 +81,7 @@ export function Workflow({ workflow }: { workflow: string[] }) {
 export default function ProjectPreview({ project }: { project: Project }) {
   if (project.slug === "waddleworks") {
     return (
-      <div className="project-preview">
+      <div className="project-preview" data-project-preview="">
         <CampusPreview />
       </div>
     );
@@ -64,7 +89,7 @@ export default function ProjectPreview({ project }: { project: Project }) {
   const src = project.screenshots[0]?.src;
   if (!src) return null;
   return (
-    <div className="project-preview">
+    <div className="project-preview" data-project-preview="">
       <div className="project-screenshot">
         <ProjectImage variant="card" src={src} alt="" />
       </div>

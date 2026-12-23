@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import ProjectLink from "./ProjectLink";
 import type { Project } from "../data/projects";
 import TechStack from "./TechStack";
 import ProjectPreview from "./ProjectPreview";
@@ -13,7 +13,7 @@ const ProjectCard = ({
 }) => {
   const Heading = headingLevel;
   return (
-    <article className="project-card">
+    <article className="project-card" data-project-card="">
       <div>
         <div className="project-filebar">
           <span className="eyebrow">{project.category}</span>
@@ -22,7 +22,9 @@ const ProjectCard = ({
               project.status}
           </span>
         </div>
-        <Heading className="project-title">{project.title}</Heading>
+        <Heading className="project-title" data-project-title="">
+          {project.title}
+        </Heading>
       </div>
       <ProjectPreview project={project} />
       <div className="project-copy">
@@ -47,13 +49,13 @@ const ProjectCard = ({
         <p>{project.cardSummary ?? project.summary}</p>
       </div>
       <TechStack items={project.stack} limit={4} />
-      <Link
+      <ProjectLink
         className="card-link stretched-link"
-        to={`/projects/${project.slug}`}
+        slug={project.slug}
         aria-label={`View ${project.title} project`}
       >
         View project <Arrow />
-      </Link>
+      </ProjectLink>
     </article>
   );
 };
