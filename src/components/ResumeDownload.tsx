@@ -57,7 +57,7 @@ const ResumeDownload = ({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={download}
+        onClick={url === resumePdfUrl ? undefined : download}
         aria-disabled={downloading}
         aria-busy={downloading}
         aria-label={
