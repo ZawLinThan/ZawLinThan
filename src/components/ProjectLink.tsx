@@ -35,6 +35,7 @@ export default function ProjectLink({
       !document.startViewTransition ||
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       root.hasAttribute("data-project-navigation") ||
+      root.hasAttribute("data-theme-reveal") ||
       (CSS.supports("selector(:active-view-transition)") &&
         root.matches(":active-view-transition"))
     ) {

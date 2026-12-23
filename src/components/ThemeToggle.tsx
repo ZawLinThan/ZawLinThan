@@ -1,4 +1,4 @@
-import { useId, useSyncExternalStore, type MouseEvent } from "react";
+import { useId, useRef, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
 function subscribeTheme(update: () => void) {
@@ -11,6 +11,7 @@ function subscribeTheme(update: () => void) {
 
 const ThemeToggle = () => {
   const maskId = useId();
+  const reveal = useRef<ViewTransition | null>(null);
   const cream = useSyncExternalStore(
     subscribeTheme,
     () => document.documentElement.hasAttribute("data-cream"),
@@ -36,8 +37,11 @@ const ThemeToggle = () => {
   };
 
   const toggle = (event: MouseEvent<HTMLButtonElement>) => {
+    const root = document.documentElement;
+
     if (
       !document.startViewTransition ||
+      root.hasAttribute("data-project-navigation") ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       switchTheme();
@@ -51,10 +55,41 @@ const ThemeToggle = () => {
     const radius = Math.ceil(
       Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)),
     );
-    const root = document.documentElement;
+    reveal.current?.skipTransition();
     root.style.setProperty("--wipe-origin", `${x}px ${y}px`);
     root.style.setProperty("--wipe-radius", `${radius}px`);
-    document.startViewTransition(() => flushSync(switchTheme));
+    root.dataset.themeReveal =
+      typeof CSS.registerProperty === "function" &&
+      CSS.supports("mask-image", "radial-gradient(circle, black, transparent)")
+        ? "soft"
+        : "hard";
+
+    const clear = () => {
+      delete root.dataset.themeReveal;
+      root.style.removeProperty("--wipe-origin");
+      root.style.removeProperty("--wipe-radius");
+    };
+
+    try {
+      const transition = document.startViewTransition(() =>
+        flushSync(switchTheme),
+      );
+      reveal.current = transition;
+
+      const finish = () => {
+        // An earlier, interrupted reveal must not clear the newer one's mask.
+        if (reveal.current !== transition) return;
+        reveal.current = null;
+        clear();
+      };
+
+      void transition.ready.catch(() => {});
+      void transition.finished.then(finish, finish);
+    } catch {
+      reveal.current = null;
+      clear();
+      switchTheme();
+    }
   };
 
   return (
