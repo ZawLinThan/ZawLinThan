@@ -28,7 +28,8 @@ The site is a React web application with routes for home, about, projects, proje
 
 ## Evidence on Hand
 
-- Current résumé PDF: `public/Zaw-Lin-Than-Resume.pdf`.
+- Current résumé PDF: hosted on Google Drive (configured in `src/data/resume.ts`).
+- Transcript PDFs: `public/Zaw_Lin_Than_GT_Transcript.pdf` and `public/Zaw_Lin_Than_SMC_Transcript.pdf`.
 - Portfolio project screenshots and images: `src/assets/folio/`, `src/assets/xplain-it/`, `src/assets/bond/`, and `src/assets/myCloud/`.
 - Profile photographs: `src/assets/zaw-lin-than.jpg` and `src/assets/zaw-lin-than-thumbnail.jpg`.
 - Project, experience, and leadership information is maintained in the site source. Do not invent achievements, testimonials, or outcomes.

@@ -2,9 +2,9 @@
 
 Help visitors understand Zaw’s engineering focus, browse his projects, and find his résumé or contact details. Lead with the introduction and projects on the homepage. Use the project index for scanning and detail pages for evidence: features, technologies, screenshots, and demos.
 
-- **Color:** Charcoal background (`#131219`), graphite surfaces (`#1a1920`), warm white text (`#f6f2eb`), and muted lavender-gray secondary text (`#b8b4bd`). Amber (`#ffbd7d`) identifies key actions and labels. Violet (`#b5afff`) distinguishes secondary diagrams; mint (`#a2dbc0`) supports status text. Use the semantic tokens in `src/index.css`.
-- **Type:** Space Grotesk for headings, DM Sans for prose, and JetBrains Mono for compact metadata, navigation, and project diagrams.
-- **Surfaces:** Use visible borders, modest radii, and generous section spacing. Reserve grids and dot patterns for the hero and workflow diagrams. Project screenshots should show the real interface.
-- **Interaction:** Keep links and buttons semantic, give controls visible keyboard focus, and honor reduced motion. Keep the navigation in the same order and allow controls, badges, and diagrams to reflow at narrow widths.
+- **Color:** Light mode (`data-cream`, default) uses cool off-white background (`#f5f5f7`), white surfaces (`#ffffff`), near-black text (`#1d1d1f`), muted gray secondary text (`#515154`), and blue accent (`#0066cc`). Dark mode uses deep navy background (`#091522`), slate-blue surfaces (`#132438`), warm off-white text (`#f5f5f0`), muted gray secondary text (`#b3b6b6`), and warm gold accent (`#e4c47c`). Mint (`#a2dbc0` dark / `#276047` light) supports status text. Use the semantic tokens in `src/index.css`.
+- **Type:** DM Sans for display and prose, and JetBrains Mono for compact metadata, terminal text, and project diagrams.
+- **Surfaces:** Use visible borders, generous section spacing, and frosted-glass sticky navigation when scrolled. Project screenshots show the real interface.
+- **Interaction:** Keep links and buttons semantic, give controls visible keyboard focus, and honor `prefers-reduced-motion`. Keep the navigation in the same order and allow controls, badges, and diagrams to reflow at narrow widths.
 
-Dark is the default. The header’s Cream toggle applies a warm cream background (`#f6eee1`), pale ivory surfaces (`#fffaf1`), and deep copper accents (`#88421e`). Store the visitor’s choice and restore it before rendering the page.
+Light (`data-cream`) is the default. The header’s theme toggle switches between light and dark mode with a View Transitions radial wipe. Store the visitor’s choice in `localStorage` (`portfolio-theme`) and restore it before rendering the page.

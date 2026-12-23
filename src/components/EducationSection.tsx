@@ -39,7 +39,7 @@ const EducationSection = () => (
           downloadUrl={e.transcript.downloadUrl}
           downloadFilename={e.transcript.downloadFilename}
           documentLabel="transcript"
-          triggerLabel={"Show" + e.institution + "transcript"}
+          triggerLabel={"Show " + e.institution + " transcript"}
         >
           Show transcript 
         </ResumeViewer>

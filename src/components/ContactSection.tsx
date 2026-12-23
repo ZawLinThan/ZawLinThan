@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useInViewMotion } from "../useInViewMotion";
 import ResumeViewer from "./ResumeViewer";
 import ActionIcon from "./ActionIcon";
 
@@ -48,14 +49,18 @@ function EmailLink() {
           )}
         </svg>
       </button>
-      <span role="status">{message}</span>
+      <span role="status" data-visible={message ? "" : undefined}>
+        {message}
+      </span>
     </div>
   );
 }
 
 function FlightPath() {
+  const pathRef = useInViewMotion<SVGSVGElement>(1400);
   return (
     <svg
+      ref={pathRef}
       className="contact-flight"
       viewBox="0 0 470 220"
       aria-hidden="true"
@@ -64,13 +69,15 @@ function FlightPath() {
       strokeLinejoin="round"
     >
       <path
+        className="flight-trail"
+        pathLength={1}
         d="M3 178C70 224 248 163 209 106C180 64 120 142 204 158C247 166 305 130 337 94"
         stroke="currentColor"
         strokeWidth="2"
         strokeDasharray="3 8"
       />
       <circle cx="6" cy="180" r="5" fill="currentColor" />
-      <g stroke="currentColor" strokeWidth="2.5">
+      <g className="flight-plane" stroke="currentColor" strokeWidth="2.5">
         <path
           d="M318 60L441 19L394 129L368 89L349 109L348 78Z"
           fill="var(--surface)"
@@ -98,10 +105,18 @@ export default function ContactSection() {
         </p>
         <EmailLink />
         <div className="contact-actions">
-          <a href="https://www.linkedin.com/in/zaw-lin-than-88541b192">
+          <a
+            href="https://www.linkedin.com/in/zaw-lin-than-88541b192"
+            target="_blank"
+            rel="noreferrer"
+          >
             LinkedIn <ActionIcon name="linkedin" />
           </a>
-          <a href="https://github.com/ZawLinThan">
+          <a
+            href="https://github.com/ZawLinThan"
+            target="_blank"
+            rel="noreferrer"
+          >
             GitHub <ActionIcon name="github" />
           </a>
           <ResumeViewer>

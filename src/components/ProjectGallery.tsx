@@ -9,17 +9,46 @@ export default function ProjectGallery({
   video,
 }: Pick<Project, "screenshots" | "video">) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
   const count = screenshots.length + (video ? 1 : 0);
   const image = screenshots[index - (video ? 1 : 0)];
   const showingVideo = video && index === 0;
   if (!count) return null;
 
+  function go(nextIndex: number) {
+    if (nextIndex === index) return;
+    setDirection(nextIndex > index ? "next" : "prev");
+    setIndex(nextIndex);
+  }
+  function step(delta: number) {
+    setDirection(delta > 0 ? "next" : "prev");
+    setIndex((index + count + delta) % count);
+  }
+
   return (
-    <section className="screenshot-gallery" aria-label="Project gallery">
+    <section
+      className="screenshot-gallery"
+      aria-label="Project gallery"
+      onKeyDown={(event) => {
+        if (count <= 1) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          step(1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          step(-1);
+        }
+      }}
+    >
       <figure>
-        <div className="gallery-frame" data-project-preview="">
+        <div
+          className="gallery-frame"
+          data-project-preview=""
+          data-direction={direction}
+        >
           {showingVideo ? (
             <iframe
+              key={video.embedUrl}
               className="project-video"
               src={video.embedUrl}
               title={video.title}
@@ -66,14 +95,14 @@ export default function ProjectGallery({
               <button
                 type="button"
                 aria-label="Previous slide"
-                onClick={() => setIndex((index + count - 1) % count)}
+                onClick={() => step(-1)}
               >
                 <ActionIcon name="previous" />
               </button>
               <button
                 type="button"
                 aria-label="Next slide"
-                onClick={() => setIndex((index + 1) % count)}
+                onClick={() => step(1)}
               >
                 <ActionIcon name="next" />
               </button>
@@ -86,7 +115,7 @@ export default function ProjectGallery({
           <button
             type="button"
             aria-pressed={index === 0}
-            onClick={() => setIndex(0)}
+            onClick={() => go(0)}
           >
             ▶ Demo
           </button>
@@ -96,7 +125,7 @@ export default function ProjectGallery({
             type="button"
             key={item.src}
             aria-pressed={index === i + (video ? 1 : 0)}
-            onClick={() => setIndex(i + (video ? 1 : 0))}
+            onClick={() => go(i + (video ? 1 : 0))}
             aria-label={item.caption ?? item.alt}
             title={item.caption}
           >

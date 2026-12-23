@@ -11,9 +11,15 @@ import ActionIcon from "../components/ActionIcon";
 
 const ProjectDetailPage = () => {
   const { slug } = useParams();
-  const project = projects.find((item) => item.slug === slug);
+  const projectIndex = projects.findIndex((item) => item.slug === slug);
+  const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
 
   if (!project) return <NotFoundPage />;
+
+  const previousProject =
+    projectIndex > 0 ? projects[projectIndex - 1] : undefined;
+  const nextProject =
+    projectIndex < projects.length - 1 ? projects[projectIndex + 1] : undefined;
 
   const hasGallery = Boolean(project.screenshots.length || project.video);
   const overview = (
@@ -125,6 +131,31 @@ const ProjectDetailPage = () => {
           )}
         </div>
       </div>
+      {(previousProject || nextProject) && (
+        <nav className="project-pager" aria-label="Adjacent projects">
+          {previousProject && (
+            <Link className="pager-link" to={`/projects/${previousProject.slug}`}>
+              <ActionIcon name="previous" />
+              <span>
+                <small>Previous</small>
+                <strong>{previousProject.title}</strong>
+              </span>
+            </Link>
+          )}
+          {nextProject && (
+            <Link
+              className="pager-link pager-next"
+              to={`/projects/${nextProject.slug}`}
+            >
+              <span>
+                <small>Next</small>
+                <strong>{nextProject.title}</strong>
+              </span>
+              <ActionIcon name="next" />
+            </Link>
+          )}
+        </nav>
+      )}
     </article>
   );
 };

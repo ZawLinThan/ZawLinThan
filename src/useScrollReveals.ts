@@ -13,20 +13,20 @@ export function useScrollReveals() {
       (entries) => {
         let index = 0;
         for (const entry of entries) {
-          if (entry.intersectionRatio < 0.15) continue;
+          if (entry.intersectionRatio < 0.08) continue;
           const item = entry.target as HTMLElement;
           observer.unobserve(item);
           item.style.setProperty("--stagger", Math.min(index++, 3) * 60 + "ms");
           item.classList.replace("reveal-pending", "reveal-in");
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.08 },
     );
 
     // Never hide content that already painted while the app was loading.
     const pending = Array.from(targets).filter((item) => {
       const box = item.getBoundingClientRect();
-      return box.top >= innerHeight && box.height * 0.15 <= innerHeight;
+      return box.top >= innerHeight && box.height * 0.08 <= innerHeight;
     });
     function clear(item: HTMLElement) {
       observer.unobserve(item);
