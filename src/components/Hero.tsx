@@ -86,7 +86,9 @@ export default function Hero() {
         </p>
         <p className="hero-project">
           I led a team of six at GT WebDev to build{" "}
-          <ProjectLink slug="folio">Folio</ProjectLink>, an AI study assistant.
+          <ProjectLink slug="folio">Folio</ProjectLink>, an AI study assistant. 
+          I am now working on <ProjectLink slug="fieldwork">FieldWork</ProjectLink>, 
+          an AI research agent that turns a question into a report with citations.
         </p>
         <HomeActions />
       </div>

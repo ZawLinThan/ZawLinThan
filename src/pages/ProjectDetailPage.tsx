@@ -48,6 +48,12 @@ const ProjectDetailPage = () => {
             <p className="muted">{project.summary}</p>
             <TechStack items={project.stack} />
             <ProjectAward award={project.award} />
+            {project.note && (
+              <p className="project-note" role="note">
+                <ActionIcon name="info" />
+                {project.note}
+              </p>
+            )}
           </div>
           {(project.websiteUrl || project.githubUrl.length > 0) && (
             <div className="project-links">

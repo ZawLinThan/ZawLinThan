@@ -10,9 +10,12 @@ export default function AboutSection() {
           large amounts of data.
         </p>
         <p>
-          For Folio, that means finding the right passage in a stack of lecture
-          notes. For Bond, it means tracing mutual friendships to suggest people
-          you might know.
+          For Folio, the AI study assistant I lead a team of six to build at GT WebDev, 
+          that means finding the right passage in a stack of lecture notes and turning 
+          it into practice tests and flashcards. For Bond, it means tracing mutual 
+          friendships to suggest people you might know. And in DaleDB, it meant building 
+          the data structures underneath — hash maps, balanced trees, and an LRU cache — 
+          that make those connections fast enough to use.
         </p>
       </div>
       <Terminal />

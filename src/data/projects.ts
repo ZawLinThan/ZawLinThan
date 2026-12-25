@@ -36,6 +36,7 @@ export interface Project {
   workflow?: string[];
   focus?: string;
   review?: string;
+  note?: string;
   group: "Featured" | "In development" | "More projects" | "Archive";
   status: ProjectStatus;
   summary: string;
@@ -56,6 +57,7 @@ export const projects: Project[] = [
     slug: "folio",
     group: "Featured",
     title: "Folio",
+    note: "Live demo down — backend paused. Run it locally via the Frontend/Backend repos.",
     cardSummary:
       "An AI study assistant that turns lecture notes into answers, quizzes and flashcards.",
     category: "AI / GT WebDev",

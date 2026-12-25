@@ -527,6 +527,33 @@ h1.section-label {
 .project-intro .tags {
   margin-top: 14px;
 }
+.project-note {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: color-mix(in srgb, #e39b25 11%, transparent);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+:root:not([data-cream]) .project-note {
+  background: color-mix(in srgb, #60a5fa 16%, transparent);
+  border: 1px solid color-mix(in srgb, #60a5fa 25%, transparent);
+}
+.project-note .action-icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: #93c5fd;
+}
+[data-cream] .project-note .action-icon {
+  color: #996113;
+}
 .project-links {
   display: grid;
   flex: 0 0 10rem;

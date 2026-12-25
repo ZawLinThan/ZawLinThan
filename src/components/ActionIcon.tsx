@@ -2,6 +2,7 @@ interface ActionIconProps {
   name:
     | "previous"
     | "next"
+    | "info"
     | "mail"
     | "document"
     | "play"
@@ -16,6 +17,12 @@ const ActionIcon = ({ name }: ActionIconProps) => {
   const paths = {
     previous: <path d="m15 6-6 6 6 6" />,
     next: <path d="m9 6 6 6-6 6" />,
+    info: (
+      <>
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 11v6M12 7v.2" />
+      </>
+    ),
     mail: (
       <>
         <rect x="3" y="5" width="18" height="14" rx="2" />
