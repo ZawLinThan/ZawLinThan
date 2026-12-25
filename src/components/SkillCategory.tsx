@@ -51,7 +51,9 @@ const SkillCategory = ({
         </ul>
       ) : (
         <div className="skill-list">
-          {preview.map((skill) => skill.name).join(" · ")}
+          {preview.map((skill) => (
+            <span key={skill.name}>{skill.name}</span>
+          ))}
           {preview.length < skills.length && (
             <button
               type="button"

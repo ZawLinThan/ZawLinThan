@@ -3,6 +3,8 @@ import fullPortrait from "../assets/zaw-lin-than.jpg";
 import portrait from "../assets/zaw-lin-than-thumbnail.jpg";
 import CampusDemo from "./CampusDemo";
 import HomeActions from "./HomeActions";
+import ProjectLink from "./ProjectLink";
+
 export default function Hero() {
   const [showMap, setShowMap] = useState(false);
   const viewer = useRef<HTMLDialogElement>(null);
@@ -70,24 +72,22 @@ export default function Hero() {
           </dialog>
           <div>
             <div className="available">Open to internships &amp; co-ops</div>
-            <h1 id="hero-title">
-              <span>Zaw Lin Than</span>
-            </h1>
+            <h1 id="hero-title">Zaw Lin Than</h1>
+            <p className="hero-role meta-row">
+              <span>
+                CS Junior at <strong>Georgia Tech</strong>
+              </span>
+              <time dateTime="2028-05">May 2028</time>
+            </p>
           </div>
         </div>
         <p className="headline">
-          <span>I build Full Stack apps and AI tools for learning.</span>
+          I build full-stack apps and AI tools for learning.
         </p>
-        <p>
-          I’m a Computer Science student at <strong>Georgia Tech</strong>. I led
-          a six-person team at GT WebDev to build Folio, an AI study assistant.
+        <p className="hero-project">
+          I led a team of six at GT WebDev to build{" "}
+          <ProjectLink slug="folio">Folio</ProjectLink>, an AI study assistant.
         </p>
-        <ul className="hero-facts" aria-label="Quick facts">
-          <li>4.00 GPA</li>
-          <li>Graduating May 2028</li>
-          <li>AI &amp; Internetworks</li>
-          <li>Atlanta, GA</li>
-        </ul>
         <HomeActions />
       </div>
       <div className="map-panel">

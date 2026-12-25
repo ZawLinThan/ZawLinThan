@@ -74,7 +74,7 @@ function WalkExample() {
         ] as const
       ).map(([label, trip]) => (
         <div key={label}>
-          {label} · {trip.meters} m ·{" "}
+          {label} / {trip.meters} m /{" "}
           {trip.obstacles.filter((o) => o.kind === "Stairs").length} stair
           segments
         </div>
@@ -140,7 +140,7 @@ const Output = memo(function Output({
               </button>
             ))}
           </div>
-          Up/Down for history · Right to complete · Esc to reset · Ctrl+L to
+          Up/Down for history / Right to complete / Esc to reset / Ctrl+L to
           clear
         </>
       );
@@ -155,7 +155,7 @@ const Output = memo(function Output({
             .map((r) => (
               <div key={r.title}>
                 <b>
-                  {r.title} · {r.organization}
+                  {r.title} / {r.organization}
                 </b>
                 <br />
                 {r.description}
@@ -174,7 +174,7 @@ const Output = memo(function Output({
           <br />
           {project.summary}
           <br />
-          {project.stack.join(" · ")}
+          {project.stack.join(" / ")}
           <Link to={"/projects/" + project.slug}>View case study</Link>
         </>
       ) : (
@@ -200,7 +200,7 @@ const Output = memo(function Output({
           <b>
             {matches.length} project{matches.length === 1 ? "" : "s"}
           </b>{" "}
-          · Select to preview
+          / Select to preview
           <div className="console-guide">
             {matches.map((p) => (
               <button key={p.slug} onClick={() => run("info " + p.slug)}>
@@ -225,19 +225,19 @@ const Output = memo(function Output({
         </>
       );
     case "languages":
-      return spokenLanguages.map((l) => l.name + " · " + l.level).join("\n");
+      return spokenLanguages.map((l) => l.name + " / " + l.level).join("\n");
     case "awards":
       return honors.map(([name, award, date]) => (
         <div className="console-item" key={name}>
           <b>{name}</b>
           <br />
-          {award} · {date}
+          {award} / {date}
         </div>
       ));
     case "experience":
       return timeline.map((r) => (
         <div className="console-item" key={r.title}>
-          <b>{r.title}</b> · {r.organization}
+          <b>{r.title}</b> / {r.organization}
           <br />
           {r.start} – {r.end ?? "Present"}
           <br />
@@ -247,11 +247,11 @@ const Output = memo(function Output({
     case "education":
       return (
         <>
-          Georgia Tech · B.S. Computer Science · Expected May 2028
+          Georgia Tech / B.S. Computer Science / Expected May 2028
           <br />
           AI &amp; Information Internetworks
           <br />
-          Santa Monica College · A.S. Computer Science · 2026
+          Santa Monica College / A.S. Computer Science / 2026
           <Link to="/#education">Coursework &amp; transcripts</Link>
         </>
       );

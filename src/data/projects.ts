@@ -32,7 +32,7 @@ export interface Project {
   title: string;
   category: string;
   date?: string;
-  award?: string;
+  award?: string[];
   workflow?: string[];
   focus?: string;
   review?: string;
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     category: "AI / HackATL",
     date: "October 2026",
     status: "Completed",
-    award: "HackATL · 4th of ~60 teams · Honorable Mention",
+    award: ["HackATL", "4th of ~60 teams", "Honorable Mention"],
     summary:
       "Students explain their own code aloud. Instructors review their answers alongside rubric-based feedback.",
     focus: "What I built",

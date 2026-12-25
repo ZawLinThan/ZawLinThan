@@ -136,7 +136,6 @@ const ProjectDetailPage = () => {
             <Link className="pager-link" to={`/projects/${previousProject.slug}`}>
               <ActionIcon name="previous" />
               <span>
-                <small>Previous</small>
                 <strong>{previousProject.title}</strong>
               </span>
             </Link>
@@ -147,7 +146,6 @@ const ProjectDetailPage = () => {
               to={`/projects/${nextProject.slug}`}
             >
               <span>
-                <small>Next</small>
                 <strong>{nextProject.title}</strong>
               </span>
               <ActionIcon name="next" />

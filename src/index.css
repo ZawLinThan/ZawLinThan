@@ -68,6 +68,28 @@
 body {
   margin: 0;
 }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 25px;
+  /* Clip the divider before the first item of each wrapped line. */
+  overflow: clip;
+}
+.meta-row > * {
+  position: relative;
+}
+.meta-row > * + *::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 0.85em;
+  width: 1px;
+  background: var(--control-border);
+  opacity: 0.65;
+}
 a {
   color: inherit;
   text-decoration: none;

@@ -20,7 +20,7 @@ import { projects } from "../data/projects";
 const featured = [
   {
     slug: "folio",
-    label: "GT WebDev · Project Manager",
+    label: ["GT WebDev", "Project Manager"],
     alt: "Folio study assistant answering a question about a course document",
     copy: "I built the document pipeline that lets students search their course materials and generate flashcards and practice tests.",
   },
@@ -30,7 +30,7 @@ const featured = [
   },
   {
     slug: "fieldwork",
-    label: "In development",
+    label: ["In development"],
     copy: "An AI research agent that plans searches, checks sources, and writes reports with citations.",
   },
 ];
@@ -71,7 +71,13 @@ export default function HomePage() {
                   )
                 )}
                 <div className="work-copy">
-                  {label && <strong>{label}</strong>}
+                  {label && (
+                    <strong className="meta-row">
+                      {label.map((part) => (
+                        <span key={part}>{part}</span>
+                      ))}
+                    </strong>
+                  )}
                   <ProjectAward award={project.award} />
                   <h3 data-project-title="">
                     <ProjectLink className="stretched-link" slug={slug}>

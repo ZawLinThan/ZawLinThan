@@ -117,9 +117,9 @@ function PowerGrid() {
             ? `${step} / ${tree.length} kept`
             : `${network.size} wires`}
         </strong>
-        <span>
-          {step || playing ? length : original} m{" "}
-          {finished && ` · ${original - length} m saved`}
+        <span className="meta-row">
+          <span>{step || playing ? length : original} m</span>
+          {finished && <span>{original - length} m saved</span>}
         </span>
       </div>
       <input
@@ -130,10 +130,17 @@ function PowerGrid() {
         value={step}
         onChange={(e) => seek(Number(e.target.value))}
       />
-      <p aria-live={playing ? "off" : "polite"}>
-        {current
-          ? `${stops[current.a].name} to ${stops[current.b].name} · ${current.meters} m`
-          : "Drag the slider to inspect each connection."}
+      <p className="meta-row" aria-live={playing ? "off" : "polite"}>
+        {current ? (
+          <>
+            <span>
+              {stops[current.a].name} to {stops[current.b].name}
+            </span>
+            <span>{current.meters} m</span>
+          </>
+        ) : (
+          "Drag the slider to inspect each connection."
+        )}
       </p>
       <div className="power-actions">
         <button className="mode-btn" onClick={play}>
@@ -750,32 +757,44 @@ function WalkingMap({ detail }: { detail: boolean }) {
       </div>
       <div className="gt-comparison" role="status">
         {lastMarker && (
-          <p>
-            {descriptions[lastMarker]} ·{" "}
-            {avoid.includes(lastMarker) ? "Avoidance on" : "Avoidance off"}
+          <p className="meta-row">
+            <span>{descriptions[lastMarker]}</span>
+            <span>
+              {avoid.includes(lastMarker) ? "Avoidance on" : "Avoidance off"}
+            </span>
           </p>
         )}
         {saved > 0 && (
           <div className="gt-baseline">
             Fastest{" "}
-            <strong>
-              {fastest.meters} m | ~{duration(fastest.meters)} min
+            <strong className="meta-row">
+              <span>{fastest.meters} m</span>
+              <span>~{duration(fastest.meters)} min</span>
             </strong>
           </div>
         )}
         <div>
           {avoid.length ? "Preferred" : "Fastest"}{" "}
-          <strong>
-            {meters} m | ~{duration(meters)} min
+          <strong className="meta-row">
+            <span>{meters} m</span>
+            <span>~{duration(meters)} min</span>
           </strong>
         </div>
-        <p>
-          {saved > 0
-            ? `${saved} ${avoidedTypes.length === 1 && avoidedTypes[0] === "Stairs" ? "stair segment" : "obstacle"}${saved === 1 ? "" : "s"} avoided | +${meters - fastest.meters} m${extraMinutes > 0 ? " | +" + extraMinutes + " min" : ""}`
-            : avoid.length
-              ? "Fastest route retained"
-              : "Select a feature to compare routes."}
-          {remaining > 0 && ` · ${remaining} unavoidable on mapped paths`}
+        <p className="meta-row">
+          {saved > 0 ? (
+            <>
+              <span>{`${saved} ${avoidedTypes.length === 1 && avoidedTypes[0] === "Stairs" ? "stair segment" : "obstacle"}${saved === 1 ? "" : "s"} avoided`}</span>
+              <span>+{meters - fastest.meters} m</span>
+              {extraMinutes > 0 && <span>+{extraMinutes} min</span>}
+            </>
+          ) : avoid.length ? (
+            "Fastest route retained"
+          ) : (
+            "Select a feature to compare routes."
+          )}
+          {remaining > 0 && (
+            <span>{remaining} unavoidable on mapped paths</span>
+          )}
         </p>
       </div>
       {lastMarker !== "Construction" &&
