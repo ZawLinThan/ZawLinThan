@@ -76,10 +76,10 @@ export default function Hero() {
           </div>
         </div>
         <p className="headline">
-          <span>I build AI tools for learning and research.</span>
+          <span>I build Full Stack apps and AI tools for learning.</span>
         </p>
         <p>
-          I’m a computer science student at <strong>Georgia Tech</strong>. I led
+          I’m a Computer Science student at <strong>Georgia Tech</strong>. I led
           a six-person team at GT WebDev to build Folio, an AI study assistant.
         </p>
         <ul className="hero-facts" aria-label="Quick facts">

@@ -5,7 +5,7 @@ export default function AboutSection() {
       <div>
         <h2>About me</h2>
         <p>
-          I’m a computer science student at Georgia Tech in Atlanta. I’m
+          I’m a Computer Science student at Georgia Tech in Atlanta. I’m
           particularly interested in how software finds useful connections in
           large amounts of data.
         </p>

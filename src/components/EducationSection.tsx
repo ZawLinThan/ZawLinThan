@@ -1,14 +1,6 @@
 import ResumeViewer from "./ResumeViewer";
 import { education } from "../data/education";
-
-const courses = [
-  "Data Structures & Algorithms",
-  "Database Systems",
-  "Linear Algebra",
-  "Discrete Math",
-  "Multivariable Calculus",
-  "Digital System Design",
-];
+import { courses } from "../data/courses";
 
 const EducationSection = () => (
   <section
