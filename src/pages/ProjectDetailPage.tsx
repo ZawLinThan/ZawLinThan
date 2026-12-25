@@ -1,3 +1,4 @@
+import ProjectAward from "../components/ProjectAward";
 import { Workflow } from "../components/ProjectPreview";
 import CampusDemo from "../components/CampusDemo";
 import { Link, useParams } from "react-router-dom";
@@ -46,9 +47,7 @@ const ProjectDetailPage = () => {
             <h1 data-project-title="">{project.title}</h1>
             <p className="muted">{project.summary}</p>
             <TechStack items={project.stack} />
-            {project.award && (
-              <strong className="award">{project.award}</strong>
-            )}
+            <ProjectAward award={project.award} />
           </div>
           {(project.websiteUrl || project.githubUrl.length > 0) && (
             <div className="project-links">
