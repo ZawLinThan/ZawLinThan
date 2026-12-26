@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 export default function AboutSection({ children }: { children: ReactNode }) {
   return (
@@ -8,7 +9,8 @@ export default function AboutSection({ children }: { children: ReactNode }) {
         <p>
           I’m a Computer Science student at Georgia Tech in Atlanta. I’m
           particularly interested in how software finds useful connections in
-          large amounts of data.
+          large amounts of data — from AI study assistants to real-time apps
+          and the data structures underneath.
         </p>
         <p>
           For Folio, the AI study assistant I lead a team of six to build at GT WebDev, 
@@ -18,6 +20,12 @@ export default function AboutSection({ children }: { children: ReactNode }) {
           the data structures underneath — hash maps, balanced trees, and an LRU cache — 
           that make those connections fast enough to use.
         </p>
+        <Link className="about-more-link" to="/about">
+          More about me{" "}
+          <span className="about-more-arrow" aria-hidden="true">
+            →
+          </span>
+        </Link>
       </div>
       {children}
     </section>
