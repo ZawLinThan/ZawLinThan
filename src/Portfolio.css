@@ -246,8 +246,11 @@
       .career-list > li
     ):not(:focus-within) {
       transform-origin: center bottom;
-      animation: section-arrive auto cubic-bezier(0.32, 0.32, 0.3, 1) backwards,
-        section-depart auto ease-in forwards;
+      /* The production minifier turns paired animation shorthands into 0s durations. */
+      animation-name: section-arrive, section-depart;
+      animation-duration: auto;
+      animation-timing-function: cubic-bezier(0.32, 0.32, 0.3, 1), ease-in;
+      animation-fill-mode: backwards, forwards;
       animation-timeline: view(block 0px);
       animation-range: cover 0% cover var(--travel, min(36svh, 320px)),
         cover calc(100% - var(--departure, min(34svh, 295px))) cover calc(100% - 6svh);
