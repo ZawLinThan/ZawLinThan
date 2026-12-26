@@ -3,7 +3,8 @@ import { StaticRouter } from "react-router-dom";
 import App from "./App";
 
 export function renderRoute(html: string, path: string) {
-  const location = path.startsWith("/projects") ? path : "/";
+  const location =
+    path.startsWith("/projects") || path === "/about" ? path : "/";
   const markup = renderToString(
     <StaticRouter location={location}>
       <App />

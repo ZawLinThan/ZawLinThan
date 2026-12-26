@@ -22,7 +22,7 @@ for (const route of routes) {
 console.log(`Created ${routes.length} direct route entries.`);
 
 // The other direct entries redirect to sections of the homepage.
-const urls = ["", ...projectRoutes].map(
+const urls = ["", "about", ...projectRoutes].map(
   (route) => `  <url><loc>https://www.zawlinthan.me/${encodeURI(route).replaceAll("&", "&amp;")}</loc></url>`,
 );
 await writeFile(

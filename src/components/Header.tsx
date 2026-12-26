@@ -47,9 +47,11 @@ function useHeaderScroll() {
   }, [pathname]);
   const current = pathname.startsWith("/projects")
     ? "projects"
-    : pathname === "/"
-      ? active
-      : "";
+    : pathname === "/about"
+      ? "about"
+      : pathname === "/"
+        ? active
+        : "";
   return { active: current, scrolled };
 }
 
@@ -136,7 +138,7 @@ function SectionNav({ active }: { active: string }) {
       {sections.map((id) => (
         <Link
           key={id}
-          to={"/#" + id}
+          to={id === "about" ? "/#header" : "/#" + id}
           aria-current={active === id ? "location" : undefined}
           data-highlighted={highlighted === id || undefined}
           onPointerEnter={(event) => {
