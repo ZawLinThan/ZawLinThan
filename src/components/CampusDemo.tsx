@@ -1,3 +1,6 @@
+import ControlHint from "./ControlHint";
+import * as Tabs from "@radix-ui/react-tabs";
+import * as Popover from "@radix-ui/react-popover";
 import Dropdown from "./Dropdown";
 import ActionIcon from "./ActionIcon";
 import Arrow from "./Arrow";
@@ -8,7 +11,10 @@ import { walk, paths, points, stops, kinds, type Kind } from "../data/walking";
 
 import { consolidate, type Wire } from "../data/campus";
 
-const stopOptions = stops.map(({ name }, i) => ({ value: String(i), label: name }));
+const stopOptions = stops.map(({ name }, i) => ({
+  value: String(i),
+  label: name,
+}));
 const sites = stops.map((stop) => points[stop.doors[0]]);
 // Simulate straight cable spans between mapped entrances. Include each
 // site's three nearest neighbours plus any links needed for connectivity.
@@ -173,7 +179,12 @@ function PowerGrid() {
 // Stream the large path data after the layout so it cannot shift the hero.
 export function CampusMapDefinitions() {
   return (
-    <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      style={{ position: "absolute" }}
+    >
       <defs>
         <g id="campus-paths">
           <CampusPaths />
@@ -241,7 +252,7 @@ function gesture(pointers: Map<number, Pixel>) {
 }
 
 function useCamera(bounds: View & { span: number }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const [mapElement, setMapElement] = useState<HTMLDivElement | null>(null);
   const [pixels, setPixels] = useState(550);
   // Reserve space for the floating controls and endpoint radius on narrow maps.
   const fit = useMemo(() => {
@@ -262,7 +273,8 @@ function useCamera(bounds: View & { span: number }) {
     setCustom(move(view, scale, middle));
   }
   useEffect(() => {
-    const el = ref.current!;
+    if (!mapElement) return;
+    const el = mapElement;
     const observer = new ResizeObserver(() => setPixels(el.clientWidth));
     observer.observe(el);
     function wheel(event: WheelEvent) {
@@ -282,9 +294,9 @@ function useCamera(bounds: View & { span: number }) {
       observer.disconnect();
       el.removeEventListener("wheel", wheel);
     };
-  }, [fit]);
+  }, [fit, mapElement]);
   function location(e: React.PointerEvent) {
-    const r = ref.current!.getBoundingClientRect();
+    const r = e.currentTarget.getBoundingClientRect();
     return {
       x: (e.clientX - r.left) / r.width - 0.5,
       y: (e.clientY - r.top) / r.width - 0.3,
@@ -343,7 +355,15 @@ function useCamera(bounds: View & { span: number }) {
       e.preventDefault();
     },
   };
-  return { ref, handlers, pixels, view, zoom, reset: () => setCustom(null) };
+  return {
+    mapElement,
+    setMapElement,
+    handlers,
+    pixels,
+    view,
+    zoom,
+    reset: () => setCustom(null),
+  };
 }
 
 const symbols: Record<Kind, string> = {
@@ -409,17 +429,18 @@ function WalkingMap({ detail }: { detail: boolean }) {
     right = Math.max(...xs),
     bottom = Math.max(...ys);
 
-  const { ref, handlers, reset, zoom, view, pixels } = useCamera(
-    useMemo(
-      () => ({
-        cx: (left + right) / 2,
-        cy: (top + bottom) / 2,
-        span: right - left,
-        width: Math.max(470, (bottom - top) * 2.35),
-      }),
-      [left, right, top, bottom],
-    ),
-  );
+  const { mapElement, setMapElement, handlers, reset, zoom, view, pixels } =
+    useCamera(
+      useMemo(
+        () => ({
+          cx: (left + right) / 2,
+          cy: (top + bottom) / 2,
+          span: right - left,
+          width: Math.max(470, (bottom - top) * 2.35),
+        }),
+        [left, right, top, bottom],
+      ),
+    );
   const { width, cx, cy } = view;
   // Keep the dash and path in SVG units so the trace reaches B at 100%.
   // Convert only the stroke thickness from screen pixels.
@@ -458,16 +479,6 @@ function WalkingMap({ detail }: { detail: boolean }) {
       continue;
     markers.push({ left, top, kind });
   }
-  const activeStop = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (selected === null) return;
-    const dismiss = (event: PointerEvent) => {
-      if (!activeStop.current?.contains(event.target as Node))
-        setSelected(null);
-    };
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, [selected]);
   const swap = () => {
     setTraceRoute(true);
     reset();
@@ -500,15 +511,17 @@ function WalkingMap({ detail }: { detail: boolean }) {
     <div className="gt-walk">
       <div className="gt-pickers">
         {picker(true)}
-        <button onClick={swap} aria-label="Swap start and destination">
-          <ActionIcon name="swap" />
-        </button>
+        <ControlHint>
+          <button onClick={swap} aria-label="Swap start and destination">
+            <ActionIcon name="swap" />
+          </button>
+        </ControlHint>
         {picker(false)}
       </div>
       <div className="gt-map-frame">
         <div
           className="gt-plan"
-          ref={ref}
+          ref={setMapElement}
           {...handlers}
           tabIndex={0}
           role="group"
@@ -552,8 +565,18 @@ function WalkingMap({ detail }: { detail: boolean }) {
             {!traceRoute && (
               <g className="route-traveler" fill="none" strokeDasharray="0 2">
                 {/* One round dash on the same path keeps the dot exactly at the tip. */}
-                <polyline points={routePoints} pathLength="1" stroke="white" strokeWidth={15 * unitsPerPixel} />
-                <polyline points={routePoints} pathLength="1" stroke="var(--gt-route)" strokeWidth={11 * unitsPerPixel} />
+                <polyline
+                  points={routePoints}
+                  pathLength="1"
+                  stroke="white"
+                  strokeWidth={15 * unitsPerPixel}
+                />
+                <polyline
+                  points={routePoints}
+                  pathLength="1"
+                  stroke="var(--gt-route)"
+                  strokeWidth={11 * unitsPerPixel}
+                />
               </g>
             )}
           </svg>
@@ -590,32 +613,19 @@ function WalkingMap({ detail }: { detail: boolean }) {
             const half = Math.min(94, pixels / 2 - 5);
             const open = selected === i;
             const above = top >= pixels * 0.3;
-            const popupHeight = 84;
-            const popupTop = clamp(
-              above ? top - popupHeight - 18 : top + 18,
-              4,
-              pixels * 0.6 - popupHeight - 4,
-            );
             return (
-              <div
+              <Popover.Root
                 key={name}
-                ref={open ? activeStop : null}
-                onBlur={(e) => {
-                  if (open && !e.currentTarget.contains(e.relatedTarget))
-                    setSelected(null);
-                }}
-                onKeyDown={(e) => {
-                  if (open && e.key === "Escape") {
-                    e.stopPropagation();
-                    activeStop.current?.querySelector("button")?.focus();
-                    setSelected(null);
-                  }
-                }}
+                open={open}
+                onOpenChange={(show) =>
+                  setSelected((current) =>
+                    show ? i : current === i ? null : current,
+                  )
+                }
               >
-                <button
+                <Popover.Trigger
                   className="gt-stop"
                   style={markerPosition(left, top)}
-                  aria-expanded={open}
                   aria-label={
                     name +
                     (marker === "A"
@@ -624,9 +634,13 @@ function WalkingMap({ detail }: { detail: boolean }) {
                         ? ", current destination"
                         : "")
                   }
-                  onClick={() => setSelected(open ? null : i)}
                 >
-                  <span className="gt-dot" data-destination={marker === "B" || undefined}>{marker}</span>
+                  <span
+                    className="gt-dot"
+                    data-destination={marker === "B" || undefined}
+                  >
+                    {marker}
+                  </span>
                   <span
                     aria-hidden="true"
                     className="gt-tip"
@@ -638,74 +652,82 @@ function WalkingMap({ detail }: { detail: boolean }) {
                   >
                     {name}
                   </span>
-                </button>
-                {open && (
-                  <div
-                    role="group"
-                    aria-label={name}
-                    className="gt-popup"
-                    style={{
-                      left: clamp(left, 110, pixels - 110),
-                      top: popupTop,
+                </Popover.Trigger>
+                <Popover.Content
+                  aria-label={name}
+                  className="gt-popup"
+                  side={above ? "top" : "bottom"}
+                  sideOffset={4}
+                  collisionBoundary={mapElement}
+                  collisionPadding={4}
+                  updatePositionStrategy="always"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onCloseAutoFocus={(e) => {
+                    if (document.activeElement === mapElement)
+                      e.preventDefault();
+                  }}
+                >
+                  <strong>{name}</strong>
+                  <button
+                    onClick={() => {
+                      choose(i, true);
+                      mapElement?.focus({ preventScroll: true });
                     }}
-                    onPointerDown={(e) => e.stopPropagation()}
                   >
-                    <strong>{name}</strong>
-                    <button
-                      onClick={() => {
-                        choose(i, true);
-                        ref.current?.focus({ preventScroll: true });
-                      }}
-                    >
-                      Start here
-                    </button>
-                    <button
-                      onClick={() => {
-                        choose(i, false);
-                        ref.current?.focus({ preventScroll: true });
-                      }}
-                    >
-                      Go here
-                    </button>
-                  </div>
-                )}
-              </div>
+                    Start here
+                  </button>
+                  <button
+                    onClick={() => {
+                      choose(i, false);
+                      mapElement?.focus({ preventScroll: true });
+                    }}
+                  >
+                    Go here
+                  </button>
+                </Popover.Content>
+              </Popover.Root>
             );
           })}
         </div>
         <div className="gt-controls">
-          <button
-            aria-label="Zoom in"
-            title="Zoom in"
-            disabled={width <= 120}
-            onClick={() => zoom(0.7)}
-          >
-            +
-          </button>
-          <button
-            aria-label="Zoom out"
-            title="Zoom out"
-            disabled={width >= 1480}
-            onClick={() => zoom(1 / 0.7)}
-          >
-            −
-          </button>
-          <button aria-label="Fit route" title="Fit route" onClick={reset}>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <ControlHint>
+            <button
+              aria-label="Zoom in"
+
+              disabled={width <= 120}
+              onClick={() => zoom(0.7)}
             >
-              <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
-              <circle cx="12" cy="12" r="2" />
-            </svg>
-          </button>
+              +
+            </button>
+          </ControlHint>
+          <ControlHint>
+            <button
+              aria-label="Zoom out"
+
+              disabled={width >= 1480}
+              onClick={() => zoom(1 / 0.7)}
+            >
+              −
+            </button>
+          </ControlHint>
+          <ControlHint>
+            <button aria-label="Fit route" onClick={reset}>
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </button>
+          </ControlHint>
         </div>
       </div>
       <div className="gt-tools">
@@ -811,41 +833,41 @@ function WalkingMap({ detail }: { detail: boolean }) {
 export default function CampusDemo({ detail = false }: { detail?: boolean }) {
   const [grid, setGrid] = useState(false);
   return (
-    <section
-      className={"campus-demo" + (detail ? " expanded-demo" : "")}
-      aria-label="WaddleWorks interactive demo"
+    <Tabs.Root
+      asChild
+      value={grid ? "power" : "walking"}
+      onValueChange={(value) => setGrid(value === "power")}
     >
-      <div data-project-preview={detail ? "" : undefined}>
-        {grid ? (
-          <PowerGrid />
-        ) : (
-          <>
-            <div className="demo-caption">
-              <Link to="/projects/waddleworks">
-                WaddleWorks <Arrow />
-              </Link>
-              <span>Walking routes at Georgia Tech</span>
-            </div>
-            <WalkingMap detail={detail} />
-          </>
-        )}
-      </div>
-      {detail ? (
-        <div className="demo-notes">
-          <div className="demo-tabs">
-            {["Walking", "Power grid"].map((label, i) => (
-              <button
-                className="mode-btn"
-                key={label}
-                aria-pressed={grid === Boolean(i)}
-                onClick={() => setGrid(Boolean(i))}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+      <section
+        className={"campus-demo" + (detail ? " expanded-demo" : "")}
+        aria-label="WaddleWorks interactive demo"
+      >
+        <div data-project-preview={detail ? "" : undefined}>
           {grid ? (
+            <PowerGrid />
+          ) : (
             <>
+              <div className="demo-caption">
+                <Link to="/projects/waddleworks">
+                  WaddleWorks <Arrow />
+                </Link>
+                <span>Walking routes at Georgia Tech</span>
+              </div>
+              <WalkingMap detail={detail} />
+            </>
+          )}
+        </div>
+        {detail ? (
+          <div className="demo-notes">
+            <Tabs.List className="demo-tabs" aria-label="WaddleWorks view">
+              <Tabs.Trigger className="mode-btn" value="walking">
+                Walking
+              </Tabs.Trigger>
+              <Tabs.Trigger className="mode-btn" value="power">
+                Power grid
+              </Tabs.Trigger>
+            </Tabs.List>
+            <Tabs.Content value="power">
               <h2>Keep every building connected</h2>
               <p>
                 Reduce the wiring to see Kruskal’s algorithm select the shortest
@@ -857,9 +879,8 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
                 That saves cable, but it also removes every backup path. A
                 single break would split this network.
               </p>
-            </>
-          ) : (
-            <>
+            </Tabs.Content>
+            <Tabs.Content value="walking">
               <h2>Walk across Georgia Tech</h2>
               <p>
                 Select a dot on the map, then choose “Start here” or “Go here”.
@@ -872,16 +893,16 @@ export default function CampusDemo({ detail = false }: { detail?: boolean }) {
                 every path crosses an obstacle, the gold route keeps those
                 encounters to a minimum. Times assume 80 metres per minute.
               </p>
-            </>
-          )}
-          <small>
-            Interactive adaptation of my Java project. Cable lengths are
-            straight-line estimates between mapped entrances. The wiring is
-            simulated.
-          </small>
-        </div>
-      ) : null}
-    </section>
+            </Tabs.Content>
+            <small>
+              Interactive adaptation of my Java project. Cable lengths are
+              straight-line estimates between mapped entrances. The wiring is
+              simulated.
+            </small>
+          </div>
+        ) : null}
+      </section>
+    </Tabs.Root>
   );
 }
 
@@ -898,16 +919,36 @@ export function CampusPreview() {
       aria-hidden="true"
     >
       <CampusPaths />
-      <polyline points={route.join(" ")} fill="none" stroke="var(--gt-route-outline)" strokeWidth="13" />
-      <polyline points={route.join(" ")} fill="none" stroke="var(--gt-route)" strokeWidth="9" />
+      <polyline
+        points={route.join(" ")}
+        fill="none"
+        stroke="var(--gt-route-outline)"
+        strokeWidth="13"
+      />
+      <polyline
+        points={route.join(" ")}
+        fill="none"
+        stroke="var(--gt-route)"
+        strokeWidth="9"
+      />
       {[route[0], route[route.length - 1]].map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <circle r="23" fill="#10243a" stroke="white" strokeWidth="4" />
-          <text y="8" textAnchor="middle" fill="white" fontWeight="700" fontSize="24">{i ? "B" : "A"}</text>
+          <text
+            y="8"
+            textAnchor="middle"
+            fill="white"
+            fontWeight="700"
+            fontSize="24"
+          >
+            {i ? "B" : "A"}
+          </text>
         </g>
       ))}
       <rect x="580" y="916" width="276" height="34" fill="var(--gt-land)" />
-      <text x="592" y="939" fill="var(--ink)" fontSize="19">© OpenStreetMap contributors</text>
+      <text x="592" y="939" fill="var(--ink)" fontSize="19">
+        © OpenStreetMap contributors
+      </text>
     </svg>
   );
 }

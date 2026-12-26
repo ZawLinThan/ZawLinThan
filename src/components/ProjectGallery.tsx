@@ -1,6 +1,8 @@
+import ControlHint from "./ControlHint";
 import { projectImages } from "../data/projectImages";
 import ProjectImage from "./ProjectImage";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import type { Project } from "../data/projects";
 import ActionIcon from "./ActionIcon";
 
@@ -9,20 +11,30 @@ export default function ProjectGallery({
   video,
 }: Pick<Project, "screenshots" | "video">) {
   const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState<"next" | "prev">("next");
+  const [viewport, carousel] = useEmblaCarousel({
+    loop: true,
+    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+  });
+  useEffect(() => {
+    if (!carousel) return;
+    const update = () => setIndex(carousel.selectedScrollSnap());
+    carousel.on("select", update);
+    return () => {
+      carousel.off("select", update);
+    };
+  }, [carousel]);
   const count = screenshots.length + (video ? 1 : 0);
   const image = screenshots[index - (video ? 1 : 0)];
   const showingVideo = video && index === 0;
   if (!count) return null;
 
   function go(nextIndex: number) {
-    if (nextIndex === index) return;
-    setDirection(nextIndex > index ? "next" : "prev");
-    setIndex(nextIndex);
+    // Only adjacent full-size images are mounted. Skip blank intermediate slides.
+    const distance = Math.abs(nextIndex - index);
+    carousel?.scrollTo(nextIndex, Math.min(distance, count - distance) > 1);
   }
   function step(delta: number) {
-    setDirection(delta > 0 ? "next" : "prev");
-    setIndex((index + count + delta) % count);
+    go((index + count + delta) % count);
   }
 
   return (
@@ -41,37 +53,46 @@ export default function ProjectGallery({
       }}
     >
       <figure>
-        <div
-          className="gallery-frame"
-          data-project-preview=""
-          data-direction={direction}
-        >
-          {showingVideo ? (
-            <iframe
-              key={video.embedUrl}
-              className="project-video"
-              src={video.embedUrl}
-              title={video.title}
-              loading="lazy"
-              allow="fullscreen"
-              allowFullScreen
-            />
-          ) : (
-            <a
-              key={image.src}
-              href={image.src}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open screenshot: ${image.alt}`}
-            >
-              <ProjectImage
-                variant="gallery"
-                src={image.src}
-                alt={image.alt}
-                next={screenshots[((index + 1) % count) - (video ? 1 : 0)]?.src}
-              />
-            </a>
-          )}
+        <div className="gallery-frame" data-project-preview="" ref={viewport}>
+          <div className="gallery-track">
+            {video && (
+              <div className="gallery-slide" inert={!showingVideo}>
+                {showingVideo && (
+                  <iframe
+                    className="project-video"
+                    src={video.embedUrl}
+                    title={video.title}
+                    loading="lazy"
+                    allow="fullscreen"
+                    allowFullScreen
+                  />
+                )}
+              </div>
+            )}
+            {screenshots.map((slide, i) => {
+              const distance = Math.abs(i + (video ? 1 : 0) - index);
+              return (
+                <a
+                  key={slide.src}
+                  className="gallery-slide"
+                  inert={distance !== 0}
+                  href={slide.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  draggable={false}
+                  aria-label={`Open screenshot: ${slide.alt}`}
+                >
+                  {Math.min(distance, count - distance) <= 1 && (
+                    <ProjectImage
+                      variant="gallery"
+                      src={slide.src}
+                      alt={slide.alt}
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </div>
         </div>
         <figcaption>
           <span aria-live="polite" aria-atomic="true">
@@ -92,20 +113,24 @@ export default function ProjectGallery({
           </span>
           {count > 1 && (
             <div className="gallery-arrows">
-              <button
-                type="button"
-                aria-label="Previous slide"
-                onClick={() => step(-1)}
-              >
-                <ActionIcon name="previous" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next slide"
-                onClick={() => step(1)}
-              >
-                <ActionIcon name="next" />
-              </button>
+              <ControlHint>
+                <button
+                  type="button"
+                  aria-label="Previous slide"
+                  onClick={() => step(-1)}
+                >
+                  <ActionIcon name="previous" />
+                </button>
+              </ControlHint>
+              <ControlHint>
+                <button
+                  type="button"
+                  aria-label="Next slide"
+                  onClick={() => step(1)}
+                >
+                  <ActionIcon name="next" />
+                </button>
+              </ControlHint>
             </div>
           )}
         </figcaption>

@@ -1,3 +1,5 @@
+import { Command } from "cmdk";
+import { suggestSkills } from "../data/skillSuggestions";
 import {
   resolveSkillQuery,
   skillGroups,
@@ -45,11 +47,20 @@ const completions = [
 function normalize(value: string) {
   return value.trim().toLowerCase().replace(/^\.\//, "").replace(/\s+/g, " ");
 }
-function suggestion(value: string) {
+function suggestions(value: string) {
   const typed = normalize(value);
-  return typed && !completions.includes(typed)
-    ? completions.find((s) => s.startsWith(typed))
-    : undefined;
+  if (!typed) return [];
+  const { verb, query } = parseCommand(typed);
+  if ((verb === "find" || verb === "projects") && value.includes(" ")) {
+    return suggestSkills(query, (term) => searchProjects(term).length).map(
+      ({ name, count }) => ({ command: verb + " " + name, count }),
+    );
+  }
+  if (completions.includes(typed)) return [];
+  return [...new Set(completions)]
+    .filter((cmd) => cmd.startsWith(typed))
+    .slice(0, 5)
+    .map((command) => ({ command, count: undefined }));
 }
 function Profile() {
   return (
@@ -313,7 +324,15 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
     setReaction(kind);
     timer.current = window.setTimeout(() => setReaction(""), lifetimes[kind]);
   }
-  const hint = suggestion(input);
+  const [editing, setEditing] = useState(false);
+  const choices = editing ? suggestions(input) : [];
+  const expanded = choices.length > 0;
+  function complete(command: string) {
+    setInput(command);
+    setEditing(false);
+    setCursor(history.length);
+    inputRef.current?.focus({ preventScroll: true });
+  }
   useLayoutEffect(() => {
     const body = shell.current;
     if (body) {
@@ -327,6 +346,7 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
     (raw: string) => {
       const key = normalize(raw);
       if (!key) return;
+      setEditing(false);
       reactToCommand(mood(key));
       const next = [...history, key].slice(-50);
       setHistory(next);
@@ -350,6 +370,7 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
     ref,
     () => ({
       prefillSkillSearch(name) {
+        setEditing(false);
         setInput(normalize(`find ${name}`));
         setCursor(history.length);
         inputRef.current?.focus({ preventScroll: true });
@@ -360,6 +381,7 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
   );
   return (
     <div
+      id="terminal"
       ref={panelRef}
       className="console-panel"
       data-reaction={reaction}
@@ -410,77 +432,118 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
           ))}
         </div>
       </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          run(input);
-        }}
+      <Command
+        className="console-command"
+        shouldFilter={false}
+        label="Terminal command"
+        vimBindings={false}
+        loop
       >
-        <b>❯</b>
-        <input
-          ref={inputRef}
-          id="terminal"
-          aria-label="Terminal command"
-          autoCapitalize="off"
-          autoComplete="off"
-          spellCheck={false}
-          placeholder="Type a command or try help"
-          maxLength={60}
-          value={input}
-          onChange={(e) => {
-            setInput(e.target.value);
-            reactToCommand("typing");
-          }}
-          onKeyDown={(e) => {
-            if (e.nativeEvent.isComposing) return;
-            if (e.key === "Escape") {
-              window.clearTimeout(timer.current);
-              setReaction("");
-              setInput("");
-              setCursor(history.length);
-              return;
-            }
-            if (e.ctrlKey && e.key.toLowerCase() === "l") {
-              e.preventDefault();
-              run("clear");
-              return;
-            }
-            if (
-              e.key === "ArrowRight" &&
-              hint &&
-              e.currentTarget.selectionStart === input.length
-            ) {
-              e.preventDefault();
-              setInput(hint);
-              return;
-            }
-            if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        <form
+          onSubmit={(e) => {
             e.preventDefault();
-            if (cursor === history.length) draft.current = input;
-            const next = Math.max(
-              0,
-              Math.min(history.length, cursor + (e.key === "ArrowUp" ? -1 : 1)),
-            );
-            setCursor(next);
-            setInput(history[next] ?? draft.current);
+            run(input);
           }}
-        />
-        {hint && (
-          <button
-            className="console-hint"
-            type="button"
-            onClick={() => {
-              setInput(hint);
-              document
-                .getElementById("terminal")
-                ?.focus({ preventScroll: true });
+        >
+          <b>❯</b>
+          <Command.Input
+            asChild
+            value={input}
+            onValueChange={(value) => {
+              setEditing(true);
+              setInput(value);
+              reactToCommand("typing");
             }}
           >
-            {hint}
+            <input
+              ref={inputRef}
+              aria-expanded={expanded}
+              onBlur={() => setEditing(false)}
+              aria-label="Terminal command"
+              autoCapitalize="off"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="Type a command or try help"
+              maxLength={60}
+              onKeyDown={(e) => {
+                if (expanded && (e.key === "ArrowUp" || e.key === "ArrowDown"))
+                  return;
+                // Let the form submit the typed command, never cmdk's first match.
+                e.stopPropagation();
+                if (e.nativeEvent.isComposing) return;
+                if (
+                  expanded &&
+                  ((e.key === "Tab" && !e.shiftKey) ||
+                    (e.key === "ArrowRight" &&
+                      e.currentTarget.selectionStart === input.length))
+                ) {
+                  e.preventDefault();
+                  const selected = panelRef.current?.querySelector(
+                    '[cmdk-item][aria-selected="true"]',
+                  );
+                  complete(
+                    selected?.getAttribute("data-value") ?? choices[0].command,
+                  );
+                  return;
+                }
+                if (e.key === "Escape") {
+                  if (expanded) {
+                    setEditing(false);
+                    return;
+                  }
+                  window.clearTimeout(timer.current);
+                  setReaction("");
+                  setInput("");
+                  setCursor(history.length);
+                  return;
+                }
+                if (e.ctrlKey && e.key.toLowerCase() === "l") {
+                  e.preventDefault();
+                  run("clear");
+                  return;
+                }
+                if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+                e.preventDefault();
+                if (cursor === history.length) draft.current = input;
+                const next = Math.max(
+                  0,
+                  Math.min(
+                    history.length,
+                    cursor + (e.key === "ArrowUp" ? -1 : 1),
+                  ),
+                );
+                setCursor(next);
+                setInput(history[next] ?? draft.current);
+              }}
+            />
+          </Command.Input>
+          <button
+            aria-label="Run command"
+            onKeyDown={(event) => event.stopPropagation()}
+          >
+            Run
           </button>
-        )}
-        <button aria-label="Run command">Run</button>
-      </form>
+        </form>
+        <Command.List
+          hidden={!expanded}
+          label="Command suggestions"
+          onMouseDown={(event) => event.preventDefault()}
+        >
+          {choices.map(({ command, count }) => (
+            <Command.Item key={command} value={command} onSelect={complete}>
+              <span>{command}</span>
+              {count !== undefined && (
+                <small>
+                  {count} {count === 1 ? "project" : "projects"}
+                </small>
+              )}
+            </Command.Item>
+          ))}
+          {expanded && (
+            <div className="console-keys">Tab or → to fill · Enter to run</div>
+          )}
+        </Command.List>
+      </Command>
       <div className="console-buttons">
         {["help", "projects", "skills", "contact", "clear"].map((key) => (
           <button key={key} onClick={() => run(key)}>

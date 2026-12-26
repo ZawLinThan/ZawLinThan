@@ -1,3 +1,5 @@
+import * as Tooltip from "@radix-ui/react-tooltip";
+import Notifications from "./Notifications";
 import { useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import Header from "./Header";
@@ -21,7 +23,9 @@ export default function SiteLayout() {
       delete document.documentElement.dataset.entrance;
     const target = hash ? document.getElementById(hash.slice(1)) : null;
     if (target) {
-      target.focus({ preventScroll: true });
+      const focusTarget =
+        hash === "#terminal" ? target.querySelector("input") : target;
+      (focusTarget ?? target).focus({ preventScroll: true });
       target.scrollIntoView({
         block: hash === "#terminal" ? "center" : "start",
         behavior: action === "PUSH" ? "auto" : "instant",
@@ -39,7 +43,7 @@ export default function SiteLayout() {
     return () => window.removeEventListener("scroll", remember);
   }, [pathname, hash, key, action]);
   return (
-    <>
+    <Tooltip.Provider delayDuration={500}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -49,6 +53,7 @@ export default function SiteLayout() {
       </main>
       <Footer />
       <VersionNotice />
-    </>
+      <Notifications />
+    </Tooltip.Provider>
   );
 }

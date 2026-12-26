@@ -46,7 +46,7 @@
   font-size: 0.91rem;
 }
 .mode-btn:hover,
-.mode-btn[aria-pressed="true"] {
+.mode-btn[data-state="active"] {
   color: var(--accent);
   background: var(--accent-surface);
   border-color: var(--accent);
@@ -62,7 +62,7 @@
   background: var(--surface-soft);
   border-radius: 22px;
 }
-.demo-notes {
+.demo-notes, .demo-notes [role="tabpanel"]:not([hidden]) {
   display: grid;
   gap: 15px;
 }
@@ -226,12 +226,10 @@
 }
 
 .gt-popup {
-  position: absolute;
   z-index: 4;
-  transform: translateX(-50%);
   width: 212px;
-  max-width: calc(100% - 8px);
-  height: 84px;
+  max-width: var(--radix-popover-content-available-width);
+  min-height: 84px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;

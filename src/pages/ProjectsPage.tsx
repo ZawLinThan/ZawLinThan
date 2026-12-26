@@ -1,3 +1,4 @@
+import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { useState } from "react";
 import Arrow from "../components/Arrow";
 import ProjectLink from "../components/ProjectLink";
@@ -43,8 +44,10 @@ function ProjectRow({ project }: { project: Project }) {
 }
 
 const ProjectsPage = () => {
-  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]["id"]>("all");
-  const currentFilter = filters.find((f) => f.id === activeFilter) ?? filters[0];
+  const [activeFilter, setActiveFilter] =
+    useState<(typeof filters)[number]["id"]>("all");
+  const currentFilter =
+    filters.find((f) => f.id === activeFilter) ?? filters[0];
   const filtered = projects.filter(currentFilter.match);
   const archive = filtered.filter((p) => p.group === "Archive");
   const isFiltered = activeFilter !== "all";
@@ -62,22 +65,23 @@ const ProjectsPage = () => {
             : `${projects.length} projects across AI, full-stack development, and algorithms.`}
         </p>
       </SectionHeading>
-      <div
+      <ToggleGroup.Root
+        type="single"
         className="project-filters"
-        role="group"
+        value={activeFilter}
+        onValueChange={(value) => {
+          const next = filters.find((filter) => filter.id === value);
+          if (next) setActiveFilter(next.id);
+        }}
         aria-label="Filter projects by focus area"
       >
         {filters.map((filter) => (
-          <button
-            key={filter.id}
-            type="button"
-            aria-pressed={activeFilter === filter.id}
-            onClick={() => setActiveFilter(filter.id)}
-          >
+          <ToggleGroup.Item key={filter.id} value={filter.id}>
+            {" "}
             {filter.label}
-          </button>
+          </ToggleGroup.Item>
         ))}
-      </div>
+      </ToggleGroup.Root>
       {(["Featured", "In development", "More projects"] as const).map(
         (group) => {
           const items = filtered.filter((p) => p.group === group);
@@ -100,7 +104,9 @@ const ProjectsPage = () => {
           key={activeFilter}
           open={isFiltered}
         >
-          <summary>Coursework &amp; smaller projects ({archive.length})</summary>
+          <summary>
+            Coursework &amp; smaller projects ({archive.length})
+          </summary>
           {archive.map((p) => (
             <ProjectRow key={p.slug} project={p} />
           ))}

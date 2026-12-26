@@ -47,7 +47,7 @@
 .career-switch button:hover {
   color: var(--accent);
 }
-.career-switch button[aria-pressed="true"] {
+.career-switch button[data-state="active"] {
   color: var(--accent);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -198,7 +198,7 @@
   background: var(--accent-surface);
   color: var(--accent-text);
 }
-.year-filters button[aria-pressed="true"] {
+.year-filters button[data-state="on"] {
   background: var(--ink);
   color: var(--background);
 }

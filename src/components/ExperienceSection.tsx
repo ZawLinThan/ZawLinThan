@@ -1,3 +1,5 @@
+import * as Tabs from "@radix-ui/react-tabs";
+import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { useState } from "react";
 import { timeline } from "../data/experience";
 
@@ -28,75 +30,76 @@ const icons: Record<string, string> = {
 export default function ExperienceSection() {
   const [calendar, setCalendar] = useState(false);
   return (
-    <section
-      tabIndex={-1}
-      id="experience"
-      className="wrap block-section career"
+    <Tabs.Root
+      asChild
+      value={calendar ? "Calendar" : "Timeline"}
+      onValueChange={(value) => setCalendar(value === "Calendar")}
     >
-      <div className="career-heading">
-        <h2>Experience &amp; leadership</h2>
-        <div
-          className="career-switch"
-          role="group"
-          aria-label="Experience view"
-          data-view={calendar ? "calendar" : "timeline"}
-        >
-          {["Timeline", "Calendar"].map((view, index) => (
-            <button
-              key={view}
-              aria-label={view}
-              aria-pressed={calendar === Boolean(index)}
-              onClick={() => setCalendar(Boolean(index))}
-            >
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path
-                  d={
-                    index
-                      ? "M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M8 14h2 M14 14h2 M8 17h2"
-                      : "M5 4v16 M10 5h11 M10 12h8 M10 19h11 M3 5h4 M3 12h4 M3 19h4"
-                  }
-                />
-              </svg>
-              {view}
-            </button>
-          ))}
+      <section
+        tabIndex={-1}
+        id="experience"
+        className="wrap block-section career"
+      >
+        <div className="career-heading">
+          <h2>Experience &amp; leadership</h2>
+          <Tabs.List
+            className="career-switch"
+            aria-label="Experience view"
+            data-view={calendar ? "calendar" : "timeline"}
+          >
+            {["Timeline", "Calendar"].map((view, index) => (
+              <Tabs.Trigger key={view} value={view}>
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path
+                    d={
+                      index
+                        ? "M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M8 14h2 M14 14h2 M8 17h2"
+                        : "M5 4v16 M10 5h11 M10 12h8 M10 19h11 M3 5h4 M3 12h4 M3 19h4"
+                    }
+                  />
+                </svg>
+                {view}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
         </div>
-      </div>
-      {!calendar ? (
-        <ol className="career-list">
-          {timeline.map((role) => (
-            <li key={role.title}>
-              <div className="career-date">
-                <time dateTime={role.start}>{label(role.start)}</time> –{" "}
-                {role.end ? (
-                  <time dateTime={role.end}>{label(role.end)}</time>
-                ) : (
-                  <strong>Present</strong>
-                )}
-              </div>
-              <RoleIcon title={role.title} />
-              <div className="career-role">
-                <h3>{role.title}</h3>
-                <div>{role.organization}</div>
-              </div>
-              <p>{role.description}</p>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <ExperienceCalendar />
-      )}
-    </section>
+        <Tabs.Content value="Timeline" asChild>
+          <ol className="career-list">
+            {timeline.map((role) => (
+              <li key={role.title}>
+                <div className="career-date">
+                  <time dateTime={role.start}>{label(role.start)}</time> –{" "}
+                  {role.end ? (
+                    <time dateTime={role.end}>{label(role.end)}</time>
+                  ) : (
+                    <strong>Present</strong>
+                  )}
+                </div>
+                <RoleIcon title={role.title} />
+                <div className="career-role">
+                  <h3>{role.title}</h3>
+                  <div>{role.organization}</div>
+                </div>
+                <p>{role.description}</p>
+              </li>
+            ))}
+          </ol>
+        </Tabs.Content>
+        <Tabs.Content value="Calendar">
+          <ExperienceCalendar />
+        </Tabs.Content>
+      </section>
+    </Tabs.Root>
   );
 }
 
@@ -166,21 +169,25 @@ function ExperienceCalendar() {
       style={{ "--months": count } as React.CSSProperties}
     >
       <div className="calendar-toolbar">
-        <div
-          role="group"
+        <ToggleGroup.Root
+          type="single"
+          value={String(year ?? "all")}
+          onValueChange={(value) => {
+            if (value) setYear(value === "all" ? null : Number(value));
+          }}
           aria-label="Filter experience by year"
           className="year-filters"
         >
           {[null, ...years].map((option) => (
-            <button
+            <ToggleGroup.Item
               key={option ?? "all"}
-              aria-pressed={year === option}
-              onClick={() => setYear(option)}
+              value={String(option ?? "all")}
             >
+              {" "}
               {option ?? "All years"}
-            </button>
+            </ToggleGroup.Item>
           ))}
-        </div>
+        </ToggleGroup.Root>
         <span role="status">
           {roles.length} {roles.length === 1 ? "role" : "roles"}
         </span>

@@ -1,7 +1,10 @@
+import ControlHint from "./ControlHint";
+import { toast } from "sonner";
 import { useState, type ReactNode, type MouseEvent } from "react";
 import { resumeFilename, resumePdfUrl } from "../data/resume";
 
 const ResumeDownload = ({
+  toasterId,
   className,
   children,
   iconOnly = false,
@@ -9,6 +12,7 @@ const ResumeDownload = ({
   filename = resumeFilename,
   documentLabel = "résumé",
 }: {
+  toasterId: string;
   className?: string;
   children: ReactNode;
   iconOnly?: boolean;
@@ -23,6 +27,10 @@ const ResumeDownload = ({
     // Preserve the usual browser behavior for opening a link with modifier keys.
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
       return;
+    if (url === resumePdfUrl) {
+      toast("Résumé download requested", { toasterId });
+      return;
+    }
     event.preventDefault();
     if (downloading) return;
     setDownloading(true);
@@ -42,6 +50,7 @@ const ResumeDownload = ({
       document.body.appendChild(link);
       link.click();
       link.remove();
+      toast.success("Download started", { toasterId });
       setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
     } catch {
       setError(true);
@@ -52,25 +61,28 @@ const ResumeDownload = ({
 
   return (
     <>
-      <a
-        className={className}
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={url === resumePdfUrl ? undefined : download}
-        aria-disabled={downloading}
-        aria-busy={downloading}
-        aria-label={
-          iconOnly
-            ? downloading
-              ? `Downloading ${documentLabel}`
-              : `Download ${documentLabel}`
-            : undefined
-        }
-        title={iconOnly ? `Download ${documentLabel}` : undefined}
-      >
-        {downloading && !iconOnly ? `Downloading ${documentLabel}…` : children}
-      </a>
+      <ControlHint inline>
+        <a
+          className={className}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={download}
+          aria-disabled={downloading}
+          aria-busy={downloading}
+          aria-label={
+            iconOnly
+              ? downloading
+                ? `Downloading ${documentLabel}`
+                : `Download ${documentLabel}`
+              : undefined
+          }
+        >
+          {downloading && !iconOnly
+            ? `Downloading ${documentLabel}…`
+            : children}
+        </a>
+      </ControlHint>
       {error && (
         <span role="alert">
           Download failed. Try again or{" "}

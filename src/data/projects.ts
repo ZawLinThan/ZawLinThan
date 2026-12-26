@@ -57,7 +57,7 @@ export const projects: Project[] = [
     slug: "folio",
     group: "Featured",
     title: "Folio",
-    note: "Live demo down — backend paused. Run it locally via the Frontend/Backend repos.",
+    note: "Live demo down — Railway paused. Run it locally via the Frontend/Backend repos.",
     cardSummary:
       "An AI study assistant that turns lecture notes into answers, quizzes and flashcards.",
     category: "AI / GT WebDev",

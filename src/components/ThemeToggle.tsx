@@ -1,3 +1,4 @@
+import ControlHint from "./ControlHint";
 import { useId, useRef, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
@@ -93,48 +94,56 @@ const ThemeToggle = () => {
   };
 
   return (
-    <button
-      type="button"
-      className="theme-toggle"
-      aria-label={cream ? "Switch to dark mode" : "Switch to light mode"}
-      onClick={toggle}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        aria-hidden="true"
+    <ControlHint>
+      <button
+        type="button"
+        className="theme-toggle"
+        aria-label={cream ? "Switch to dark mode" : "Switch to light mode"}
+        onClick={toggle}
       >
-        <defs>
-          <mask
-            id={maskId}
-            maskUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width="24"
-            height="24"
-            stroke="none"
-          >
-            <rect width="24" height="24" fill="white" />
-            <circle className="moon-cutout" cx="16" cy="8" r="8" fill="black" />
-          </mask>
-        </defs>
-        <circle
-          className="theme-disc"
-          cx="12"
-          cy="12"
-          r="8.5"
-          fill="currentColor"
-          mask={`url(#${maskId})`}
-        />
-        <path
-          className="sun-rays"
-          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
-        />
-      </svg>
-    </button>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <defs>
+            <mask
+              id={maskId}
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="24"
+              height="24"
+              stroke="none"
+            >
+              <rect width="24" height="24" fill="white" />
+              <circle
+                className="moon-cutout"
+                cx="16"
+                cy="8"
+                r="8"
+                fill="black"
+              />
+            </mask>
+          </defs>
+          <circle
+            className="theme-disc"
+            cx="12"
+            cy="12"
+            r="8.5"
+            fill="currentColor"
+            mask={`url(#${maskId})`}
+          />
+          <path
+            className="sun-rays"
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+          />
+        </svg>
+      </button>
+    </ControlHint>
   );
 };
 

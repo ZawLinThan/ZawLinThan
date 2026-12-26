@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import ControlHint from "./ControlHint";
+import { toast } from "sonner";
 import { useInViewMotion } from "../useInViewMotion";
 import ResumeViewer from "./ResumeViewer";
 import ActionIcon from "./ActionIcon";
@@ -6,52 +7,37 @@ import ActionIcon from "./ActionIcon";
 const email = "zthan3@gatech.edu";
 
 function EmailLink() {
-  const [message, setMessage] = useState("");
-  useEffect(() => {
-    if (!message) return;
-    const id = setTimeout(() => setMessage(""), 2600);
-    return () => clearTimeout(id);
-  }, [message]);
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setMessage("Copied");
+      toast.success("Email copied to clipboard", { id: "email" });
     } catch {
-      setMessage("Select the address to copy it.");
+      toast.error("Select the email address to copy it manually.", {
+        id: "email",
+      });
     }
   }
   return (
     <div className="contact-email">
       <a href={"mailto:" + email}>{email}</a>
-      <button
-        onClick={copy}
-        aria-label="Copy email address"
-        title="Copy email address"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width="14"
-          height="14"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {message === "Copied" ? (
-            <path d="M5 12l5 5L20 6" />
-          ) : (
-            <>
-              <rect x="8" y="8" width="13" height="13" rx="3" />
-              <path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2" />
-            </>
-          )}
-        </svg>
-      </button>
-      <span role="status" data-visible={message ? "" : undefined}>
-        {message}
-      </span>
+      <ControlHint>
+        <button onClick={copy} aria-label="Copy email address">
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="8" y="8" width="13" height="13" rx="3" />
+            <path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2" />
+          </svg>
+        </button>
+      </ControlHint>
     </div>
   );
 }
