@@ -9,7 +9,7 @@ export default function Hero() {
   const [showMap, setShowMap] = useState(false);
   const viewer = useRef<HTMLDialogElement>(null);
   return (
-    <section className="intro wrap" aria-labelledby="hero-title">
+    <section id="intro" tabIndex={-1} className="intro wrap" aria-labelledby="hero-title">
       <div>
         <div className="hero-identity">
           <button

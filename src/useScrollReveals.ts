@@ -6,8 +6,15 @@ export function useScrollReveals() {
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     if (!motion.matches || typeof IntersectionObserver === "undefined") return;
 
+    // Modern browsers scrub both directions in CSS. Keep a timed entrance elsewhere.
+    if (
+      CSS.supports("animation-timeline: view(block 80px 0px)") &&
+      CSS.supports("animation-range: cover 0% cover min(24svh, 210px)")
+    )
+      return;
+
     const targets = page.current!.querySelectorAll<HTMLElement>(
-      ".work-list > article, :scope > .block-section:not(#projects)",
+      ".intro > div:first-child > *, .map-panel, .work-list > article, .block-section > :not(.work-list, .career-list), .career-list > li",
     );
     const observer = new IntersectionObserver(
       (entries) => {

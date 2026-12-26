@@ -102,15 +102,6 @@
     --entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   html[data-entrance] {
-    .intro > div:first-child {
-      /* Start as the circle reaches the hero, during the logo fade. */
-      --enter-opacity: 0.35;
-      --rise: 8px;
-      animation: enter 500ms var(--entrance-ease) 300ms backwards;
-    }
-    .intro > div:first-child:focus-within {
-      animation-delay: -500ms;
-    }
     .map-panel .initial-route,
     .map-panel .route-traveler {
       animation: trace-route 1250ms linear 150ms backwards;
@@ -159,21 +150,123 @@
       opacity: 0;
     }
   }
+  @keyframes section-arrive {
+    from {
+      opacity: 0.12;
+      transform-origin: 50% 0;
+      transform: translateY(var(--lift, 46px)) scale(var(--arrival-scale, 0.96));
+      filter: blur(5px);
+    }
+    to {
+      opacity: 1;
+      transform-origin: 50% 0;
+      transform: none;
+      filter: none;
+    }
+  }
+  @keyframes intro-pullback {
+    from {
+      transform: none;
+      opacity: 1;
+      filter: none;
+    }
+    45% {
+      transform: scale(0.84);
+      opacity: 0.94;
+      filter: blur(0.3px);
+    }
+    to {
+      transform: translateY(-28px) scale(0.68);
+      opacity: 0.08;
+      filter: blur(6px);
+    }
+  }
+  @keyframes section-depart {
+    from {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    48% {
+      opacity: 0.86;
+      filter: blur(0.6px);
+    }
+    to {
+      opacity: 0.1;
+      transform: translateY(-36px) scale(0.8);
+      filter: blur(6px);
+    }
+  }
   .reveal-pending:not(:focus-within) {
     opacity: 0;
   }
   .reveal-in:not(:focus-within) {
-    --rise: 16px;
-    animation: enter 500ms var(--entrance-ease) var(--stagger, 0ms) backwards;
+    animation: section-arrive 720ms var(--entrance-ease) var(--stagger, 0ms) backwards;
   }
-  @keyframes enter {
-    from {
-      opacity: var(--enter-opacity, 0);
-      transform: translateY(var(--rise, 12px)) scale(var(--scale, 1));
+  .portfolio .work-list > article {
+    --lift: min(14svh, 120px);
+    --arrival-scale: 0.76;
+  }
+
+  @supports (animation-timeline: view(block 80px 0px)) and
+    (animation-range: cover 0% cover min(24svh, 210px)) {
+    /* Keep anchors fixed. Both intro columns pull back on the same timeline. */
+    .portfolio .intro {
+      view-timeline: --intro block;
+      view-timeline-inset: 0;
     }
-    to {
-      opacity: 1;
-      transform: none;
+    .portfolio .intro > div:first-child > *:not(:focus-within) {
+      --lift: 26px;
+      --arrival-scale: 0.98;
+      animation: section-arrive auto ease-out backwards;
+      animation-timeline: view(block 0px);
+      animation-range: cover 0% cover min(28svh, 220px);
+    }
+    .portfolio .intro > div:not(:focus-within) {
+      --pullback: min(66svh, 495px);
+      transform-origin: center bottom;
+      animation: intro-pullback auto ease-in-out forwards;
+      animation-timeline: --intro;
+      animation-range: cover calc(100% - var(--pullback)) cover calc(100% - 8svh);
+    }
+    @media (min-width: 961px) {
+      .portfolio .intro > div:not(:focus-within) {
+        --pullback: min(76svh, 640px);
+      }
+      .portfolio .intro > div:first-child {
+        transform-origin: right bottom;
+      }
+      .portfolio .map-panel {
+        transform-origin: left bottom;
+      }
+    }
+    .portfolio :is(
+      .work-list > article,
+      .block-section > :not(.work-list, .career-list),
+      .career-list > li
+    ):not(:focus-within) {
+      transform-origin: center bottom;
+      animation: section-arrive auto cubic-bezier(0.32, 0.32, 0.3, 1) backwards,
+        section-depart auto ease-in forwards;
+      animation-timeline: view(block 0px);
+      animation-range: cover 0% cover var(--travel, min(36svh, 320px)),
+        cover calc(100% - var(--departure, min(34svh, 295px))) cover calc(100% - 6svh);
+    }
+    .portfolio :is(.work-title, .block-section > h2, .skills-heading, .career-heading) {
+      --departure: min(20svh, 150px);
+    }
+    .portfolio .career-list > li {
+      --lift: 32px;
+      --arrival-scale: 0.95;
+      --travel: min(30svh, 240px);
+    }
+    .portfolio .work-title {
+      --lift: min(9svh, 72px);
+      --arrival-scale: 0.84;
+      --travel: min(45svh, 375px);
+    }
+    .portfolio .work-list > article {
+      --travel: min(52svh, 460px);
     }
   }
 }
