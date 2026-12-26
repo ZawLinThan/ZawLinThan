@@ -27,6 +27,15 @@
         ],
         "createdAt": "2026-12-20T15:49:08.988Z",
         "reason": "Codex review: the existing portfolio background gradient is unchanged in Git. The user requested preserving the design during animation work."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/pages/AboutPage.css"
+        ],
+        "createdAt": "2026-12-26T22:08:11.524Z",
+        "reason": "Codex review: the contact postcard uses a diagonal red and blue airmail pattern across its top edge, with a full perimeter border, as part of the requested travel scrapbook."
       }
     ]
   }

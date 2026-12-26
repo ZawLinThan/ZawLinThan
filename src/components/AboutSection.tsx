@@ -5,7 +5,9 @@ export default function AboutSection({ children }: { children: ReactNode }) {
   return (
     <section tabIndex={-1} id="about" className="wrap block-section bio-grid">
       <div>
-        <h2>About me</h2>
+        <h2 id="header" tabIndex={-1}>
+          About me
+        </h2>
         <p>
           I’m a Computer Science student at Georgia Tech in Atlanta. I’m
           particularly interested in how software finds useful connections in

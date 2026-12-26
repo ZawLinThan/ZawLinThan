@@ -56,7 +56,6 @@ function useHeaderScroll() {
 }
 
 function SectionNav({ active }: { active: string }) {
-  const { pathname } = useLocation();
   const nav = useRef<HTMLElement>(null);
   const lens = useRef<HTMLSpanElement>(null);
   const glide = useRef<Animation | null>(null);
@@ -139,14 +138,8 @@ function SectionNav({ active }: { active: string }) {
       {sections.map((id) => (
         <Link
           key={id}
-          to={id === "about" ? "/about" : "/#" + id}
-          aria-current={
-            active === id
-              ? id === "about" && pathname === "/about"
-                ? "page"
-                : "location"
-              : undefined
-          }
+          to={id === "about" ? "/#header" : "/#" + id}
+          aria-current={active === id ? "location" : undefined}
           data-highlighted={highlighted === id || undefined}
           onPointerEnter={(event) => {
             if (event.pointerType !== "touch") setPreview(id);
