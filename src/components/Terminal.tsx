@@ -1,6 +1,18 @@
-import { skillGroups, spokenLanguages } from "../data/skills";
+import {
+  resolveSkillQuery,
+  skillGroups,
+  spokenLanguages,
+} from "../data/skills";
 import TerminalBee from "./TerminalBee";
-import { useRef, useState, useLayoutEffect, memo, useCallback } from "react";
+import {
+  type Ref,
+  useImperativeHandle,
+  useRef,
+  useState,
+  useLayoutEffect,
+  memo,
+  useCallback,
+} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { projects } from "../data/projects";
 import { resumePdfUrl } from "../data/resume";
@@ -92,9 +104,11 @@ function parseCommand(command: string) {
   return { verb, query, project };
 }
 function searchProjects(query: string) {
+  const term = resolveSkillQuery(query);
+  if (term === "c") return projects.filter((p) => p.stack.includes("C"));
   return projects.filter((p) =>
     [p.slug, p.title, p.category, p.summary, ...p.stack].some((t) =>
-      t.toLowerCase().includes(query),
+      t.toLowerCase().includes(term),
     ),
   );
 }
@@ -186,7 +200,7 @@ const Output = memo(function Output({
     case "find":
     case "projects": {
       if (verb === "find" && !query)
-        return "Try find python, find graphs or find react.";
+        return "Try find ts, find graphs or find react.";
       const matches = searchProjects(query);
       if (!matches.length)
         return (
@@ -276,7 +290,13 @@ const Output = memo(function Output({
       );
   }
 });
-export default function Terminal() {
+export interface TerminalHandle {
+  prefillSkillSearch: (name: string) => void;
+}
+
+export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const shell = useRef<HTMLDivElement>(null);
   const [history, setHistory] = useState<string[]>([]);
@@ -326,8 +346,21 @@ export default function Terminal() {
     },
     [history, navigate],
   );
+  useImperativeHandle(
+    ref,
+    () => ({
+      prefillSkillSearch(name) {
+        setInput(normalize(`find ${name}`));
+        setCursor(history.length);
+        inputRef.current?.focus({ preventScroll: true });
+        panelRef.current?.scrollIntoView({ block: "center" });
+      },
+    }),
+    [history.length],
+  );
   return (
     <div
+      ref={panelRef}
       className="console-panel"
       data-reaction={reaction}
       onPointerMove={(event) => {
@@ -385,6 +418,7 @@ export default function Terminal() {
       >
         <b>❯</b>
         <input
+          ref={inputRef}
           id="terminal"
           aria-label="Terminal command"
           autoCapitalize="off"

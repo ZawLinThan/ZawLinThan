@@ -1165,6 +1165,11 @@ html:has(.portrait-viewer[open]) {
   padding: 0;
   list-style: none;
 }
+button.skill-tile {
+  width: 100%;
+  color: inherit;
+  text-align: left;
+}
 .skill-tile {
   display: flex;
   align-items: center;
@@ -1190,8 +1195,8 @@ html:has(.portrait-viewer[open]) {
     margin: -4.5px -5px;
     font-size: 0;
   }
-  .skill-tiles .skill-tile {
-    display: inline-flex;
+  .skill-tiles > li {
+    display: inline-block;
     vertical-align: middle;
     margin: 4.5px 5px;
     white-space: nowrap;
@@ -1798,6 +1803,16 @@ html:has(.portrait-viewer[open]) {
   min-width: 0;
   color: var(--muted);
   line-height: 1.65;
+}
+.skill-name {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: inherit;
+}
+.skill-name:is(:hover, :focus-visible) {
+  color: var(--accent-text);
+  text-decoration: underline;
 }
 .skills-toggle {
   background: none;

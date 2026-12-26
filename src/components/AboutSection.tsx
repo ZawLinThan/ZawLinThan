@@ -1,5 +1,6 @@
-import Terminal from "./Terminal";
-export default function AboutSection() {
+import type { ReactNode } from "react";
+
+export default function AboutSection({ children }: { children: ReactNode }) {
   return (
     <section tabIndex={-1} id="about" className="wrap block-section bio-grid">
       <div>
@@ -18,7 +19,7 @@ export default function AboutSection() {
           that make those connections fast enough to use.
         </p>
       </div>
-      <Terminal />
+      {children}
     </section>
   );
 }

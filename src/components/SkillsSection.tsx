@@ -17,7 +17,11 @@ function subscribeToMobile(onChange: () => void) {
   return () => mobile.removeEventListener("change", onChange);
 }
 
-export default function SkillsSection() {
+export default function SkillsSection({
+  onFind,
+}: {
+  onFind: (name: string) => void;
+}) {
   const isMobile = useSyncExternalStore(
     subscribeToMobile,
     () => mobile.matches,
@@ -102,6 +106,7 @@ export default function SkillsSection() {
           <SkillCategory
             key={group.title}
             {...group}
+            onFind={onFind}
             stack={stack}
             showAll={showAll}
             onShowAll={toggleStacks}

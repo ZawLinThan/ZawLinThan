@@ -27,12 +27,14 @@ const SkillCategory = ({
   skills,
   stack,
   showAll,
+  onFind,
   onShowAll,
 }: {
   title: string;
   skills: Skill[];
   stack: ReadonlySet<string>;
   showAll: boolean;
+  onFind: (name: string) => void;
   onShowAll: () => void;
 }) => {
   const preview = skills.filter((skill) => core.has(skill.name));
@@ -45,6 +47,7 @@ const SkillCategory = ({
             <SkillTile
               key={skill.name}
               skill={skill}
+              onFind={onFind}
               highlighted={stack.has(skill.name.toLowerCase())}
             />
           ))}
@@ -52,7 +55,15 @@ const SkillCategory = ({
       ) : (
         <div className="skill-list">
           {preview.map((skill) => (
-            <span key={skill.name}>{skill.name}</span>
+            <button
+              key={skill.name}
+              type="button"
+              className="skill-name"
+              aria-label={`Find projects using ${skill.name}`}
+              onClick={() => onFind(skill.name)}
+            >
+              {skill.name}
+            </button>
           ))}
           {preview.length < skills.length && (
             <button

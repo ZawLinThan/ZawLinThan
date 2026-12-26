@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import Terminal, { type TerminalHandle } from "../components/Terminal";
 import ProjectImage from "../components/ProjectImage";
 import { CampusMapDefinitions } from "../components/CampusDemo";
 import { useScrollReveals } from "../useScrollReveals";
@@ -36,6 +38,7 @@ const featured = [
 ];
 
 export default function HomePage() {
+  const terminal = useRef<TerminalHandle>(null);
   const page = useScrollReveals();
   return (
     <div className="portfolio" ref={page}>
@@ -93,8 +96,12 @@ export default function HomePage() {
         </div>
       </section>
       <ExperienceSection />
-      <SkillsSection />
-      <AboutSection />
+      <SkillsSection
+        onFind={(name) => terminal.current?.prefillSkillSearch(name)}
+      />
+      <AboutSection>
+        <Terminal ref={terminal} />
+      </AboutSection>
       <EducationSection />
       <HonorsSection />
       <ContactSection />
