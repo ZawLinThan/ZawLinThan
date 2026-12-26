@@ -178,31 +178,27 @@
   border-radius: 12px;
   background: var(--surface);
 }
-.gt-pickers label {
+.gt-endpoint {
   display: flex;
   gap: 6px;
   align-items: center;
   min-width: 0;
 }
-.gt-pickers span {
+.gt-endpoint > span {
   color: var(--gt-endpoint, var(--accent));
   font: 700 0.78rem var(--mono);
 }
-.gt-pickers select {
+.gt-endpoint .dropdown {
   background: transparent;
   border: none;
-  color: var(--ink);
   font: 600 0.89rem var(--display);
   height: 36px;
   min-width: 0;
   width: 100%;
-  text-overflow: ellipsis;
-  cursor: pointer;
+  padding: 0 4px;
+  gap: 6px;
 }
-.gt-pickers option {
-  background: var(--surface);
-}
-.gt-pickers button,
+.gt-pickers > button,
 .gt-controls button {
   display: grid;
   place-items: center;
@@ -215,7 +211,7 @@
   font: 500 20px var(--display);
   border-radius: 7px;
 }
-.gt-pickers button:hover,
+.gt-pickers > button:hover,
 .gt-controls button:hover {
   color: var(--accent);
   background: var(--accent-surface);
@@ -458,10 +454,10 @@
     row-gap: 0;
     align-items: center;
   }
-  .gt-pickers label:first-child {
+  .gt-endpoint:first-child {
     border-bottom: 1px solid var(--border);
   }
-  .gt-pickers button {
+  .gt-pickers > button {
     grid-column: 2;
     grid-row: 1/3;
     transform: rotate(90deg);

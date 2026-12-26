@@ -1,3 +1,4 @@
+import Dropdown from "./Dropdown";
 import ActionIcon from "./ActionIcon";
 import Arrow from "./Arrow";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -7,6 +8,7 @@ import { walk, paths, points, stops, kinds, type Kind } from "../data/walking";
 
 import { consolidate, type Wire } from "../data/campus";
 
+const stopOptions = stops.map(({ name }, i) => ({ value: String(i), label: name }));
 const sites = stops.map((stop) => points[stop.doors[0]]);
 // Simulate straight cable spans between mapped entrances. Include each
 // site's three nearest neighbours plus any links needed for connectivity.
@@ -483,20 +485,15 @@ function WalkingMap({ detail }: { detail: boolean }) {
   }
   function picker(start: boolean) {
     return (
-      <label>
+      <div className="gt-endpoint">
         <span aria-hidden="true">{start ? "A" : "B"}</span>
-        <select
-          aria-label={start ? "From" : "To"}
-          value={start ? from : to}
-          onChange={(e) => choose(Number(e.target.value), start)}
-        >
-          {stops.map(({ name }, i) => (
-            <option key={name} value={i}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+        <Dropdown
+          label={start ? "From" : "To"}
+          value={String(start ? from : to)}
+          options={stopOptions}
+          onValueChange={(value) => choose(Number(value), start)}
+        />
+      </div>
     );
   }
   return (

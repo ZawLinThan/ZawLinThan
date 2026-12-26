@@ -1094,42 +1094,93 @@ html:has(.portrait-viewer[open]) {
 .skills-heading {
   justify-content: space-between;
 }
+.skills-heading .skills-hint {
+  display: flex;
+  gap: 0.6em;
+  text-wrap: balance;
+  margin: 6px 0 0;
+  font: 13px/1.5 var(--mono);
+  color: var(--muted);
+}
+.skills-hint span {
+  color: var(--accent-text);
+}
 .skills-project {
   font-size: 0.88rem;
   color: var(--muted);
   min-width: 0;
 }
-.skills-project select {
+.skills-project .dropdown {
+  width: 242px;
+}
+.dropdown {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font: inherit;
   font-weight: 600;
-  max-width: 100%;
-  width: 242px;
   padding: 9px 12px;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border);
   border-radius: 9px;
   cursor: pointer;
+}
+.dropdown > span {
+  overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dropdown .project-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transform: rotate(90deg);
+  color: var(--muted);
+}
+.dropdown[data-state="open"] .project-chevron {
+  transform: rotate(-90deg);
+}
+.dropdown:is(:hover, [data-state="open"]) {
+  border-color: var(--control-border);
+}
+.dropdown-menu {
+  z-index: 100;
+  width: max-content;
+  min-width: var(--radix-select-trigger-width);
+  max-width: var(--radix-select-content-available-width);
+  max-height: min(22rem, var(--radix-select-content-available-height));
+  padding: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  font-size: 0.88rem;
+}
+.dropdown-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.dropdown-option[data-state="checked"] {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.dropdown-option[data-highlighted] {
+  outline: none;
+  background: var(--surface-soft);
 }
 
 .skills-count {
   white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
-.skills-project button {
-  padding: 0;
-  background: none;
-  border: 0;
-  font: inherit;
-  cursor: pointer;
-}
-.skills-project button:hover {
-  text-decoration: underline;
-}
-.skills-project button,
 .skills-project a {
   color: var(--accent);
   font-weight: 600;
@@ -1169,6 +1220,12 @@ button.skill-tile {
   width: 100%;
   color: inherit;
   text-align: left;
+  transition:
+    background-color 160ms,
+    border-color 160ms,
+    opacity 160ms,
+    filter 160ms,
+    transform 160ms;
 }
 .skill-tile {
   display: flex;
@@ -1182,11 +1239,6 @@ button.skill-tile {
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.25;
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    opacity 220ms ease,
-    filter 220ms ease;
 }
 @media (min-width: 601px) {
   .skill-tiles {
@@ -1215,10 +1267,9 @@ button.skill-tile {
   width: 21px;
   height: 21px;
   object-fit: contain;
-  transition: transform 0.2s;
 }
 
-.skill-categories[data-filtered] .skill-tile:not([data-highlighted]) {
+[data-filtered] button.skill-tile:where(:not([data-highlighted])) {
   opacity: 0.55;
   filter: grayscale(0.85);
 }
@@ -1276,12 +1327,28 @@ button.skill-tile {
     }
   }
 }
+button.skill-tile:is(:focus-visible, :active) {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  opacity: 1;
+  filter: none;
+}
 @media (hover: hover) {
-  .skill-tile:hover {
-    border-color: var(--control-border);
+  button.skill-tile:hover {
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    opacity: 1;
+    filter: none;
   }
-  .skill-tile:hover img {
-    transform: scale(1.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  button.skill-tile:focus-visible:not(:active) {
+    transform: translateY(-2px);
+  }
+  @media (hover: hover) {
+    button.skill-tile:hover:not(:active) {
+      transform: translateY(-2px);
+    }
   }
 }
 .spoken {
@@ -1332,9 +1399,14 @@ button.skill-tile {
   }
   .skills-project {
     gap: 8px 12px;
+    width: 100%;
+    flex-wrap: nowrap;
   }
-  .skills-project select,
-  .skills-project label {
+  .skills-project[data-selected] .dropdown {
+    flex: 1;
+    min-width: 0;
+  }
+  .skills-project .dropdown {
     width: 100%;
   }
   .skill-tiles {
@@ -1810,7 +1882,10 @@ button.skill-tile {
   padding: 6px 0;
   color: inherit;
 }
-.skill-name:is(:hover, :focus-visible) {
+button.skill-name:focus-visible {
+  outline-offset: 0;
+}
+button.skill-name:is(:hover, :focus-visible, :active) {
   color: var(--accent-text);
   text-decoration: underline;
 }
