@@ -333,8 +333,8 @@
   top: 11%;
   left: -17%;
   transform: rotate(-12deg);
-  display: flex;
-  align-items: center;
+  display: grid;
+  place-items: center;
   border-radius: 25px;
   background: var(--surface);
   color: var(--accent-text);
@@ -354,23 +354,15 @@
   clip-path: polygon(0 0, 80% 0, 100% 100%);
 }
 .about-greeting > span {
-  display: grid;
-  place-items: center;
-  gap: 8px;
+  grid-area: 1 / 1;
 }
-.about-greeting > span > span {
-  grid-area: 1 / 2;
-}
-.about-greeting > span > span[aria-hidden="true"] {
+.about-greeting > span[aria-hidden="true"] {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .about-greeting > span > span {
+  .about-greeting > span {
     transition: opacity 550ms cubic-bezier(0.37, 0, 0.63, 1);
   }
-}
-.about-greeting > span > svg {
-  transform: rotate(7deg);
 }
 .about-greeting [lang] svg {
   display: block;

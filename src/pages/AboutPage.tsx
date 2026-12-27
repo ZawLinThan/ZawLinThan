@@ -58,34 +58,19 @@ function Greeting() {
 
   return (
     <div className="about-greeting">
-      <span>
-        <svg
-          width="16"
-          height="16"
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <ellipse cx="12" cy="12" rx="4" ry="10" />
-          <path d="M2 12h20" />
-        </svg>
-        {greetings.map(({ lang, text, language }, i) => (
-          <span key={lang} aria-hidden={i !== index}>
-            <span lang={lang}>
-              {lang === "en" ? text : (
-                <>
-                  <span className="about-sr">{text}</span>
-                  <GreetingInk lang={lang} />
-                </>
-              )}
-            </span>
-            <span className="about-sr"> in {language}</span>
+      {greetings.map(({ lang, text, language }, i) => (
+        <span key={lang} aria-hidden={i !== index}>
+          <span lang={lang}>
+            {lang === "en" ? text : (
+              <>
+                <span className="about-sr">{text}</span>
+                <GreetingInk lang={lang} />
+              </>
+            )}
           </span>
-        ))}
-      </span>
+          <span className="about-sr"> in {language}</span>
+        </span>
+      ))}
     </div>
   );
 }
