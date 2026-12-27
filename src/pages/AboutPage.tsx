@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { stops } from "../data/journeyStops";
 import JourneyArt from "./JourneyArt";
 import { Link } from "react-router-dom";
@@ -175,7 +175,131 @@ function Journey() {
   );
 }
 
+// Keep the finished card in normal flow. Only the intro moves during the
+// short stretch of native scroll reserved below it.
+function usePortraitMorph() {
+  const ref = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const intro = ref.current!;
+    const card = intro.querySelector("figure")!;
+    const route = intro.querySelector<SVGPathElement>("#about-flight-route")!;
+    const plane = intro.querySelector<SVGGElement>(".about-airplane")!;
+    const length = route.getTotalLength();
+    const motion = matchMedia(
+      "(width > 760px) and (prefers-reduced-motion: no-preference)",
+    );
+    let distance = 0;
+    let target = 0;
+    let progress = 0;
+    let velocity = 0;
+    let frame = 0;
+    let previousTime = 0;
+
+    function render() {
+      // Keep moving into the last part of the scroll. The spring eases the landing.
+      const eased = progress * progress * (2 - progress);
+      // Sample the painted curve itself. Look a little ahead and behind the
+      // plane so its heading changes smoothly through the bends.
+      const along = length * eased;
+      const point = route.getPointAtLength(along);
+      const before = route.getPointAtLength(along - 12);
+      const after = route.getPointAtLength(along + 12);
+      const angle = Math.atan2(after.y - before.y, after.x - before.x);
+      plane.style.transform = `translate(${point.x}px, ${point.y}px) rotate(${angle}rad)`;
+
+      intro.style.setProperty("--open", String(1 - eased));
+    }
+
+    function animate(now: number) {
+      // Critically damped motion keeps wheel steps continuous at any refresh rate.
+      const dt = Math.min(0.05, Math.max(0, now - previousTime) / 1000);
+      previousTime = now;
+      // Give a large wheel step a longer approach without resetting velocity.
+      const rate = 32 / (1 + 2 * Math.abs(progress - target));
+      const decay = Math.exp(-rate * dt);
+      const delta = progress - target;
+      const slope = velocity + rate * delta;
+      progress = target + (delta + slope * dt) * decay;
+      velocity = (velocity - rate * slope * dt) * decay;
+
+      if (Math.abs(progress - target) < 0.0001 && Math.abs(velocity) < 0.005) {
+        progress = target;
+        velocity = 0;
+        frame = 0;
+      } else {
+        frame = requestAnimationFrame(animate);
+      }
+      render();
+    }
+
+    function update() {
+      const travel = Math.max(0, Math.min(distance, scrollY));
+      if (target === travel / distance) return;
+      target = travel / distance;
+      // Keep the header aligned with native scroll, smoothing only its contents.
+      intro.style.setProperty("--travel", `${travel}px`);
+      if (!frame) {
+        previousTime = performance.now();
+        frame = requestAnimationFrame(animate);
+      }
+    }
+
+    function stop() {
+      window.removeEventListener("scroll", update);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      velocity = 0;
+    }
+
+    function measure() {
+      stop();
+      delete intro.dataset.morph;
+      plane.style.removeProperty("transform");
+      if (!motion.matches) return;
+
+      // Leave room for the tilted card and rays in the right gutter.
+      const bounds = intro.getBoundingClientRect();
+      const gutter = document.documentElement.clientWidth - bounds.right;
+      const height = innerHeight - (bounds.top + scrollY);
+      const growth = Math.min(
+        0.39,
+        (height - card.offsetHeight - 70) / card.offsetHeight,
+        Math.max(0.1, (gutter - 24) / card.offsetWidth),
+      );
+      if (growth < 0.04) return;
+
+      const drop = Math.min(125, (height - card.offsetHeight) * 0.38);
+      const extraWidth = growth * card.offsetWidth;
+      const shift = Math.min(extraWidth * 0.38, gutter - extraWidth * 0.6 - 14);
+      distance = Math.round(drop * 5);
+      intro.dataset.morph = "";
+      intro.style.setProperty("--distance", `${distance}px`);
+      intro.style.setProperty("--growth", String(growth));
+      intro.style.setProperty("--shift", `${shift}px`);
+      intro.style.setProperty("--drop", `${drop}px`);
+      target = Math.max(0, Math.min(1, scrollY / distance));
+      progress = target;
+      intro.style.setProperty("--travel", `${progress * distance}px`);
+      render();
+      window.addEventListener("scroll", update, { passive: true });
+    }
+
+    measure();
+    window.addEventListener("resize", measure);
+    motion.addEventListener("change", measure);
+    return () => {
+      window.removeEventListener("resize", measure);
+      motion.removeEventListener("change", measure);
+      stop();
+    };
+  }, []);
+
+  return ref;
+}
+
 export default function AboutPage() {
+  const intro = usePortraitMorph();
   return (
     <article className="wrap page about-page" aria-labelledby="about-heading">
       <PageMeta
@@ -184,28 +308,52 @@ export default function AboutPage() {
       />
 
       <Link className="back-link" to="/#about">
-        <ActionIcon name="previous" /> Back to home
+        <ActionIcon name="previous" /> Back
       </Link>
-      <header className="about-intro">
-        <div>
+      <header className="about-intro" ref={intro}>
+        <div className="about-introduction">
           <h1 id="about-heading">
-            Hi, I’m{" "}
             <span>
               Zaw
               <svg aria-hidden="true" viewBox="0 0 160 15" fill="currentColor">
                 <path d="M2 11Q63 -5 153 4Q166 7 154 9Q83 4 6 15Q0 15 2 11Z" />
               </svg>
-            </span>
-            .
+            </span>{" "}
+            Lin Than
           </h1>
           <p className="about-lead">
-            I’m a Computer Science student at <strong>Georgia Tech</strong> in
-            Atlanta, focusing on Artificial Intelligence and Information
-            Internetworks. I build full-stack apps and AI tools to help people
-            learn.
+            Hi! I'm Zaw Lin Than — Zaw is fine, and considerably easier to fit on a name tag.
+            I grew up in Myanmar, earned my associate degree at Santa Monica College, and now study Computer Science at <a className="about-inline-link" href="https://www.gatech.edu/">Georgia Tech</a>.
           </p>
-          <div className="about-cta-row">
-          </div>
+          <p className="about-lead">
+            My focuses are now on Artificial Intelligence and Information Internetworks. Each move taught me something new about starting over, and it's why I like building software that helps people find their footing a little faster.
+          </p>
+          <svg
+            className="about-flight"
+            viewBox="0 0 860 146"
+            aria-hidden="true"
+            fill="none"
+          >
+            <path
+              id="about-flight-route"
+              d="M244.65 94.35 C294.97 79.16 341.36 60.53 390 73 C507 103 527 145 627 95 C710 54 800 56 860 -30"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray="10 12"
+            />
+            <g className="about-airplane" transform="translate(244.65 94.35) rotate(-16.8)">
+              <path
+                transform="scale(0.75)"
+                stroke="var(--background)"
+                strokeWidth="16"
+                strokeLinejoin="round"
+                paintOrder="stroke"
+                fill="currentColor"
+                d="M43 0 Q42-5 29-5 H12 L-10-39 H-18 L-9-5 L-29-3 L-38-14 H-43 L-39 0 L-43 14 H-38 L-29 3 L-9 5 L-18 39 H-10 L12 5 H29 Q42 5 43 0"
+              />
+            </g>
+          </svg>
         </div>
         <figure className="about-portrait">
           <img
@@ -306,20 +454,6 @@ export default function AboutPage() {
       <section className="about-section" aria-labelledby="about-outside">
         <div>
           <h2 id="about-outside">Outside code</h2>
-          <svg
-            className="about-interests"
-            viewBox="0 0 156 42"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 6h24v17H14l-7 6v-6H4ZM10 12h12m-12 5h8m15-2h5v17h-4v6l-8-6h-7v-4" />
-            <path d="M62 25v-4a16 16 0 0 1 32 0v4m-32 0q0-4 7-4v14q-7 0-7-5zm32 0q0-4-7-4v14q7 0 7-5z" />
-            <path d="M118 8q10-2 17 4 7-6 17-4v24q-10-2-17 4-7-6-17-4zM135 12v24m-12-20 7 2m-7 5 7 2m10-7 7-2m-7 9 7-2" />
-          </svg>
         </div>
         <p>
           I speak Burmese natively, and English and Mandarin proficiently —

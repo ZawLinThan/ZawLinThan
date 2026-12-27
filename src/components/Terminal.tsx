@@ -373,7 +373,7 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
         setEditing(false);
         setInput(normalize(`find ${name}`));
         setCursor(history.length);
-        inputRef.current?.focus({ preventScroll: true });
+        inputRef.current?.blur();
         panelRef.current?.scrollIntoView({ block: "center" });
       },
     }),

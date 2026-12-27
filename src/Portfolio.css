@@ -863,7 +863,7 @@ html:has(.portrait-viewer[open]) {
   .portfolio-nav {
     flex-wrap: wrap;
     gap: 6px;
-    padding-block: 9px;
+    padding-block: 12px;
   }
   .portfolio-nav nav {
     order: 3;
@@ -873,6 +873,11 @@ html:has(.portrait-viewer[open]) {
   }
   html {
     scroll-padding-top: 120px;
+  }
+}
+@media (640px < width <= 960px) {
+  .portfolio-nav {
+    padding-inline: 12px;
   }
 }
 @media (max-width: 640px) {
@@ -1566,6 +1571,9 @@ button.skill-tile:is(:focus-visible, :active) {
     font-size: clamp(12.5px, 3.6vw, 14px);
     gap: 2px;
   }
+  .portfolio-nav .nav-lens {
+    --inset: 3px;
+  }
   .portfolio-nav nav a {
     padding-inline: 4px;
     padding-block: 8px;
@@ -1701,12 +1709,10 @@ button.skill-tile:is(:focus-visible, :active) {
     }
   }
 }
-@media (width > 960px) {
-  .site-header-shell[data-scrolled]:has(+ main .portfolio)::before {
-    inset-inline: calc(var(--header-inset) + 28px);
-    bottom: 4px;
-    border-radius: 2px;
-  }
+.site-header-shell[data-scrolled]:has(+ main .portfolio)::before {
+  inset-inline: calc(var(--header-inset) + var(--header-radius));
+  bottom: var(--header-bottom);
+  border-radius: 2px;
 }
 @keyframes reading-progress {
   from {

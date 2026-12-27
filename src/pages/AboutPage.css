@@ -1,3 +1,12 @@
+.site-header-shell:has(+ main .about-page) {
+  background: var(--background);
+}
+.site-header-shell[data-scrolled]:has(+ main .about-page)::after {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .about-page {
   max-width: 1040px;
   padding-top: 16px;
@@ -35,29 +44,35 @@
   background: currentColor;
 }
 .about-intro h1 {
-  margin: 16px 0 28px;
+  margin: 16px 0 32px;
   font-size: clamp(3rem, 6.4vw, 5.5rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.06em;
 }
 .about-intro h1 span {
+  display: inline-block;
   position: relative;
 }
 .about-intro h1 svg {
   position: absolute;
   width: 106%;
-  bottom: 0;
+  top: 95%;
   left: -2%;
   color: var(--accent);
 }
 .about-lead {
   max-width: 49ch;
-  font-size: clamp(1.08rem, 1.6vw, 1.27rem);
-  line-height: 1.6;
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  line-height: 1.55;
+  text-wrap: pretty;
   color: var(--muted);
 }
+.about-lead + .about-lead {
+  margin-top: 0.75em;
+}
 .about-lead strong {
+  white-space: nowrap;
   color: var(--ink);
   font-weight: 600;
 }
@@ -66,7 +81,8 @@
   margin: 0;
   transform: rotate(4deg);
   padding: 12px 12px 0;
-  background: var(--surface);
+  background: white;
+  color: #1d1d1f;
   border-radius: 12px;
   box-shadow:
     0 2px 5px var(--shadow),
@@ -84,12 +100,13 @@
   justify-content: center;
   gap: 7px;
   padding-block: 16px;
-  padding-inline-start: max(15%, 40px);
+  padding-inline-start: max(19%, 44px);
   text-align: center;
   text-wrap: balance;
-  font: 500 0.86rem/1.4 var(--mono);
+  font: 500 clamp(0.75rem, 1.06vw, 0.86rem)/1.4 var(--mono);
 }
 .about-portrait figcaption svg {
+  color: #0066cc;
   flex-shrink: 0;
 }
 .about-portrait svg {
@@ -97,14 +114,19 @@
 }
 .about-rays {
   position: absolute;
-  width: 19%;
-  top: -10%;
-  right: -12%;
+  width: 15%;
+  bottom: calc(100% + 4px);
+  right: -7%;
+}
+@media (760px < width <= 1400px) {
+  .about-rays {
+    right: -3%;
+  }
 }
 .about-section {
   display: grid;
-  grid-template-columns: 30% minmax(0, 1fr);
-  gap: 4%;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 6%;
   padding-block: clamp(36px, 5vw, 60px);
   border-top: 1px solid var(--border);
 }
@@ -217,8 +239,8 @@
 @media (max-width: 760px) {
   .about-intro {
     grid-template-columns: 1fr;
-    gap: 36px;
-    padding-right: 0;
+    gap: 28px;
+    padding: 0 0 40px;
   }
   .about-portrait {
     width: min(65%, 240px);
@@ -247,7 +269,7 @@
   }
   .about-intro h1 {
     font-size: clamp(2.8rem, 12vw, 4rem);
-    margin: 12px 0 20px;
+    margin: 8px 0 20px;
   }
 }
 @media (max-width: 400px) {
@@ -264,7 +286,7 @@
 .about-intro::before {
   content: "";
   position: absolute;
-  inset: -6% -2% 8% 52%;
+  inset: -6% -2% 8% 56%;
   z-index: -1;
   background: radial-gradient(circle, var(--accent) 1.3px, transparent 1.6px) 0
     0/16px 16px;
@@ -606,7 +628,8 @@
 }
 @media (max-width: 760px) {
   .about-intro::before {
-    inset: 44% 0 0;
+    inset: auto 0 0;
+    height: 365px;
   }
   .about-seal {
     width: 72px;
@@ -653,5 +676,76 @@
     border-left: 0;
     border-top: 1px solid var(--border);
     padding: 20px 0 0;
+  }
+}
+
+.about-introduction {
+  position: relative;
+  padding-bottom: 30px;
+}
+.about-flight {
+  position: absolute;
+  top: 100%;
+  right: -10%;
+  width: 145%;
+  color: var(--accent);
+  pointer-events: none;
+}
+@media (width > 760px) {
+  .about-lead {
+    max-width: min(49ch, 94%);
+  }
+  .about-introduction {
+    translate: 0 -4px;
+  }
+  .about-journey {
+    padding-top: 32px;
+  }
+  .about-intro:not([data-morph]) .about-flight {
+    top: calc(100% - 28px);
+    width: 106%;
+    right: 0;
+  }
+}
+@media (width > 760px) and (prefers-reduced-motion: no-preference) {
+  .about-intro[data-morph] {
+    /* If scrolling outruns the landing, let the hero move up with the page
+       instead of holding the oversized card over the journey divider. */
+    --lift: calc(var(--drop) * var(--open));
+    --arc: calc(var(--lift) * (1 - var(--open)));
+    --card-lift: calc(var(--lift) * min(0.72, var(--growth) * 3));
+    --clearance: calc(var(--lift) + var(--arc) + 70px * var(--open));
+    padding-bottom: 48px;
+    margin-bottom: var(--distance);
+    translate: 0 min(var(--travel), var(--distance) - var(--clearance));
+  }
+  .about-intro[data-morph] .about-flight {
+    overflow: visible;
+    /* Keep the route aligned with the moving stamp independently of the copy. */
+    translate: 0 calc(var(--arc) + var(--card-lift) * 0.72 - clamp(68px, 8vw, 82px));
+    opacity: clamp(0, var(--open) * 10, 1);
+  }
+  .about-intro[data-morph] #about-flight-route {
+    opacity: calc(0.4 + 0.6 * var(--open));
+  }
+  .about-intro[data-morph]::before {
+    opacity: calc(0.42 - 0.24 * var(--open));
+  }
+  .about-intro[data-morph] .about-portrait {
+    transform:
+      translate(calc(var(--shift) * var(--open)), var(--card-lift))
+      rotate(calc(4deg + 2deg * var(--open)))
+      scale(calc(1 + var(--growth) * var(--open)));
+  }
+  .about-intro[data-morph] .about-seal {
+    translate: calc(10% * var(--open)) calc(11% * var(--open));
+  }
+}
+@media (width <= 760px) {
+  .about-flight {
+    display: none;
+  }
+  .about-introduction {
+    padding-bottom: 0;
   }
 }
