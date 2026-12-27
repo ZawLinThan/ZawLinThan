@@ -8,6 +8,7 @@ import {
 import TerminalBee from "./TerminalBee";
 import {
   type Ref,
+  useEffect,
   useImperativeHandle,
   useRef,
   useState,
@@ -312,6 +313,16 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
   const shell = useRef<HTMLDivElement>(null);
   const [history, setHistory] = useState<string[]>([]);
   const [input, setInput] = useState("");
+  const [skillPrefilled, setSkillPrefilled] = useState(false);
+  useEffect(() => {
+    if (!skillPrefilled) return;
+    function dismissHighlight(event: MouseEvent) {
+      if (event.target !== inputRef.current) setSkillPrefilled(false);
+    }
+    // Capture before a skill's click handler applies a new prefill.
+    document.addEventListener("click", dismissHighlight, true);
+    return () => document.removeEventListener("click", dismissHighlight, true);
+  }, [skillPrefilled]);
   const [cursor, setCursor] = useState(0);
   const draft = useRef("");
   const cleared = history.lastIndexOf("clear");
@@ -346,6 +357,7 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
     (raw: string) => {
       const key = normalize(raw);
       if (!key) return;
+      setSkillPrefilled(false);
       setEditing(false);
       reactToCommand(mood(key));
       const next = [...history, key].slice(-50);
@@ -370,6 +382,7 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
     ref,
     () => ({
       prefillSkillSearch(name) {
+        setSkillPrefilled(true);
         setEditing(false);
         setInput(normalize(`find ${name}`));
         setCursor(history.length);
@@ -457,6 +470,8 @@ export default function Terminal({ ref }: { ref: Ref<TerminalHandle> }) {
           >
             <input
               ref={inputRef}
+              data-skill-prefilled={skillPrefilled || undefined}
+              onFocus={() => setSkillPrefilled(false)}
               aria-expanded={expanded}
               onBlur={() => setEditing(false)}
               aria-label="Terminal command"

@@ -1817,7 +1817,8 @@ button.skill-tile:is(:focus-visible, :active) {
 }
 .console-panel button:focus-visible,
 .console-panel a:focus-visible,
-.console-panel input:focus-visible {
+.console-panel input:focus-visible,
+.console-panel input[data-skill-prefilled] {
   outline: 2px solid #e4c47c;
   outline-offset: 1px;
 }
