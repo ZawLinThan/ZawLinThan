@@ -48,16 +48,17 @@ function GreetingInk({ lang }: { lang: "my" | "zh-Hans" }) {
 
 function Greeting() {
   const [index, setIndex] = useState(0);
-  const { lang, text, language } = greetings[index];
-  const next = (index + 1) % greetings.length;
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % greetings.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
-    <button
-      type="button"
-      className="about-greeting"
-      onClick={() => setIndex(next)}
-      title={`Say hello in ${greetings[next].language}`}
-    >
-      <span aria-live="polite" aria-atomic="true">
+    <div className="about-greeting">
+      <span>
         <svg
           width="16"
           height="16"
@@ -71,20 +72,21 @@ function Greeting() {
           <ellipse cx="12" cy="12" rx="4" ry="10" />
           <path d="M2 12h20" />
         </svg>
-        <span lang={lang}>
-          {lang === "en" ? text : (
-            <>
-              <span className="about-sr">{text}</span>
-              <GreetingInk lang={lang} />
-            </>
-          )}
-        </span>
-        <span className="about-sr">
-          {" "}
-          in {language}. Switch to {greetings[next].language}
-        </span>
+        {greetings.map(({ lang, text, language }, i) => (
+          <span key={lang} aria-hidden={i !== index}>
+            <span lang={lang}>
+              {lang === "en" ? text : (
+                <>
+                  <span className="about-sr">{text}</span>
+                  <GreetingInk lang={lang} />
+                </>
+              )}
+            </span>
+            <span className="about-sr"> in {language}</span>
+          </span>
+        ))}
       </span>
-    </button>
+    </div>
   );
 }
 
