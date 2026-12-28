@@ -5,7 +5,7 @@ import { createElement } from "react";
 import { MemoryRouter } from "react-router-dom";
 
 const server = await createServer({
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, ws: false },
   appType: "custom",
 });
 try {
@@ -22,11 +22,17 @@ try {
   for (const [path, title] of [
     ["/", "Zaw Lin Than"],
     ["/about", "About"],
-    ["/projects", "Things I’ve built."],
-    ["/experience", "Experience"],
-    ["/contact", "Contact"],
+    ["/projects", "Projects"],
   ]) {
-    assert.ok(render(path).includes(title), `${path} renders its page`);
+    assert.ok(
+      render(path).includes(`<title>${title}`),
+      `${path} renders its page`,
+    );
+  }
+  // Navigate runs in the browser. Server rendering can check its destinations.
+  const home = render("/");
+  for (const section of ["skills", "experience", "contact"]) {
+    assert.ok(home.includes(`id="${section}"`));
   }
   const listing = render("/projects");
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
@@ -35,20 +41,20 @@ try {
     const detail = render(`/projects/${project.slug}`);
     assert.ok(detail.includes(project.title));
     assert.ok(detail.includes(project.status));
-    assert.ok(detail.includes("Technologies &amp; frameworks"));
-    if (!project.screenshots.length && !project.video) {
-      assert.ok(detail.includes("Screenshots haven’t been added"));
-    } else {
-      assert.ok(!detail.includes("Screenshots haven’t been added"));
-    }
+    assert.ok(detail.includes('aria-label="Technologies"'));
+    assert.equal(
+      detail.includes('aria-label="Project gallery"'),
+      Boolean(project.screenshots.length || project.video),
+    );
     if (project.video) {
       assert.ok(detail.includes(`src="${project.video.embedUrl}"`));
       assert.ok(detail.includes(`title="${project.video.title}"`));
       assert.ok(detail.includes(`href="${project.video.url}"`));
-      assert.ok(detail.includes("allowFullScreen=\"\""));
+      assert.ok(detail.includes('allowFullScreen=""'));
     }
-    if (!project.websiteUrl) {
-      assert.ok(detail.includes("A live website link hasn’t been added"));
+    assert.equal(detail.includes("Visit site"), Boolean(project.websiteUrl));
+    if (project.websiteUrl) {
+      assert.ok(detail.includes(`href="${project.websiteUrl}"`));
     }
   }
   assert.ok(render("/projects/unknown").includes("This page isn’t here."));
@@ -67,7 +73,7 @@ try {
   assert.ok(populated.includes('alt="Study dashboard"'));
   assert.ok(populated.includes("Dashboard preview"));
   console.log(
-    `Verified 5 main pages, ${projects.length} project pages, 2 missing routes, and populated screenshot/video/website states.`,
+    `Verified 3 main pages, 3 section targets, ${projects.length} project pages, 2 missing routes, and populated screenshot/video/website states.`,
   );
 } finally {
   await server.close();

@@ -4,7 +4,6 @@
   max-width: 570px;
   margin-inline: auto;
 }
-.route-info,
 .demo-caption,
 .demo-tabs,
 .mode-btn {
@@ -12,17 +11,10 @@
   align-items: center;
   gap: 10px;
 }
-.route-info,
 .demo-caption {
   justify-content: space-between;
   margin: 13px 2% 0;
 }
-.route-info strong {
-  display: block;
-  font-size: 1.1rem;
-  letter-spacing: -0.035em;
-}
-.route-info [role="status"] span,
 .demo-caption,
 .demo-notes small {
   color: var(--muted);
@@ -95,9 +87,6 @@
   }
 }
 @media (max-width: 560px) {
-  .route-info strong {
-    font-size: 0.94rem;
-  }
   .mode-btn {
     font-size: 0.82rem;
     gap: 6px;
@@ -109,12 +98,6 @@
   }
   .expanded-demo {
     padding: 12px;
-  }
-  .route-info {
-    margin-inline: 0;
-  }
-  .expanded-demo .route-info {
-    flex-wrap: wrap;
   }
 }
 .gt-walk,

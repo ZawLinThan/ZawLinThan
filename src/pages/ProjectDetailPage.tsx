@@ -109,7 +109,6 @@ const ProjectDetailPage = () => {
           {project.workflow && (
             <Workflow
               workflow={project.workflow}
-              animate
               preview={!hasGallery}
             />
           )}

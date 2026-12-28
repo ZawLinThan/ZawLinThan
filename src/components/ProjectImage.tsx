@@ -23,12 +23,10 @@ export default function ProjectImage({
   src,
   alt,
   variant,
-  next,
 }: {
   src: string;
   alt: string;
   variant: keyof typeof sizes;
-  next?: string;
 }) {
   const data = projectImages[src];
   const ref = useRef<HTMLImageElement>(null);
@@ -37,25 +35,11 @@ export default function ProjectImage({
   useEffect(() => {
     const image = ref.current;
     if (!image) return;
-    let active = true;
-    const ready = () => {
-      if (!active) return;
-      setLoaded(true);
-      if (!next || next === src) return;
-      const preload = new Image();
-      preload.fetchPriority = "low";
-      const candidate = sources(next);
-      preload.sizes = sizes.gallery;
-      if (candidate.srcSet) preload.srcset = candidate.srcSet;
-      preload.src = candidate.src;
-    };
+    const ready = () => setLoaded(true);
     if (image.complete && image.naturalWidth) ready();
     else image.addEventListener("load", ready, { once: true });
-    return () => {
-      active = false;
-      image.removeEventListener("load", ready);
-    };
-  }, [src, next, fallback]);
+    return () => image.removeEventListener("load", ready);
+  }, [src, fallback]);
   return (
     <span
       className="project-image"

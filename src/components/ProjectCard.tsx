@@ -5,14 +5,7 @@ import TechStack from "./TechStack";
 import ProjectPreview from "./ProjectPreview";
 import Arrow from "./Arrow";
 
-const ProjectCard = ({
-  project,
-  headingLevel,
-}: {
-  project: Project;
-  headingLevel: "h2" | "h3";
-}) => {
-  const Heading = headingLevel;
+const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <article className="project-card" data-project-card="">
       <div>
@@ -23,9 +16,9 @@ const ProjectCard = ({
               project.status}
           </span>
         </div>
-        <Heading className="project-title" data-project-title="">
+        <h3 className="project-title" data-project-title="">
           {project.title}
-        </Heading>
+        </h3>
       </div>
       <ProjectPreview project={project} />
       <div className="project-copy">

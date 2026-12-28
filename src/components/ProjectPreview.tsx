@@ -12,17 +12,12 @@ const stepGlyphs = [
 
 export function Workflow({
   workflow,
-  animate = false,
   preview = false,
 }: {
   workflow: string[];
-  animate?: boolean;
   preview?: boolean;
 }) {
-  const motion = useInViewMotion<HTMLDivElement>(
-    workflow.length * 200 + 500,
-    animate,
-  );
+  const motion = useInViewMotion<HTMLDivElement>(workflow.length * 200 + 500);
 
   return (
     <div
@@ -52,7 +47,7 @@ export function Workflow({
                 {
                   gridRow: row + 1,
                   gridColumn: column,
-                  ...(animate ? { "--step-delay": `${index * 200}ms` } : {}),
+                  "--step-delay": `${index * 200}ms`,
                 } as CSSProperties
               }
               data-next={next}

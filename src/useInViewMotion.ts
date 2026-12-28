@@ -1,16 +1,13 @@
 import { useEffect, useRef } from "react";
 
 /** Plays a decorative animation once when the element becomes visible. */
-export function useInViewMotion<T extends Element>(
-  duration: number,
-  enabled = true,
-) {
+export function useInViewMotion<T extends Element>(duration: number) {
   const ref = useRef<T>(null);
   const played = useRef(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (!enabled || !element || played.current) return;
+    if (!element || played.current) return;
 
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     if (!motion.matches || typeof IntersectionObserver === "undefined") return;
@@ -49,7 +46,7 @@ export function useInViewMotion<T extends Element>(
       stop();
       motion.removeEventListener("change", stop);
     };
-  }, [duration, enabled]);
+  }, [duration]);
 
   return ref;
 }

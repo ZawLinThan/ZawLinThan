@@ -57,7 +57,6 @@ const ResumeViewer = ({
             <ResumeDownload
               className="resume-icon-button"
               toasterId={headingId}
-              iconOnly
               url={downloadUrl}
               filename={downloadFilename}
               documentLabel={documentLabel}

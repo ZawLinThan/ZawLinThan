@@ -158,54 +158,6 @@
   text-decoration-color: currentColor;
 }
 
-.about-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-top: 30px;
-}
-
-.about-cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.96rem;
-  transition:
-    color 0.18s,
-    background 0.18s,
-    border-color 0.18s,
-    transform 0.18s;
-}
-
-.about-cta-primary {
-  background: var(--accent-solid);
-  color: var(--on-accent);
-  border: 1px solid var(--accent-solid);
-}
-
-.about-cta-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--on-accent);
-}
-
-.about-cta-secondary {
-  border: 1px solid var(--control-border);
-  color: var(--ink);
-  background: transparent;
-}
-
-.about-cta-secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
-  background: var(--accent-surface);
-}
-
 /* Homepage teaser link */
 .about-more-link {
   display: inline-flex;
@@ -226,14 +178,8 @@
   transition: transform 0.18s ease;
 }
 
-.about-more-link:hover .about-more-arrow,
-.about-cta-link:hover .about-cta-arrow {
+.about-more-link:hover .about-more-arrow {
   transform: translateX(3px);
-}
-
-.about-cta-arrow {
-  display: inline-block;
-  transition: transform 0.18s ease;
 }
 
 @media (max-width: 760px) {
@@ -259,23 +205,9 @@
     font-size: 1rem;
   }
 
-  .about-cta-row {
-    gap: 10px;
-    margin-top: 22px;
-  }
-  .about-cta-link {
-    padding-inline: 14px;
-    font-size: 0.9rem;
-  }
   .about-intro h1 {
     font-size: clamp(2.8rem, 12vw, 4rem);
     margin: 8px 0 20px;
-  }
-}
-@media (max-width: 400px) {
-  .about-cta-link {
-    padding-inline: 11px;
-    gap: 5px;
   }
 }
 
@@ -322,11 +254,6 @@
   padding: 10px 6px 4px;
   font-weight: 600;
   color: var(--accent-text);
-}
-.about-kicker {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
 }
 .about-greeting {
   position: absolute;
@@ -539,71 +466,6 @@
   outline: 3px solid var(--accent);
   outline-offset: 5px;
 }
-.about-interests {
-  display: block;
-  width: 136px;
-  margin-top: 22px;
-  color: var(--accent-text);
-}
-
-.about-postcard {
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  position: relative;
-  background: var(--surface);
-  padding: clamp(26px, 4vw, 52px);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: 0 6px 24px var(--shadow);
-}
-.about-postcard::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 7px;
-  border-radius: 10px 10px 0 0;
-  background: repeating-linear-gradient(
-    -50deg,
-    #c4523d 0 15px,
-    transparent 15px 30px,
-    #4079b6 30px 45px,
-    transparent 45px 60px
-  );
-}
-.about-postcard p {
-  margin-top: 16px;
-  max-width: 36ch;
-}
-.about-elsewhere {
-  display: grid;
-  gap: 12px;
-  border-left: 1px solid var(--border);
-  padding: 12px 0 12px 12%;
-}
-.about-elsewhere > a {
-  font-weight: 650;
-  font-size: clamp(1.12rem, 2.1vw, 1.55rem);
-  letter-spacing: -0.025em;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-  overflow-wrap: anywhere;
-}
-.about-elsewhere div {
-  display: flex;
-  gap: 24px;
-}
-.about-elsewhere a {
-  width: fit-content;
-  font-weight: 600;
-}
-.about-elsewhere a:hover {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .journey-line.route-ready {
     clip-path: inset(0 0 100% 0);
@@ -619,11 +481,6 @@
   .about-journey li .journey-card:is(:hover, :focus-visible),
   .about-preview:is(:hover, :focus-visible) {
     transform: rotate(0deg) translateY(-3px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .about-cta-link:hover .about-cta-arrow {
-    transform: none;
   }
 }
 @media (max-width: 760px) {
@@ -664,18 +521,6 @@
   .about-preview {
     max-width: min(94%, 320px);
     margin: 24px auto 8px;
-  }
-  .about-interests {
-    margin-top: 12px;
-    width: 108px;
-  }
-  .about-postcard {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-elsewhere {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    padding: 20px 0 0;
   }
 }
 

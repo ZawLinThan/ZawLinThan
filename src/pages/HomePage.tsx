@@ -70,7 +70,7 @@ export default function HomePage() {
                   />
                 ) : (
                   project.workflow && (
-                    <Workflow workflow={project.workflow} animate preview />
+                    <Workflow workflow={project.workflow} preview />
                   )
                 )}
                 <div className="work-copy">

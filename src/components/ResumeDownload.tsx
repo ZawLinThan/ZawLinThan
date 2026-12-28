@@ -1,24 +1,22 @@
 import ControlHint from "./ControlHint";
 import { toast } from "sonner";
 import { useState, type ReactNode, type MouseEvent } from "react";
-import { resumeFilename, resumePdfUrl } from "../data/resume";
+import { resumePdfUrl } from "../data/resume";
 
 const ResumeDownload = ({
   toasterId,
   className,
   children,
-  iconOnly = false,
-  url = resumePdfUrl,
-  filename = resumeFilename,
-  documentLabel = "résumé",
+  url,
+  filename,
+  documentLabel,
 }: {
   toasterId: string;
   className?: string;
   children: ReactNode;
-  iconOnly?: boolean;
-  url?: string;
-  filename?: string;
-  documentLabel?: string;
+  url: string;
+  filename: string;
+  documentLabel: string;
 }) => {
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState(false);
@@ -71,16 +69,12 @@ const ResumeDownload = ({
           aria-disabled={downloading}
           aria-busy={downloading}
           aria-label={
-            iconOnly
-              ? downloading
-                ? `Downloading ${documentLabel}`
-                : `Download ${documentLabel}`
-              : undefined
+            downloading
+              ? `Downloading ${documentLabel}`
+              : `Download ${documentLabel}`
           }
         >
-          {downloading && !iconOnly
-            ? `Downloading ${documentLabel}…`
-            : children}
+          {children}
         </a>
       </ControlHint>
       {error && (

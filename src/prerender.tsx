@@ -1,6 +1,12 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import App from "./App";
+import { projects } from "./data/projects";
+
+export const projectRoutes = [
+  "projects",
+  ...projects.map(({ slug }) => `projects/${slug}`),
+];
 
 export function renderRoute(html: string, path: string) {
   const location =

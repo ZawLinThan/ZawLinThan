@@ -90,7 +90,7 @@ const ProjectsPage = () => {
             <section key={group} className="project-group">
               <h2>{group}</h2>
               {group === "Featured" ? (
-                <ProjectGrid projects={items} headingLevel="h3" />
+                <ProjectGrid projects={items} />
               ) : (
                 items.map((p) => <ProjectRow key={p.slug} project={p} />)
               )}
