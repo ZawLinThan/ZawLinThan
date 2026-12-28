@@ -1,4 +1,3 @@
-import * as Tooltip from "@radix-ui/react-tooltip";
 import { useEffect, useState } from "react";
 
 declare const __BUILD_VERSION__: string;
@@ -66,35 +65,24 @@ const VersionNotice = () => {
       {updateAvailable ? (
         <aside className="version-notice" aria-label="Site update">
           New version available
-          <Tooltip.Root delayDuration={0}>
-            <Tooltip.Trigger
-              className="version-refresh"
-              aria-label="Refresh"
-              onClick={() => window.location.reload()}
-            >
-              {/* IconPark Outline Refresh */}
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 48 48"
-                aria-hidden="true"
-              >
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="4"
-                  d="M42 8v16M6 24v16m36-16c0-9.941-8.059-18-18-18a17.95 17.95 0 0 0-12.952 5.5M6 24c0 9.941 8.059 18 18 18a17.94 17.94 0 0 0 12.5-5.048"
-                />
-              </svg>
-            </Tooltip.Trigger>
-            <Tooltip.Portal>
-              <Tooltip.Content className="version-tooltip" sideOffset={10}>
-                Refresh
-              </Tooltip.Content>
-            </Tooltip.Portal>
-          </Tooltip.Root>
+          <button
+            type="button"
+            className="version-refresh"
+            aria-label="Refresh"
+            onClick={() => window.location.reload()}
+          >
+            {/* IconPark Outline Refresh */}
+            <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="4"
+                d="M42 8v16M6 24v16m36-16c0-9.941-8.059-18-18-18a17.95 17.95 0 0 0-12.952 5.5M6 24c0 9.941 8.059 18 18 18a17.94 17.94 0 0 0 12.5-5.048"
+              />
+            </svg>
+          </button>
           <button
             type="button"
             className="version-dismiss"
@@ -102,8 +90,8 @@ const VersionNotice = () => {
             onClick={() => setUpdateAvailable(false)}
           >
             <svg
-              width="13"
-              height="13"
+              width="16"
+              height="16"
               viewBox="0 0 16 16"
               stroke="currentColor"
               strokeWidth="1.6"
