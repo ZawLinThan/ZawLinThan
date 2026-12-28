@@ -5,7 +5,8 @@ export default function HomeActions() {
     <div className="hero-links">
       <Link to="/#projects">View projects</Link>
       <Link className="terminal-link" to="/#terminal">
-        <span aria-hidden="true">&gt;_</span> Terminal
+        <span aria-hidden="true">&gt;_</span>
+        <span className="terminal-label">Terminal</span>
       </Link>
       <a
         className="social-link"

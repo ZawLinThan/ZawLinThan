@@ -167,7 +167,9 @@ export default function Header() {
         <SectionNav active={active} />
         <div>
           <ThemeToggle />
-          <ResumeViewer className="nav-resume">Résumé</ResumeViewer>
+          <ResumeViewer className="nav-resume">
+            Résumé
+          </ResumeViewer>
         </div>
       </header>
     </div>

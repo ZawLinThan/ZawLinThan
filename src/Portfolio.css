@@ -41,24 +41,36 @@
   font-size: 15px;
 }
 .portfolio-nav > div {
-  gap: 12px;
-}
-.portfolio-nav .theme-toggle,
-.portfolio-nav .resume-trigger.nav-resume {
-  border-radius: 30px;
-  border: 1px solid var(--border);
-  background: none;
-  color: var(--ink);
-  padding: 0 17px;
-  gap: 9px;
+  gap: 8px;
 }
 .portfolio-nav .theme-toggle {
   width: 44px;
   padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
 }
-.portfolio-nav button:hover {
-  background: var(--accent-surface);
-  color: var(--accent);
+.portfolio-nav .theme-toggle:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.portfolio-nav .resume-trigger.nav-resume {
+  min-height: 40px;
+  padding: 0 15px;
+  gap: 7px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--background);
+  font-size: 15px;
+}
+.portfolio-nav .nav-resume .action-icon {
+  width: 17px;
+  height: 17px;
+}
+.portfolio-nav .resume-trigger.nav-resume:hover {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .intro {
   display: grid;
@@ -448,14 +460,13 @@ html:has(.portrait-viewer[open]) {
   gap: 9px;
 }
 .hero-links a:nth-child(-n + 2) {
+  min-height: 44px;
   padding: 14px 21px;
-  border: 1px solid var(--border);
-  border-radius: 40px;
 }
 .hero-links a:first-child {
+  border-radius: 10px;
   background: var(--accent-solid);
   color: var(--on-accent);
-  border-color: transparent;
 }
 .hero-links a:first-child:hover {
   background: var(--accent-hover);
@@ -869,7 +880,7 @@ html:has(.portrait-viewer[open]) {
     order: 3;
     width: 100%;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: 2px 0 4px;
   }
   html {
     scroll-padding-top: 120px;
@@ -881,7 +892,10 @@ html:has(.portrait-viewer[open]) {
   }
 }
 @media (max-width: 640px) {
-  .portfolio-nav,
+  .portfolio-nav {
+    width: 100%;
+    padding: 14px 5% 16px;
+  }
   .portfolio > .wrap,
   #contact .wrap {
     width: 90%;
@@ -908,6 +922,8 @@ html:has(.portrait-viewer[open]) {
     gap: 5px;
   }
   .portfolio-nav nav {
+    padding: 0;
+    min-height: 38px;
     font-size: 14px;
     gap: 5px;
   }
@@ -981,11 +997,6 @@ html:has(.portrait-viewer[open]) {
 .portfolio-nav nav a {
   position: relative;
   padding-block: 6px;
-}
-.site-header-shell[data-scrolled]
-  .portfolio-nav
-  :is(.theme-toggle, .nav-resume) {
-  border-color: color-mix(in srgb, var(--ink) 24%, transparent);
 }
 .portfolio-nav a:hover,
 .portfolio-nav nav a[data-highlighted] {
@@ -1552,11 +1563,6 @@ button.skill-tile:is(:focus-visible, :active) {
 .project-links .button {
   border-radius: 32px;
 }
-@media (max-width: 960px) {
-  .portfolio-nav nav {
-    padding: 2px 0 4px;
-  }
-}
 @media (max-width: 790px) {
   .education-list {
     grid-template-columns: 1fr;
@@ -1575,7 +1581,7 @@ button.skill-tile:is(:focus-visible, :active) {
     --inset: 3px;
   }
   .portfolio-nav nav a {
-    padding-inline: 4px;
+    padding-inline: clamp(1px, 5vw - 15px, 4px);
     padding-block: 8px;
   }
   #education .education-list li {
@@ -1995,7 +2001,25 @@ button.skill-name:is(:hover, :focus-visible, :active) {
   }
 }
 
-.hero-links .terminal-link span {
+.hero-links a.terminal-link {
+  padding-inline: 8px;
+}
+.hero-links .terminal-link .terminal-label {
+  position: relative;
+}
+.terminal-label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.terminal-link:is(:hover, :focus-visible) .terminal-label::after {
+  transform: scaleX(1);
+}
+.hero-links .terminal-link span[aria-hidden] {
   font: 600 1em var(--mono);
 }
 .hero-links .social-link {
@@ -2009,14 +2033,21 @@ button.skill-name:is(:hover, :focus-visible, :active) {
   .hero-links .social-link {
     transition: color 160ms;
   }
-  .terminal-link span,
+  .hero-links a:first-child:is(:hover, :focus-visible):not(:active) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 13px #0002;
+  }
+  .terminal-label::after {
+    transition: transform 220ms ease;
+  }
+  .terminal-link span[aria-hidden],
   .hero-links .social-link svg {
     transition: transform 160ms ease-out;
   }
   .hero-links .social-link:is(:hover, :focus-visible) svg {
     transform: translateY(-2px);
   }
-  .terminal-link:is(:hover, :focus-visible) span {
+  .terminal-link:is(:hover, :focus-visible) span[aria-hidden] {
     transform: translateX(2px);
   }
 }

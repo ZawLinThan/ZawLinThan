@@ -82,6 +82,20 @@ html {
   }
 }
 
+@media (max-width: 640px) {
+  .site-header-shell[data-scrolled] {
+    --header-inset: clamp(8px, 2.5vw, 12px);
+    --header-bottom: 4px;
+  }
+  .site-header-shell[data-scrolled]::after {
+    top: 8px;
+  }
+  .site-header-shell[data-scrolled] .portfolio-nav {
+    width: 100%;
+    padding-inline: calc(var(--header-inset) + clamp(12px, 4vw, 18px));
+  }
+}
+
 @media (width > 960px) {
   .site-header-shell {
     --header-radius: 28px;
