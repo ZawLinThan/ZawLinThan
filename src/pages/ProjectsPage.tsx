@@ -23,8 +23,10 @@ const filters = [
   {
     id: "algorithms",
     label: "Algorithms & DS",
-    match: (p: Project) =>
-      p.category === "Algorithms" || p.category === "Data structures",
+    match: (p: Project) => {
+      const category = p.category.toLowerCase();
+      return category.includes("algorithms") || category.includes("data structures");
+    },
   },
 ] as const;
 
@@ -53,17 +55,12 @@ const ProjectsPage = () => {
   const isFiltered = activeFilter !== "all";
 
   return (
-    <div className="wrap page">
+    <div className="wrap page projects-page">
       <PageMeta
         title="Projects"
         description="Explore projects in AI, full-stack development, and algorithms."
       />
       <SectionHeading label="" title="Things I’ve built.">
-        <p role="status">
-          {isFiltered
-            ? `Showing ${filtered.length} of ${projects.length} projects in ${currentFilter.label}.`
-            : `${projects.length} projects across AI, full-stack development, and algorithms.`}
-        </p>
       </SectionHeading>
       <ToggleGroup.Root
         type="single"
@@ -77,8 +74,8 @@ const ProjectsPage = () => {
       >
         {filters.map((filter) => (
           <ToggleGroup.Item key={filter.id} value={filter.id}>
-            {" "}
             {filter.label}
+            <span>{projects.filter(filter.match).length}</span>
           </ToggleGroup.Item>
         ))}
       </ToggleGroup.Root>
@@ -87,7 +84,7 @@ const ProjectsPage = () => {
           const items = filtered.filter((p) => p.group === group);
           if (!items.length) return null;
           return (
-            <section key={group} className="project-group">
+            <section key={`${activeFilter}-${group}`} className="project-group">
               <h2>{group}</h2>
               {group === "Featured" ? (
                 <ProjectGrid projects={items} />

@@ -262,6 +262,12 @@ html {
   .project-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .projects-page .project-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.projects-page .project-card:only-child {
+  grid-column: 1 / -1;
 }
 @media (621px <= width < 1040px) {
   .project-card:last-child:nth-child(odd) {
@@ -1042,32 +1048,80 @@ html {
   margin: 12px 0 6px;
 }
 
+.projects-page .page-heading,
+.projects-page .page-intro {
+  margin-inline: auto;
+  text-align: center;
+}
 .project-filters {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  column-gap: clamp(16px, 4vw, 28px);
+  border-bottom: 1px solid var(--border);
   margin-bottom: 32px;
 }
 .project-filters button {
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 0 12px;
+  border: 0;
+  background: transparent;
   color: var(--muted);
   font: 600 0.875rem/1.2 var(--display);
-  transition:
-    color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
+  transition: color 180ms ease;
 }
-.project-filters button:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
+.project-filters span {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 6%, var(--background));
+  font: 500 0.6875rem/1.2 var(--mono);
 }
+.project-filters button:hover,
 .project-filters button[data-state="on"] {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
-  color: var(--on-accent);
+  color: var(--accent-solid);
+}
+.project-filters button[data-state="on"] span {
+  background: color-mix(in srgb, currentColor 13%, var(--surface));
+}
+.project-filters button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.project-filters button[data-state="on"]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-filters button::after {
+    transition: transform 200ms ease-out;
+  }
+  .project-filters span {
+    transition: background-color 180ms ease;
+  }
+  .projects-page :is(.project-group, .wrap-archive) {
+    animation: project-results-in 240ms ease-out;
+  }
+  @keyframes project-results-in {
+    from {
+      opacity: 0.65;
+      translate: 0 6px;
+    }
+  }
+}
+@media (max-width: 520px) {
+  .project-filters {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+  }
 }
 .project-group {
   margin-bottom: 46px;

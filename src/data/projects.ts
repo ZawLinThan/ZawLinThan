@@ -182,7 +182,7 @@ export const projects: Project[] = [
     focus: "Modeling a city",
     review:
       "I’d compare routes across more campus destinations to see where avoiding a single stairway adds the most walking time.",
-    category: "Algorithms",
+    category: "Algorithms / Data structures",
     date: "November 2026",
     summary:
       "A Java city planning simulation for road networks and electrical grids.",
@@ -249,7 +249,7 @@ export const projects: Project[] = [
     slug: "daledb",
     group: "More projects",
     title: "DaleDB",
-    category: "Data structures",
+    category: "Algorithms / Data structures",
     date: "October 2026",
     summary:
       "A partitioned record store built on a HashMap and AVL TreeMap I implemented from scratch.",
@@ -385,7 +385,7 @@ export const projects: Project[] = [
     slug: "cryptocurrency-portfolio",
     group: "Archive",
     title: "Cryptocurrency Portfolio Management",
-    category: "Algorithms",
+    category: "Algorithms / Data structures",
     date: "October 2025",
     summary: "A digital wallet management system",
     description:
@@ -430,7 +430,7 @@ export const projects: Project[] = [
     slug: "navigation-system",
     group: "Archive",
     title: "Navigation System",
-    category: "Algorithms",
+    category: "Algorithms / Data structures",
     date: "March 2025",
     summary:
       "Finding the shortest route between two points with graph algorithms.",
@@ -449,7 +449,7 @@ export const projects: Project[] = [
     slug: "six-degrees-of-separation",
     group: "Archive",
     title: "6 Degrees of Separation",
-    category: "Algorithms",
+    category: "Algorithms / Data structures",
     date: "December 2024",
     summary:
       "Exploring connections in the IMDb dataset with breadth-first search.",
@@ -468,7 +468,7 @@ export const projects: Project[] = [
     slug: "movie-player",
     group: "Archive",
     title: "Movie Player with Doubly Linked List",
-    category: "Algorithms",
+    category: "Algorithms / Data structures",
     date: "November 2024",
     summary: "A C++ movie player with reel-to-reel playback controls.",
     description:

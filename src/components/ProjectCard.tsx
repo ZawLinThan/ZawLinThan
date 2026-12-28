@@ -12,8 +12,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
         <div className="project-filebar">
           <span className="eyebrow">{project.category}</span>
           <span>
-            {project.date?.replace(/^([A-Za-z]{3})[a-z]+ /, "$1 ") ??
-              project.status}
+            {project.date?.replace(/^([A-Za-z]{3})[a-z]+ /, "$1 ")}
           </span>
         </div>
         <h3 className="project-title" data-project-title="">
