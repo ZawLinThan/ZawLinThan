@@ -1,13 +1,13 @@
 import ProjectAward from "../components/ProjectAward";
 import { Workflow } from "../components/ProjectPreview";
-import CampusDemo from "../components/CampusDemo";
+import CampusDemo from "../components/CampusDemo/CampusDemo";
 import { Link, useParams } from "react-router-dom";
 import { projects } from "../data/projects";
 import StatusBadge from "../components/StatusBadge";
 import TechStack from "../components/TechStack";
 import ProjectGallery from "../components/ProjectGallery";
 import PageMeta from "../components/PageMeta";
-import NotFoundPage from "./NotFoundPage";
+import NotFoundPage from "./NotFoundPage/NotFoundPage";
 import ActionIcon from "../components/ActionIcon";
 
 const ProjectDetailPage = () => {

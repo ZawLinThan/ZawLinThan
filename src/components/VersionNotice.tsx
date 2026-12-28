@@ -1,3 +1,4 @@
+import * as Tooltip from "@radix-ui/react-tooltip";
 import { useEffect, useState } from "react";
 
 declare const __BUILD_VERSION__: string;
@@ -64,15 +65,54 @@ const VersionNotice = () => {
       </div>
       {updateAvailable ? (
         <aside className="version-notice" aria-label="Site update">
-          <p>A new version is available.</p>
-          <div className="version-notice-actions">
-            <button type="button" onClick={() => window.location.reload()}>
-              Refresh
-            </button>
-            <button type="button" onClick={() => setUpdateAvailable(false)}>
-              Later
-            </button>
-          </div>
+          New version available
+          <Tooltip.Root delayDuration={0}>
+            <Tooltip.Trigger
+              className="version-refresh"
+              aria-label="Refresh"
+              onClick={() => window.location.reload()}
+            >
+              {/* IconPark Outline Refresh */}
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="4"
+                  d="M42 8v16M6 24v16m36-16c0-9.941-8.059-18-18-18a17.95 17.95 0 0 0-12.952 5.5M6 24c0 9.941 8.059 18 18 18a17.94 17.94 0 0 0 12.5-5.048"
+                />
+              </svg>
+            </Tooltip.Trigger>
+            <Tooltip.Portal>
+              <Tooltip.Content className="version-tooltip" sideOffset={10}>
+                Refresh
+              </Tooltip.Content>
+            </Tooltip.Portal>
+          </Tooltip.Root>
+          <button
+            type="button"
+            className="version-dismiss"
+            aria-label="Dismiss"
+            onClick={() => setUpdateAvailable(false)}
+          >
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 16 16"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 3l10 10M13 3L3 13" />
+            </svg>
+          </button>
         </aside>
       ) : null}
     </>

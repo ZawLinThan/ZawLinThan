@@ -5,7 +5,7 @@ import {
   skillGroups,
   spokenLanguages,
 } from "../data/skills";
-import TerminalBee from "./TerminalBee";
+import TerminalBee from "./TerminalBee/TerminalBee";
 import {
   type Ref,
   useEffect,

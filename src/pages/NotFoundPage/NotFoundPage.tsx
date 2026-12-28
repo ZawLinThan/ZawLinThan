@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import PageMeta from "../components/PageMeta";
+import PageMeta from "../../components/PageMeta";
 import "./NotFoundPage.css";
 
 function Planet404() {

@@ -1,7 +1,7 @@
 import * as Tabs from "@radix-ui/react-tabs";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { useState } from "react";
-import { timeline } from "../data/experience";
+import { timeline } from "../../data/experience";
 
 function month(value: string) {
   const [year, number] = value.split("-").map(Number);

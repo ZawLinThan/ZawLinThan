@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import Terminal, { type TerminalHandle } from "../components/Terminal";
 import ProjectImage from "../components/ProjectImage";
-import { CampusMapDefinitions } from "../components/CampusDemo";
+import { CampusMapDefinitions } from "../components/CampusDemo/CampusDemo";
 import { useScrollReveals } from "../useScrollReveals";
 import { Workflow } from "../components/ProjectPreview";
 import ProjectAward from "../components/ProjectAward";
@@ -9,15 +9,15 @@ import ProjectLink from "../components/ProjectLink";
 import { Link } from "react-router-dom";
 import Arrow from "../components/Arrow";
 import Hero from "../components/Hero";
-import ExperienceSection from "../components/ExperienceSection";
 import SkillsSection from "../components/SkillsSection";
 import AboutSection from "../components/AboutSection";
-import EducationSection from "../components/EducationSection";
 import ContactSection from "../components/ContactSection";
 import HonorsSection from "../components/HonorsSection";
 import PageMeta from "../components/PageMeta";
 import TechStack from "../components/TechStack";
 import { projects } from "../data/projects";
+import ExperienceSection from "../components/ExperienceSection/ExperienceSection";
+import EducationSection from "../components/EducationSection";
 
 const featured = [
   {

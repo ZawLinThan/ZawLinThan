@@ -1,15 +1,15 @@
-import ControlHint from "./ControlHint";
+import ControlHint from "../ControlHint";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Popover from "@radix-ui/react-popover";
-import Dropdown from "./Dropdown";
-import ActionIcon from "./ActionIcon";
-import Arrow from "./Arrow";
+import Dropdown from "../Dropdown";
+import ActionIcon from "../ActionIcon";
+import Arrow from "../Arrow";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import map from "../data/georgiaTech.json";
-import { walk, paths, points, stops, kinds, type Kind } from "../data/walking";
+import map from "../../data/georgiaTech.json";
+import { walk, paths, points, stops, kinds, type Kind } from "../../data/walking";
 
-import { consolidate, type Wire } from "../data/campus";
+import { consolidate, type Wire } from "../../data/campus";
 
 const stopOptions = stops.map(({ name }, i) => ({
   value: String(i),

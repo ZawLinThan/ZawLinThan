@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { useInViewMotion } from "../useInViewMotion";
 import ProjectImage from "./ProjectImage";
-import { CampusPreview } from "./CampusDemo";
+import { CampusPreview } from "./CampusDemo/CampusDemo";
 import type { Project } from "../data/projects";
 
 const stepGlyphs = [

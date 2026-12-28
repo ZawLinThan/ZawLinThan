@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import fullPortrait from "../assets/zaw-lin-than.jpg";
 import portrait from "../assets/zaw-lin-than-thumbnail.jpg";
-import CampusDemo from "./CampusDemo";
+import CampusDemo from "./CampusDemo/CampusDemo";
 import HomeActions from "./HomeActions";
 import ProjectLink from "./ProjectLink";
 

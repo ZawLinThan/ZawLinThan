@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { stops } from "../data/journeyStops";
-import JourneyArt from "./JourneyArt";
+import { stops } from "../../data/journeyStops";
+import JourneyArt from "../JourneyArt";
 import { Link } from "react-router-dom";
-import portrait from "../assets/zaw-lin-than.jpg";
-import ActionIcon from "../components/ActionIcon";
-import PageMeta from "../components/PageMeta";
-import ProjectLink from "../components/ProjectLink";
+import portrait from "../../assets/zaw-lin-than.jpg";
+import ActionIcon from "../../components/ActionIcon";
+import PageMeta from "../../components/PageMeta";
+import ProjectLink from "../../components/ProjectLink";
 
 const greetings = [
   { lang: "en", text: "Hello!", language: "English" },
