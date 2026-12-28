@@ -224,6 +224,19 @@ html {
   color: var(--accent);
   text-underline-offset: 4px;
 }
+:is(.about-page, .projects-page) > .back-link {
+  display: flex;
+  width: fit-content;
+  margin-left: -5px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+:is(.about-page, .projects-page) > .back-link .action-icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.2;
+}
 .back-link:hover {
   text-decoration: underline;
 }
@@ -1048,10 +1061,16 @@ html {
   margin: 12px 0 6px;
 }
 
+:is(.about-page, .projects-page) {
+  padding-top: 20px;
+}
 .projects-page .page-heading,
 .projects-page .page-intro {
   margin-inline: auto;
   text-align: center;
+}
+.projects-page .page-heading h1 {
+  margin-top: 0;
 }
 .project-filters {
   display: flex;
@@ -1229,13 +1248,17 @@ a:is(:hover, :focus-visible) .project-chevron {
     img {
     transform: scale(1.035);
   }
-  .project-chevron {
+  .project-chevron,
+  :is(.about-page, .projects-page) > .back-link .action-icon {
     transition:
       color 180ms,
       transform 180ms ease-out;
   }
   a:is(:hover, :focus-visible) .project-chevron {
     transform: translateX(4px);
+  }
+  :is(.about-page, .projects-page) > .back-link:is(:hover, :focus-visible) .action-icon {
+    transform: translateX(-4px);
   }
 }
 .project-row small,

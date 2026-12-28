@@ -1,5 +1,7 @@
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import ActionIcon from "../components/ActionIcon";
 import Arrow from "../components/Arrow";
 import ProjectLink from "../components/ProjectLink";
 import SectionHeading from "../components/SectionHeading";
@@ -60,8 +62,10 @@ const ProjectsPage = () => {
         title="Projects"
         description="Explore projects in AI, full-stack development, and algorithms."
       />
-      <SectionHeading label="" title="Things I’ve built.">
-      </SectionHeading>
+      <Link className="back-link" to="/#projects">
+        <ActionIcon name="previous" /> Back
+      </Link>
+      <SectionHeading label="" title="Things I’ve built." />
       <ToggleGroup.Root
         type="single"
         className="project-filters"

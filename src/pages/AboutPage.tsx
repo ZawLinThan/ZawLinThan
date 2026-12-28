@@ -300,13 +300,8 @@ export default function AboutPage() {
       <header className="about-intro" ref={intro}>
         <div className="about-introduction">
           <h1 id="about-heading">
-            <span>
-              Zaw
-              <svg aria-hidden="true" viewBox="0 0 160 15" fill="currentColor">
-                <path d="M2 11Q63 -5 153 4Q166 7 154 9Q83 4 6 15Q0 15 2 11Z" />
-              </svg>
-            </span>{" "}
-            Lin Than
+            <span className="about-first-name">Zaw</span>{" "}
+            <span className="about-rest-name">Lin Than</span>
           </h1>
           <p className="about-lead">
             Hi! I'm Zaw Lin Than — Zaw is fine, and considerably easier to fit on a name tag.
