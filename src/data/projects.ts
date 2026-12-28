@@ -25,20 +25,17 @@ import folioTests from "../assets/folio/testsPage.png";
 import folioFlashcards from "../assets/folio/flashcardsPage.png";
 import folioTimer from "../assets/folio/timerPage.png";
 
-import type { ProjectStatus } from "../components/StatusBadge";
-
 export interface Project {
   slug: string;
   title: string;
   category: string;
-  date?: string;
+  date: string;
   award?: string[];
   workflow?: string[];
   focus?: string;
   review?: string;
   note?: string;
   group: "Featured" | "In development" | "More projects" | "Archive";
-  status: ProjectStatus;
   summary: string;
   cardSummary?: string;
   description: string;
@@ -62,7 +59,6 @@ export const projects: Project[] = [
       "An AI study assistant that turns lecture notes into answers, quizzes and flashcards.",
     category: "AI / Full Stack",
     date: "November 2026",
-    status: "Completed",
     summary:
       "Students can ask questions about their lecture notes and turn the same material into practice tests and flashcards.",
     focus: "My role",
@@ -135,7 +131,6 @@ export const projects: Project[] = [
       "Students explain their code aloud and get rubric-based feedback.",
     category: "AI / HackATL",
     date: "October 2026",
-    status: "Completed",
     award: ["HackATL", "4th of ~60 teams", "Honorable Mention"],
     summary:
       "Students explain their own code aloud. Instructors review their answers alongside rubric-based feedback.",
@@ -189,7 +184,6 @@ export const projects: Project[] = [
       "I’d compare routes across more campus destinations to see where avoiding a single stairway adds the most walking time.",
     category: "Algorithms",
     date: "November 2026",
-    status: "Completed",
     summary:
       "A Java city planning simulation for road networks and electrical grids.",
     description:
@@ -215,8 +209,8 @@ export const projects: Project[] = [
     slug: "fieldwork",
     group: "In development",
     title: "FieldWork",
-    category: "AI / Research automation",
-    status: "In progress",
+    category: "AI / Automation",
+    date: "In progress",
     summary:
       "An AI research agent that turns a question into a report with citations.",
     focus: "The research problem",
@@ -257,7 +251,6 @@ export const projects: Project[] = [
     title: "DaleDB",
     category: "Data structures",
     date: "October 2026",
-    status: "Completed",
     summary:
       "A partitioned record store built on a HashMap and AVL TreeMap I implemented from scratch.",
     description:
@@ -278,7 +271,6 @@ export const projects: Project[] = [
     title: "Bond",
     category: "Full stack",
     date: "July 2026",
-    status: "Completed",
     summary:
       "A social platform with real-time messaging and graph-based friend suggestions.",
     description:
@@ -326,7 +318,6 @@ export const projects: Project[] = [
     title: "myCloud",
     category: "Full stack",
     date: "May 2026",
-    status: "Completed",
     summary: "Subscription-based cloud storage with direct file uploads.",
     description:
       "Built a cloud storage application using Firebase Auth and Firestore for user management, Cloudflare R2 for file storage, and Stripe for subscriptions.",
@@ -376,7 +367,6 @@ export const projects: Project[] = [
     title: "Salary Prediction Model",
     category: "Machine learning",
     date: "March 2026",
-    status: "Completed",
     summary:
       "An end-to-end machine learning pipeline for predicting job salaries.",
     description:
@@ -397,7 +387,6 @@ export const projects: Project[] = [
     title: "Cryptocurrency Portfolio Management",
     category: "Algorithms",
     date: "October 2025",
-    status: "Completed",
     summary: "A digital wallet management system",
     description:
       "Designed and implemented a wallet management system supporting balance tracking, multi-asset holdings, and real-time portfolio updates.",
@@ -417,7 +406,6 @@ export const projects: Project[] = [
     title: "AI-Backed Custom Pomodoro Timer",
     category: "Full Stack / Hardware",
     date: "May 2025",
-    status: "Completed",
     summary:
       "A Pomodoro timer that tracks focus sessions and breaks and offers personalized feedback.",
     description:
@@ -444,7 +432,6 @@ export const projects: Project[] = [
     title: "Navigation System",
     category: "Algorithms",
     date: "March 2025",
-    status: "Completed",
     summary:
       "Finding the shortest route between two points with graph algorithms.",
     description:
@@ -464,7 +451,6 @@ export const projects: Project[] = [
     title: "6 Degrees of Separation",
     category: "Algorithms",
     date: "December 2024",
-    status: "Completed",
     summary:
       "Exploring connections in the IMDb dataset with breadth-first search.",
     description:
@@ -484,7 +470,6 @@ export const projects: Project[] = [
     title: "Movie Player with Doubly Linked List",
     category: "Algorithms",
     date: "November 2024",
-    status: "Completed",
     summary: "A C++ movie player with reel-to-reel playback controls.",
     description:
       "Designed a reel-to-reel style movie player supporting play, pause, rewind, delete, and copy features.",

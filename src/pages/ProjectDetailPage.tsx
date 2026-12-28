@@ -38,8 +38,7 @@ const ProjectDetailPage = () => {
           <Link className="back-link" to="/projects">
             <ActionIcon name="previous" /> All projects
           </Link>
-          {project.date && <span>{project.date}</span>}
-          <StatusBadge status={project.status} />
+          <StatusBadge status={project.date} />
         </div>
         <div className="project-intro">
           <div>

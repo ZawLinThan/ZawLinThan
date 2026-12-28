@@ -37,7 +37,7 @@ function ProjectRow({ project }: { project: Project }) {
     >
       <strong data-project-title="">{project.title}</strong>
       <span>{project.summary}</span>
-      <small>{project.date ?? project.status}</small>
+      <small>{project.date}</small>
       <Arrow />
     </ProjectLink>
   );
