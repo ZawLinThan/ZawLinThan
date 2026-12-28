@@ -60,7 +60,7 @@ export const projects: Project[] = [
     note: "Live demo down — Railway paused. Run it locally via the Frontend/Backend repos.",
     cardSummary:
       "An AI study assistant that turns lecture notes into answers, quizzes and flashcards.",
-    category: "AI / GT WebDev",
+    category: "AI / Full Stack",
     date: "November 2026",
     status: "Completed",
     summary:

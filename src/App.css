@@ -502,10 +502,16 @@ html {
   flex: 1 1 min(100%, 32rem);
   min-width: 0;
 }
+.project-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 6px 0 10px;
+}
 .project-intro h1 {
   font-size: clamp(2rem, 4.2vw, 3.6rem);
   font-weight: 700;
-  margin: 6px 0 10px;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }

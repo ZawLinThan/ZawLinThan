@@ -43,8 +43,10 @@ const ProjectDetailPage = () => {
         </div>
         <div className="project-intro">
           <div>
-            <p className="eyebrow">{project.category}</p>
-            <h1 data-project-title="">{project.title}</h1>
+            <div className="project-title-row">
+              <h1 data-project-title="">{project.title}</h1>
+              <p className="eyebrow">{project.category}</p>
+            </div>
             <p className="muted">{project.summary}</p>
             <TechStack items={project.stack} />
             <ProjectAward award={project.award} />

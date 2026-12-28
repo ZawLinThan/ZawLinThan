@@ -1,0 +1,61 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: max(70vh, calc(100svh - 164px));
+  padding-block: 48px 72px;
+  text-align: center;
+}
+
+.not-found svg {
+  width: min(100%, 34rem);
+  margin-bottom: 24px;
+}
+
+.not-found h1 {
+  font-size: clamp(1.75rem, 8.7vw, 3.5rem);
+  font-weight: 700;
+}
+
+.not-found p {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  text-wrap: balance;
+}
+
+.not-found-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.not-found-actions .button {
+  border-radius: 40px;
+  padding-inline: 22px;
+}
+
+.not-found-actions .button:last-child {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.not-found-actions .button:last-child:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .not-found {
+    min-height: 70svh;
+  }
+
+  .not-found-actions .button {
+    padding-inline: 14px;
+    font-size: 0.9375rem;
+  }
+}

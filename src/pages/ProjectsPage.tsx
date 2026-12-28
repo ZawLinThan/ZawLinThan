@@ -17,8 +17,8 @@ const filters = [
   },
   {
     id: "fullstack",
-    label: "Full stack",
-    match: (p: Project) => p.category.toLowerCase().startsWith("full stack"),
+    label: "Full Stack",
+    match: (p: Project) => p.category.toLowerCase().startsWith("full stack") || p.category.toLowerCase().includes("full stack"),
   },
   {
     id: "algorithms",
