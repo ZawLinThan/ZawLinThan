@@ -150,6 +150,24 @@ a {
 a:hover {
   color: var(--accent);
 }
+.about-inline-link,
+.about-more-label,
+.hero-project a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.about-inline-link:hover,
+.about-more-link:is(:hover, :focus-visible) .about-more-label,
+.hero-project a:hover {
+  color: var(--accent-text);
+  text-decoration-color: currentColor;
+}
+
 a,
 button:not(:disabled),
 summary {

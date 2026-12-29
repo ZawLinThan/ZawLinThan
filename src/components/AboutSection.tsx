@@ -9,7 +9,7 @@ export default function AboutSection({ children }: { children: ReactNode }) {
           About me
         </h2>
         <p>
-          I’m a Computer Science student at Georgia Tech in Atlanta. I’m
+          I’m a Computer Science student at <a className="about-inline-link" href="https://www.gatech.edu/">Georgia Tech</a> in Atlanta. I’m
           particularly interested in how software finds useful connections in
           large amounts of data — from AI study assistants to real-time apps
           and the data structures underneath.

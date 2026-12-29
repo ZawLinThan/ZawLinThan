@@ -310,19 +310,16 @@
   width: calc(100% + 8px);
   height: calc(100% + 8px);
   overflow: visible;
-  stroke: color-mix(in srgb, var(--accent) 58%, transparent);
+  stroke: var(--border);
   transform: rotate(-90deg);
   pointer-events: none;
 }
-:root[data-cream] .portrait-ring {
-  stroke: var(--border);
+.portrait-trigger:hover .portrait-ring {
+  stroke: var(--accent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .portrait-ring {
     transition: stroke 200ms ease;
-  }
-  .portrait-trigger:is(:hover, :focus-visible) .portrait-ring {
-    stroke: var(--accent);
   }
   html[data-entrance] .portrait-ring circle {
     stroke-dasharray: 1;
@@ -428,6 +425,12 @@ html:has(.portrait-viewer[open]) {
   line-height: 1.4;
   text-wrap: balance;
 }
+.intro .hero-role strong {
+  color: var(--accent-text);
+}
+:root[data-cream] .intro .hero-role strong {
+  color: #856414;
+}
 .intro .headline {
   font-size: clamp(1.25rem, 4.7cqi, 1.8rem);
   font-weight: 700;
@@ -440,15 +443,6 @@ html:has(.portrait-viewer[open]) {
 .intro .hero-project {
   font-size: clamp(1rem, 2.95cqi, 1.125rem);
   text-wrap: pretty;
-}
-.hero-project a {
-  font-weight: 650;
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-.hero-project a:hover {
-  text-decoration-thickness: 2px;
 }
 .hero-links {
   gap: 18px;

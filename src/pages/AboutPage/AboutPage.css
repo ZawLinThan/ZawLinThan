@@ -143,19 +143,6 @@
 .about-section p + p {
   margin-top: 16px;
 }
-.about-inline-link {
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-}
-
-.about-inline-link:hover {
-  color: var(--accent-text);
-  text-decoration-color: currentColor;
-}
 
 /* Homepage teaser link */
 .about-more-link {
@@ -165,22 +152,12 @@
   margin-top: 18px;
   font-weight: 600;
   font-size: 0.98rem;
-  color: var(--accent-text);
+  color: var(--ink);
   text-decoration: none;
 }
 
-.about-more-label {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-}
-
 .about-more-link:is(:hover, :focus-visible) {
-  color: var(--accent-hover);
-}
-
-.about-more-link:is(:hover, :focus-visible) .about-more-label {
-  text-decoration-thickness: 2px;
+  color: var(--accent-text);
 }
 
 .about-more-arrow {

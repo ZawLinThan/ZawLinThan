@@ -45,7 +45,6 @@ export default function ExperienceSection() {
           <Tabs.List
             className="career-switch"
             aria-label="Experience view"
-            data-view={calendar ? "calendar" : "timeline"}
           >
             {["Timeline", "Calendar"].map((view, index) => (
               <Tabs.Trigger key={view} value={view}>
