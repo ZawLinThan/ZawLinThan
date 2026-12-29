@@ -19,7 +19,7 @@ if (root.hasChildNodes() && location.pathname === "/") {
   // Client-rendered routes replace the static metadata supplied to crawlers.
   document.head
     .querySelectorAll(
-      'title, link[rel="canonical"], meta[name="description"], meta[property^="og:"], meta[name="twitter:card"]',
+      'title, link[rel="canonical"], meta[name="description"], meta[property^="og:"], meta[name="twitter:card"], meta[name="twitter:image"]',
     )
     .forEach((tag) => tag.remove());
   createRoot(root).render(app);

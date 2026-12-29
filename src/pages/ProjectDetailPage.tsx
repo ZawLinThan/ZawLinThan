@@ -32,7 +32,11 @@ const ProjectDetailPage = () => {
 
   return (
     <article className="wrap page project-detail-page">
-      <PageMeta title={project.title} description={project.summary} />
+      <PageMeta
+        title={project.title}
+        description={project.summary}
+        image={project.screenshots[0]}
+      />
       <header className="project-heading">
         <div className="project-meta">
           <Link className="back-link" to="/projects">

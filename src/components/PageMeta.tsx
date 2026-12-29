@@ -1,16 +1,22 @@
 import { useLocation } from "react-router-dom";
 
 const origin = "https://www.zawlinthan.me";
-const socialImage = "https://zawlinthan.me/social-preview.png";
+const defaultImage = {
+  src: "https://zawlinthan.me/social-preview.png",
+  alt: "Zaw Lin Than, Computer Science at Georgia Tech",
+};
 
 const PageMeta = ({
   title,
   description,
+  image = defaultImage,
 }: {
   title: string;
   description: string;
+  image?: { src: string; alt: string };
 }) => {
   const { pathname } = useLocation();
+  const socialImage = new URL(image.src, origin).href;
   const url = origin + (pathname.replace(/\/+$/, "") || "/");
   const pageTitle =
     pathname === "/"
@@ -27,13 +33,16 @@ const PageMeta = ({
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={socialImage} />
-      <meta property="og:image:type" content="image/png" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta
-        property="og:image:alt"
-        content="Zaw Lin Than, Computer Science at Georgia Tech"
-      />
+      {image.src.endsWith(".png") && (
+        <meta property="og:image:type" content="image/png" />
+      )}
+      {image === defaultImage && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )}
+      <meta property="og:image:alt" content={image.alt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content={socialImage} />
       <meta name="description" content={description} />
