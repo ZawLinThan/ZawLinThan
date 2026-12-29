@@ -6,7 +6,7 @@ const santaMonicaTranscript = import.meta.env.BASE_URL + santaMonicaTranscriptFi
 export const education = [
     {
         institution: "Georgia Institute of Technology",
-        duration: "Aug 2026 – May 2028 (Expected)",
+        duration: "Aug 2026 – May 2028",
         degree: "Bachelor of Science in Computer Science",
         gpa: "4.00",
         threads: "Artificial Intelligence and Information Internetworks",
