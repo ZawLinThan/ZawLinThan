@@ -85,7 +85,7 @@ export default function ExperienceSection() {
                     <strong>Present</strong>
                   )}
                 </div>
-                <RoleIcon title={role.title} />
+                <RoleIcon role={role} />
                 <div className="career-role">
                   <h3>{role.title}</h3>
                   <div>{role.organization}</div>
@@ -103,9 +103,9 @@ export default function ExperienceSection() {
   );
 }
 
-function RoleIcon({ title }: { title: string }) {
+function RoleIcon({ role }: { role: (typeof timeline)[number] }) {
   return (
-    <span className="career-icon" aria-hidden="true">
+    <span className="career-icon" data-past={!!role.end} aria-hidden="true">
       <svg
         width="22"
         height="22"
@@ -116,7 +116,7 @@ function RoleIcon({ title }: { title: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d={icons[title]} />
+        <path d={icons[role.title]} />
       </svg>
     </span>
   );
@@ -211,7 +211,7 @@ function ExperienceCalendar() {
         <details key={role.title} open={!role.end}>
           <summary>
             <span className="role-name">
-              <RoleIcon title={role.title} />
+              <RoleIcon role={role} />
               <strong>{role.title}</strong>
               <span>{role.organization}</span>
               <span className="event-date">

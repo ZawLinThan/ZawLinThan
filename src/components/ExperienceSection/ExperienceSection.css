@@ -97,7 +97,11 @@
   background: var(--violet-surface);
   color: var(--cyan);
 }
-.career-list li:first-child .career-icon {
+.career-icon[data-past="true"] {
+  background: light-dark(#e8e8e8, #292929);
+  color: var(--muted);
+}
+.career-list .career-icon[data-past="false"] {
   background: var(--accent-surface);
   color: var(--accent);
 }

@@ -24,7 +24,7 @@ const EducationSection = () => (
             GPA <strong> {e.gpa} </strong>
           </p>
         </div>
-        {e.threads && <p> {e.threads} </p>}
+        {e.threads && <p> Threads: {e.threads} </p>}
         <ResumeViewer
           documentTitle= {e.institution + " transcript"} 
           previewUrl={e.transcript.previewUrl}
