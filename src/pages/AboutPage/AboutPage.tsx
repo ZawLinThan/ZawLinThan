@@ -404,8 +404,8 @@ export default function AboutPage() {
             <ProjectLink className="about-inline-link" slug="folio">
               Folio
             </ProjectLink>
-            , an AI study assistant that retrieves the right passages from a
-            student’s course materials and turns them into practice tests and
+            , a RAG study assistant that retrieves the right passages from a
+            student’s course materials and turns student's materials into practice tests and
             flashcards. It’s the project where my tutoring experience and my
             interest in AI meet. I know what it feels like to be the student
             staring at a stack of lecture notes, and now I get to build the tool
