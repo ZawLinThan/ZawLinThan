@@ -166,10 +166,21 @@
   font-weight: 600;
   font-size: 0.98rem;
   color: var(--accent-text);
+  text-decoration: none;
 }
 
-.about-more-link:hover {
+.about-more-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.about-more-link:is(:hover, :focus-visible) {
   color: var(--accent-hover);
+}
+
+.about-more-link:is(:hover, :focus-visible) .about-more-label {
+  text-decoration-thickness: 2px;
 }
 
 .about-more-arrow {
@@ -558,7 +569,7 @@
     --lift: calc(var(--drop) * var(--open));
     --arc: calc(var(--lift) * (1 - var(--open)));
     --card-lift: calc(var(--lift) * min(0.72, var(--growth) * 3));
-    --clearance: calc(var(--lift) + var(--arc) + 70px * var(--open));
+    --clearance: calc(var(--distance) * var(--open) + var(--arc));
     padding-bottom: 48px;
     margin-bottom: var(--distance);
     translate: 0 min(var(--travel), var(--distance) - var(--clearance));

@@ -490,7 +490,7 @@ html:has(.portrait-viewer[open]) {
   font-weight: 700;
   color: var(--accent);
 }
-.block-section a:hover {
+.block-section a:hover:not(:where(.about-more-link)) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -869,7 +869,8 @@ html:has(.portrait-viewer[open]) {
     width: 88%;
   }
   .console-panel {
-    max-width: 600px;
+    width: min(100%, 600px);
+    justify-self: center;
   }
   .portfolio-nav {
     flex-wrap: wrap;

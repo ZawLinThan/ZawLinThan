@@ -23,7 +23,7 @@ export default function AboutSection({ children }: { children: ReactNode }) {
           that make those connections fast enough to use.
         </p>
         <Link className="about-more-link" to="/about">
-          More about me{" "}
+          <span className="about-more-label">More about me</span>
           <span className="about-more-arrow" aria-hidden="true">
             →
           </span>

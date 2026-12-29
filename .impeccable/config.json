@@ -36,6 +36,15 @@
         ],
         "createdAt": "2026-12-26T22:08:11.524Z",
         "reason": "Codex review: the contact postcard uses a diagonal red and blue airmail pattern across its top edge, with a full perimeter border, as part of the requested travel scrapbook."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-29T00:27:41.434Z",
+        "reason": "Codex reviewed index.html and found only a one-time page reveal and logo fade when loading completes, with no pulsing status indicator."
       }
     ]
   }

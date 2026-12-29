@@ -259,7 +259,9 @@ function usePortraitMorph() {
       const drop = Math.min(125, (height - card.offsetHeight) * 0.38);
       const extraWidth = growth * card.offsetWidth;
       const shift = Math.min(extraWidth * 0.38, gutter - extraWidth * 0.6 - 14);
-      distance = Math.round(drop * 5);
+      // Shorten the scroll on narrow tablets where the portrait barely grows.
+      const tabletLimit = Math.max(80, 195 - (1024 - innerWidth) * 0.7);
+      distance = Math.ceil(Math.min(drop + 70, tabletLimit));
       intro.dataset.morph = "";
       intro.style.setProperty("--distance", `${distance}px`);
       intro.style.setProperty("--growth", String(growth));
