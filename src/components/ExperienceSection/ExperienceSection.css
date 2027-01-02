@@ -1,3 +1,5 @@
+@reference "tailwindcss";
+
 .career-heading {
   display: flex;
   align-items: center;
@@ -52,31 +54,36 @@
 .career-date {
   font: 500 0.81rem/1.55 var(--mono);
   color: var(--muted);
-  padding-top: 10px;
+  padding-top: 3px;
 }
 .career-date strong {
   color: var(--success);
 }
-.career-icon {
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  background: light-dark(#e8e8e8, #545454);
-  color: light-dark(var(--muted), #b6b6b6);
+.career-dot {
+  --rail: color-mix(in srgb, var(--control-border) 32%, var(--border));
+  @apply grid place-items-center;
+  height: 26px;
 }
-.career-icon[data-past="false"] {
-  background: var(--accent-surface);
-  color: var(--accent);
+.career-dot::before {
+  content: "";
+  @apply size-3 rounded-full;
+  border: 2px solid var(--control-border);
+  background: var(--background);
 }
-.career-list li:not(:last-child) .career-icon:after {
+.career-dot[data-past="false"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.career-list li:not(:last-child) .career-dot::after {
   content: "";
   position: absolute;
-  top: 75px;
-  bottom: -21px;
-  width: 1px;
-  background: var(--border);
+  top: 45px;
+  height: calc(100% - 12px);
+  width: 2px;
+  background: var(--rail);
+}
+.career-list li:not(:last-child) .career-dot[data-past="false"]::after {
+  background: linear-gradient(var(--accent), var(--rail));
 }
 .career-role h3,
 .calendar-row strong,
@@ -112,21 +119,19 @@
     margin-bottom: 12px;
   }
   .career-list li {
-    grid-template-columns: 36px 1fr;
+    grid-template-columns: 24px 1fr;
     gap: 7px 14px;
     padding: 20px 0;
   }
-  .career-icon {
+  .career-dot {
     grid-row: 1/4;
-    width: 36px;
-    height: 36px;
+    height: 20px;
   }
-  .career-list li:not(:last-child) .career-icon:after {
-    top: 61px;
-    bottom: -15px;
+  .career-list li:not(:last-child) .career-dot::after {
+    top: 36px;
   }
   .career-list li:not(:last-child):after {
-    width: calc(100% - 50px);
+    width: calc(100% - 38px);
   }
   .career-date,
   .career-list p {

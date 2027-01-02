@@ -15,17 +15,6 @@ function label(value: string) {
   return format.format(new Date(Math.floor(index / 12), index % 12));
 }
 
-const icons: Record<string, string> = {
-  "Project Manager":
-    "M3 5h18v14H3z M3 9h18 M7 7h.1 M10 12l-2 2 2 2 M14 12l2 2-2 2",
-  "Vice President of Scholarship":
-    "M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7",
-  "Research Project Lead":
-    "M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M15 15l6 6 M8 12v-2 M12 12V8",
-  "Shift Lead":
-    "M4 11v9h16v-9 M3 9l2-5h14l2 5q-1 5-6 2-3 3-6 0-5 3-6-2z M10 20v-5h4v5",
-  "Website Committee": "M8 7l-6 5 6 5 M16 7l6 5-6 5 M14 4l-4 16",
-};
 export default function ExperienceSection() {
   const [calendar, setCalendar] = useState(false);
   return (
@@ -79,7 +68,11 @@ export default function ExperienceSection() {
                     <strong>Present</strong>
                   )}
                 </div>
-                <RoleIcon role={role} />
+                <span
+                  className="career-dot"
+                  data-past={!!role.end}
+                  aria-hidden="true"
+                />
                 <div className="career-role">
                   <h3>{role.title}</h3>
                   <div className="career-organization">{role.organization}</div>
@@ -94,25 +87,6 @@ export default function ExperienceSection() {
         </Tabs.Content>
       </section>
     </Tabs.Root>
-  );
-}
-
-function RoleIcon({ role }: { role: (typeof timeline)[number] }) {
-  return (
-    <span className="career-icon" data-past={!!role.end} aria-hidden="true">
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d={icons[role.title]} />
-      </svg>
-    </span>
   );
 }
 

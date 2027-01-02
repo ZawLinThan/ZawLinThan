@@ -1,9 +1,10 @@
-export const courses = [
+export const courses = {
+  "Computer Science": [
     "Data Structures & Algorithms",
     "Database Systems",
-    "Computer Organization & Assembly Language",
-    "Linear Algebra",
-    "Discrete Math",
-    "Multivariable Calculus",
+    "Computer Organization",
     "Digital System Design",
-];
+    "C, C++, Java, Python",
+  ],
+  Mathematics: ["Linear Algebra", "Discrete Mathematics", "Multivariable Calculus"],
+};

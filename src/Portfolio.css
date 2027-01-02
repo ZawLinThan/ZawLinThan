@@ -247,7 +247,7 @@
     }
     .portfolio :is(
       .work-list > article,
-      .block-section > :not(.work-list, .career-list),
+      .block-section > :not(.work-list, .career-list, .coursework),
       .career-list > li
     ):not(:focus-within) {
       transform-origin: center bottom;
@@ -612,8 +612,6 @@ html:has(.portrait-viewer[open]) {
 :root[data-cream] .portfolio {
   --card-edge: #e1e1e6;
   --card-shadow: #00000008;
-  --chip-bg: #e8e8ed;
-  --chip-text: #414144;
   --language-divider: var(--surface-soft);
   --contact-edge: var(--contact-surface);
 
@@ -628,8 +626,6 @@ html:has(.portrait-viewer[open]) {
 :root:not([data-cream]) .portfolio {
   --card-edge: #354658;
   --card-shadow: #0002;
-  --chip-bg: #24374c;
-  --chip-text: #dce4ee;
   --language-divider: var(--card-edge);
   --contact-edge: var(--border);
 
@@ -658,10 +654,6 @@ html:has(.portrait-viewer[open]) {
   }
   .work-list > article:not(:first-child) .work-copy {
     padding: 22px 25px 25px;
-  }
-  .coursework li {
-    background: var(--chip-bg);
-    color: var(--chip-text);
   }
   .spoken dl > div {
     border-radius: 12px;
@@ -1071,10 +1063,8 @@ html:has(.portrait-viewer[open]) {
   letter-spacing: -0.025em;
   line-height: 1.35;
 }
-.coursework h3 {
-  margin-bottom: 15px;
-}
 .coursework {
+  --arrival-scale: 1;
   padding-top: 23px;
 }
 .skills-heading,
@@ -1476,19 +1466,102 @@ button:is(.skill-tile, .skill-name):is(:focus-visible, :active) {
 #education .education-details {
   margin: 12px 0;
 }
-.coursework ul {
+.coursework h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  & > span {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+}
+.course-groups {
+  --branch: color-mix(in srgb, var(--accent) 48%, var(--background));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 5%;
+  align-items: center;
+  @media (max-width: 1080px) {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .course-groups [data-waiting] .course-branch {
+    visibility: hidden;
+  }
+  .course-groups [data-waiting] :is(li, .course-origin) {
+    opacity: 0;
+  }
+  .course-branch path[pathLength] {
+    stroke-dasharray: 1;
+  }
+}
+.course-tree {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 14%;
+  @media (max-width: 540px) {
+    grid-template-columns: 36% 1fr;
+    gap: 12%;
+    font-size: 0.87rem;
+  }
+}
+.course-tree h4 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding-right: 16px;
+  font-size: 1.08em;
+  font-weight: 650;
+  @media (max-width: 540px) {
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 10px;
+    font-size: 1em;
+    text-align: center;
+  }
+}
+.course-tree .lucide {
+  color: var(--accent);
+}
+.course-origin {
+  position: absolute;
+  right: -4px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.course-tree ul {
+  display: grid;
+  gap: 9px;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   list-style: none;
 }
-.coursework li {
-  font-size: 0.95rem;
-  padding: 5px 12px;
-  background: var(--surface-soft);
-  border-radius: 8px;
+.course-tree li {
+  position: relative;
+  padding: 5px 0 5px 12px;
+  font-size: 0.94em;
+  line-height: 1.4;
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 3px);
+    left: -3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
 }
 #honors ul {
   list-style: none;
