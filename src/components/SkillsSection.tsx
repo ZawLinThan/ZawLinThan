@@ -120,7 +120,7 @@ export default function SkillsSection({
         <h3>Spoken languages</h3>
         <dl>
           {spokenLanguages.map(({ name, level }) => (
-            <div className="skill-tile" key={name}>
+            <div key={name}>
               <dt>{name}</dt>
               <dd>{level}</dd>
             </div>

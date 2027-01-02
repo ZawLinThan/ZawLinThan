@@ -286,11 +286,8 @@ html {
   gap: 20px;
 }
 @media (min-width: 1040px) {
-  .project-grid {
+  .project-grid:has(> :nth-child(3)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .projects-page .project-grid:has(> :nth-child(2):last-child) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .projects-page .project-card:only-child {
@@ -322,7 +319,7 @@ html {
 .project-card {
   transition: border-color 180ms;
   display: grid;
-  grid-row: span 5;
+  grid-row: span 4;
   grid-template-rows: subgrid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -432,6 +429,10 @@ html {
   line-height: 1.2;
   letter-spacing: -0.035em;
 }
+.project-copy .tags {
+  position: relative;
+  margin-top: 10px;
+}
 .project-copy p {
   color: var(--muted);
   line-height: 1.5;
@@ -454,7 +455,6 @@ html {
 }
 .project-card .tags li {
   font-size: 0.71rem;
-  padding: 4px 7px;
 }
 .card-link {
   display: flex;
@@ -472,21 +472,26 @@ html {
   padding: 0;
 }
 .tags li,
-.tags span,
+.status-badge {
+  font: 0.75rem/1.45 var(--mono);
+}
+.tags li:not(.stack-more) {
+  min-width: 0;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.tags li:not(.stack-more)::before {
+  content: "[ " / "";
+  color: var(--accent-text);
+}
+.tags li:not(.stack-more)::after {
+  content: " ]" / "";
+  color: var(--accent-text);
+}
 .status-badge {
   padding: 4px 8px;
   border-radius: 4px;
-  font: 0.75rem/1.45 var(--mono);
-}
-.tags li,
-.tags span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  color: var(--muted);
-}
-.status-badge {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
@@ -951,9 +956,6 @@ html {
   align-items: flex-start;
   min-width: 0;
   padding: clamp(12px, 2vw, 20px);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
 }
 .education-heading,
 .education-details {
@@ -1141,6 +1143,7 @@ html {
   border-bottom: 1px solid var(--border);
   margin-bottom: 32px;
 }
+.career-switch button,
 .project-filters button {
   position: relative;
   display: inline-flex;
@@ -1160,13 +1163,16 @@ html {
   background: color-mix(in srgb, var(--ink) 6%, var(--background));
   font: 500 0.6875rem/1.2 var(--mono);
 }
+.career-switch button:hover,
 .project-filters button:hover,
+.career-switch button[data-state="active"],
 .project-filters button[data-state="on"] {
   color: var(--accent-solid);
 }
 .project-filters button[data-state="on"] span {
   background: color-mix(in srgb, currentColor 13%, var(--surface));
 }
+.career-switch button::after,
 .project-filters button::after {
   content: "";
   position: absolute;
@@ -1176,10 +1182,12 @@ html {
   background: currentColor;
   transform: scaleX(0);
 }
+.career-switch button[data-state="active"]::after,
 .project-filters button[data-state="on"]::after {
   transform: scaleX(1);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .career-switch button::after,
   .project-filters button::after {
     transition: transform 200ms ease-out;
   }
@@ -1301,14 +1309,6 @@ a:is(:hover, :focus-visible) .project-chevron {
   color: var(--accent);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-screenshot img {
-    transition: transform 300ms ease-out;
-  }
-  .project-card:has(.stretched-link:is(:hover, :focus-visible))
-    .project-screenshot
-    img {
-    transform: scale(1.035);
-  }
   .project-chevron,
   :is(.about-page, .projects-page) > .back-link .action-icon {
     transition:

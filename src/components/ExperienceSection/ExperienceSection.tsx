@@ -1,6 +1,5 @@
 import * as Tabs from "@radix-ui/react-tabs";
-import * as ToggleGroup from "@radix-ui/react-toggle-group";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { timeline } from "../../data/experience";
 
 function month(value: string) {
@@ -42,16 +41,13 @@ export default function ExperienceSection() {
       >
         <div className="career-heading">
           <h2>Experience &amp; leadership</h2>
-          <Tabs.List
-            className="career-switch"
-            aria-label="Experience view"
-          >
+          <Tabs.List className="career-switch" aria-label="Experience view">
             {["Timeline", "Calendar"].map((view, index) => (
-              <Tabs.Trigger key={view} value={view}>
+              <Tabs.Trigger key={view} value={view} aria-label={view}>
                 <svg
                   aria-hidden="true"
-                  width="16"
-                  height="16"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -67,7 +63,6 @@ export default function ExperienceSection() {
                     }
                   />
                 </svg>
-                {view}
               </Tabs.Trigger>
             ))}
           </Tabs.List>
@@ -87,7 +82,7 @@ export default function ExperienceSection() {
                 <RoleIcon role={role} />
                 <div className="career-role">
                   <h3>{role.title}</h3>
-                  <div>{role.organization}</div>
+                  <div className="career-organization">{role.organization}</div>
                 </div>
                 <p>{role.description}</p>
               </li>
@@ -121,23 +116,9 @@ function RoleIcon({ role }: { role: (typeof timeline)[number] }) {
   );
 }
 
-const monthNames = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
 function ExperienceCalendar() {
-  const [year, setYear] = useState<number | null>(null);
+  const [selected, setSelected] = useState(timeline[0]);
+  const detailsRef = useRef<HTMLDivElement>(null);
   const now = new Date();
   const current = now.getFullYear() * 12 + now.getMonth();
   const first = Math.floor(
@@ -151,106 +132,84 @@ function ExperienceCalendar() {
   );
   const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
 
-  const visibleYears = year === null ? years : [year];
-  const from = visibleYears[0] * 12;
-  const count = visibleYears.length * 12;
-  const roles = timeline
-    .map((role) => {
-      const start = month(role.start);
-      const end = role.end ? month(role.end) : Math.max(start, current);
-      return { role, start, end };
-    })
-    .filter(({ start, end }) => start < from + count && end >= from);
+  const from = first * 12;
+  const count = years.length * 12;
 
   return (
-    <div
-      className="experience-calendar"
-      style={{ "--months": count } as React.CSSProperties}
-    >
-      <div className="calendar-toolbar">
-        <ToggleGroup.Root
-          type="single"
-          value={String(year ?? "all")}
-          onValueChange={(value) => {
-            if (value) setYear(value === "all" ? null : Number(value));
-          }}
-          aria-label="Filter experience by year"
-          className="year-filters"
-        >
-          {[null, ...years].map((option) => (
-            <ToggleGroup.Item
-              key={option ?? "all"}
-              value={String(option ?? "all")}
-            >
-              {" "}
-              {option ?? "All years"}
-            </ToggleGroup.Item>
-          ))}
-        </ToggleGroup.Root>
-        <span role="status">
-          {roles.length} {roles.length === 1 ? "role" : "roles"}
-        </span>
-      </div>
-      <div className="calendar-head" aria-hidden="true">
-        <span>Role &amp; organization</span>
-        <div className="calendar-years">
-          {visibleYears.map((y) => (
-            <div key={y}>
-              <strong>{y}</strong>
-              <div>
-                {monthNames.map((m) => (
-                  <span key={m}>{m}</span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      {roles.map(({ role, start, end }) => (
-        <details key={role.title} open={!role.end}>
-          <summary>
-            <span className="role-name">
-              <RoleIcon role={role} />
-              <strong>{role.title}</strong>
-              <span>{role.organization}</span>
+    <div className="experience-calendar">
+      <div
+        ref={detailsRef}
+        className="calendar-details"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {timeline.map((role) => (
+          <div
+            className="calendar-detail"
+            key={role.title}
+            aria-hidden={role !== selected}
+          >
+            <div>
+              <h3>{role.title}</h3>
+              <span className="career-organization">{role.organization}</span>
               <span className="event-date">
                 <time dateTime={role.start}>{label(role.start)}</time> –{" "}
                 {role.end ? (
                   <time dateTime={role.end}>{label(role.end)}</time>
                 ) : (
-                  <b>Present</b>
+                  "Present"
                 )}
               </span>
-            </span>
-            <span className="calendar-track" aria-hidden="true">
-              {Array.from({ length: count }, (_, i) => {
-                const active = from + i >= start && from + i <= end;
-                return (
-                  <span
-                    key={from + i}
-                    className={
-                      active ? (role.end ? "worked" : "ongoing") : undefined
-                    }
-                  />
-                );
-              })}
-            </span>
-            <svg
-              className="expand-role"
-              width="18"
-              height="18"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
+            </div>
+            <p>{role.description}</p>
+          </div>
+        ))}
+      </div>
+      <div className="calendar-head">
+        <div className="calendar-years" aria-hidden="true">
+          {years.map((year) => (
+            <span key={year}>{year}</span>
+          ))}
+        </div>
+      </div>
+      {timeline.map((role) => {
+        const start = month(role.start);
+        const end = role.end ? month(role.end) : Math.max(start, current);
+        return (
+          <button
+            key={role.title}
+            type="button"
+            className="calendar-row"
+            aria-pressed={selected === role}
+            onClick={() => {
+              setSelected(role);
+              if (matchMedia("(max-width: 740px)").matches) {
+                detailsRef.current?.scrollIntoView({
+                  block: "nearest",
+                  behavior: matchMedia("(prefers-reduced-motion: reduce)")
+                    .matches
+                    ? "instant"
+                    : "smooth",
+                });
+              }
+            }}
+          >
+            <strong>{role.title}</strong>
+            <span
+              className="calendar-track"
               aria-hidden="true"
+              style={{ gridTemplateColumns: `repeat(${count}, 1fr)` }}
             >
-              <path d="m5 8 5 5 5-5" />
-            </svg>
-          </summary>
-          <p>{role.description}</p>
-        </details>
-      ))}
+              <span
+                className="calendar-bar"
+                style={{
+                  gridColumn: `${start - from + 1} / span ${end - start + 1}`,
+                }}
+              />
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }

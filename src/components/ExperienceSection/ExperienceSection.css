@@ -1,40 +1,28 @@
-.career-heading,
-.career-switch,
-.career-switch button {
+.career-heading {
   display: flex;
   align-items: center;
-}
-.career-heading {
-  justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 30px;
 }
+.career-heading h2 {
+  flex-grow: 1;
+}
+@media (max-width: 480px) {
+  .career-heading h2 {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
 .career-switch {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
+  display: flex;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--border);
 }
 .career-switch button {
   justify-content: center;
-  gap: 7px;
-  padding: 9px 14px;
-  background: transparent;
-  font-weight: 600;
-  font-size: 0.88rem;
-  border: 0;
-  color: var(--muted);
-  border-radius: 8px;
-}
-.career-switch button:hover,
-.career-switch button[data-state="active"] {
-  color: var(--accent);
-}
-:root:not([data-cream]) .career-switch svg {
-  color: var(--muted);
+  width: 48px;
+  height: 48px;
 }
 .career-list {
   list-style: none;
@@ -78,10 +66,6 @@
   background: light-dark(#e8e8e8, #545454);
   color: light-dark(var(--muted), #b6b6b6);
 }
-:root[data-cream] .role-name .career-icon[data-past="false"] {
-  background: var(--violet-surface);
-  color: var(--cyan);
-}
 .career-icon[data-past="false"] {
   background: var(--accent-surface);
   color: var(--accent);
@@ -94,12 +78,16 @@
   width: 1px;
   background: var(--border);
 }
-.career-role h3 {
+.career-role h3,
+.calendar-row strong,
+.calendar-detail h3 {
   font-size: clamp(1.1rem, 1.55vw, 1.3rem);
+}
+.career-role h3 {
   letter-spacing: -0.025em;
   margin-bottom: 4px;
 }
-.career-role div {
+.career-organization {
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--accent-text);
@@ -150,212 +138,128 @@
   }
 }
 .experience-calendar {
-  --inset: clamp(14px, 2vw, 26px);
-  --gap: 4px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 18px;
   color: var(--muted);
   font-size: 0.9rem;
 }
-.calendar-toolbar,
-.year-filters {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.calendar-toolbar {
-  padding: 14px var(--inset);
-  justify-content: space-between;
-  font-size: 0.85rem;
-}
-.year-filters button {
-  padding: 9px 14px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font: 600 0.89rem var(--display);
-  cursor: pointer;
-}
-.year-filters button:hover {
-  background: var(--accent-surface);
-  color: var(--accent-text);
-}
-.year-filters button[data-state="on"] {
-  background: var(--ink);
-  color: var(--background);
-}
 .calendar-head,
-.experience-calendar summary {
+.calendar-row {
   display: grid;
-  grid-template-columns: minmax(300px, 32%) minmax(0, 1fr) 18px;
-  gap: 20px;
+  grid-template-columns: min(42%, 20rem) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 32px);
   align-items: center;
-  padding: 18px var(--inset);
+  padding: 14px 0;
 }
 .calendar-head {
-  background: var(--background);
-  border-top: 1px solid var(--border);
-  font-weight: 600;
-  padding-block: 12px;
+  border-bottom: 1px solid var(--border);
 }
-.calendar-years,
-.calendar-years > div > div,
-.calendar-track {
+.event-date {
+  font: 500 0.78rem/1.6 var(--mono);
+}
+.calendar-years {
+  grid-column: 2;
   display: grid;
+  font-size: clamp(0.72rem, 1.6vw, 0.9rem);
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: var(--gap);
+  grid-auto-columns: minmax(0, 1fr);
   text-align: center;
+  font-weight: 600;
 }
-.calendar-years strong {
-  display: block;
-  font-size: 0.95rem;
-  color: var(--ink);
-  margin-bottom: 5px;
+.calendar-years span + span {
+  border-left: 1px solid var(--border);
 }
-.calendar-years span {
-  font: 500 0.69rem var(--mono);
+.calendar-row {
+  min-height: clamp(66px, 6vw, 80px);
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
 }
-.calendar-years > div + div {
-  box-shadow: calc(-1 * var(--gap)) 0 0 -1px var(--border);
-}
-.experience-calendar details {
-  border-top: 1px solid var(--border);
-}
-.experience-calendar summary {
-  cursor: pointer;
-  list-style: none;
-}
-.experience-calendar summary::-webkit-details-marker {
-  display: none;
-}
-.experience-calendar summary:hover,
-.experience-calendar details[open] {
-  background: color-mix(in srgb, var(--accent) 5%, transparent);
-}
-.experience-calendar details:last-child,
-.experience-calendar details:last-child summary {
-  border-radius: 0 0 18px 18px;
-}
-.experience-calendar details[open] .expand-role {
-  transform: rotate(180deg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .experience-calendar summary {
-    transition: background-color 180ms ease;
-  }
-  .experience-calendar .expand-role {
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .experience-calendar details[open] > p {
-    animation: calendar-note-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes calendar-note-in {
-    from {
-      opacity: 0;
-      translate: 0 -4px;
-    }
-  }
-}
-.role-name {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 4px 14px;
-  font-size: 0.86rem;
-}
-.role-name .career-icon {
-  grid-row: 1/4;
-  width: 36px;
-  height: 36px;
-}
-.role-name strong {
-  font-size: 1.03rem;
+.calendar-row strong {
+  justify-self: start;
+  line-height: 1.25;
+  text-wrap: balance;
   color: var(--ink);
   letter-spacing: -0.02em;
 }
-.event-date {
-  font: 500 0.76rem/1.6 var(--mono);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .calendar-row strong {
+    transition: color 180ms ease;
+  }
 }
-.event-date b {
-  color: var(--success);
+.calendar-row[aria-pressed="true"] strong {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .calendar-row:hover strong {
+    color: var(--accent-hover);
+  }
 }
 .calendar-track {
-  grid-template-columns: repeat(var(--months), minmax(0, 1fr));
+  display: grid;
+  background: var(--grid-line);
+  border-radius: 999px;
 }
-.calendar-track span {
-  height: 26px;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--muted) 12%, var(--surface));
-}
-.calendar-track .worked {
+.calendar-bar {
+  height: clamp(10px, 1.25vw, 14px);
+  border-radius: inherit;
   background: var(--cyan);
 }
-.calendar-track .ongoing {
+.calendar-row[aria-pressed="true"] .calendar-bar {
   background: var(--accent);
 }
-.experience-calendar details p {
-  padding: 0 var(--inset) 20px calc(var(--inset) + 50px);
-  max-width: 85ch;
+.calendar-details {
+  display: grid;
+  background: var(--surface);
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.calendar-detail {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(18px, 2vw, 26px) 24px;
+}
+.calendar-detail[aria-hidden="true"] {
+  display: none;
+}
+.calendar-detail > div {
+  display: grid;
+  grid-template-columns: auto 1fr max-content;
+  align-items: center;
+  gap: 14px;
+}
+.calendar-detail .career-organization {
+  border-left: 1px solid var(--control-border);
+  padding-left: 14px;
+}
+.calendar-detail h3 {
+  color: var(--ink);
+}
+.calendar-detail p {
+  color: var(--ink);
   line-height: 1.6;
-  font-size: 0.96rem;
+  font-size: 1rem;
 }
-@media (max-width: 1190px) {
-  .calendar-years span:not(:nth-child(3n + 1)) {
-    display: none;
+@media (max-width: 740px) {
+  /* Reserve the tallest role's space so the mobile chart stays still. */
+  .calendar-detail {
+    grid-area: 1 / 1;
+    padding-inline: 18px;
   }
-  .experience-calendar {
-    --gap: 3px;
+  .calendar-detail[aria-hidden="true"] {
+    display: grid;
+    visibility: hidden;
   }
-}
-@media (max-width: 900px) {
-  .experience-calendar summary {
-    grid-template-columns: minmax(0, 1fr) 18px;
-    gap: 12px;
+  .calendar-detail > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
-  .calendar-head {
-    display: block;
+  .calendar-detail .career-organization {
+    border: 0;
+    padding: 0;
   }
-  .calendar-head > span {
-    display: none;
-  }
-  .calendar-track {
-    grid-column: 1/-1;
-  }
-  .calendar-track span {
-    height: 16px;
-    border-radius: 3px;
-  }
-  .expand-role {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .experience-calendar details p {
-    padding-inline: var(--inset);
-  }
-  .calendar-years span {
-    text-align: left;
-  }
-}
-@media (max-width: 520px) {
-  .experience-calendar {
-    --gap: 2px;
-  }
-  .year-filters button {
-    padding-inline: 10px;
-  }
-  .role-name {
-    column-gap: 10px;
-  }
-  .calendar-toolbar {
-    padding-block: 10px;
-  }
-  .calendar-years span {
-    font-size: 0.65rem;
-  }
-  .career-switch button {
-    padding: 10px 12px;
+  .calendar-detail p {
+    max-width: calc(72ch - 36px);
   }
 }
